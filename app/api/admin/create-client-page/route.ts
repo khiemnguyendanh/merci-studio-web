@@ -65,7 +65,11 @@ export async function POST(request: Request) {
       updatedAt: now
     }, { merge: true });
 
-    await enqueueFaceScan(folderId, sourcePath, String(token.email || token.uid), String(body.requestId || '').slice(0, 100));
+    // MERCI AUTO DRIVE runs the local scan itself after this request completes;
+    // the queue remains available for scans started from the website's admin UI.
+    if (body.enqueueFaceScan !== false) {
+      await enqueueFaceScan(folderId, sourcePath, String(token.email || token.uid), String(body.requestId || '').slice(0, 100));
+    }
 
     return Response.json({
       pageKey,
