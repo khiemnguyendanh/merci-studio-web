@@ -28,6 +28,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 import requests
+try:
+    from scipy.cluster.hierarchy import fcluster, linkage
+    from scipy.spatial.distance import pdist
+except ImportError as exc:
+    raise RuntimeError('Thiếu scipy. Chạy: python -m pip install scipy') from exc
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / '.cache' / 'faces'
@@ -120,30 +125,17 @@ def cluster(embeddings, threshold):
     n = len(embeddings)
     if n == 0:
         return []
-    sim = embeddings @ embeddings.T
-    np.fill_diagonal(sim, -1.0)
-    groups = {i: [i] for i in range(n)}
-    between = sim.copy()
-
-    while len(groups) > 1:
-        keys = list(groups)
-        best, pair = -1.0, None
-        for ai in range(len(keys)):
-            for bi in range(ai + 1, len(keys)):
-                a, b = keys[ai], keys[bi]
-                value = between[a, b]
-                if value > best:
-                    best, pair = value, (a, b)
-        if pair is None or best < threshold:
-            break
-        a, b = pair
-        merged = groups.pop(a) + groups.pop(b)
-        groups[a] = merged
-        for other in groups:
-            if other == a:
-                continue
-            block = sim[np.ix_(merged, groups[other])]
-            between[a, other] = between[other, a] = float(block.mean())
+    if n == 1:
+        return [[0]]
+    # scipy's condensed distance + average-linkage is mathematically the same
+    # grouping as the old hand-written loop, but reduces 4,600 faces from an
+    # impractical O(n^3) Python loop to a few seconds in native code.
+    distances = pdist(embeddings, metric='cosine')
+    tree = linkage(distances, method='average')
+    labels = fcluster(tree, t=1.0 - threshold, criterion='distance')
+    groups = {}
+    for index, label in enumerate(labels):
+        groups.setdefault(int(label), []).append(index)
     return list(groups.values())
 
 
@@ -165,9 +157,9 @@ def crop_face(image, bbox, pad=0.42):
 def portrait_score(rec, shape):
     """Điểm chọn ảnh đại diện: ưu tiên mặt chính diện, rõ, to vừa phải và
     nằm trọn trong khung — đẹp hơn là cứ lấy mặt to nhất."""
-    h, w = shape[:2]
+    h, w = shape[:2] if shape is not None else (None, None)
     x1, y1, x2, y2 = rec['bbox']
-    if x1 < 2 or y1 < 2 or x2 > w - 2 or y2 > h - 2:
+    if shape is not None and (x1 < 2 or y1 < 2 or x2 > w - 2 or y2 > h - 2):
         return -1.0
     kps = rec.get('kps')
     frontal = 1.0
@@ -257,6 +249,7 @@ def scan_folder(app, fid, args, token):
         except Exception:
             cached = {}
     records, images, started = [], {}, time.time()
+    file_by_id = {meta['id']: meta for meta in files}
     changed_cache = False
     def get_blob(meta):
         local = local_files.get(str(meta.get('name', '')).casefold())
@@ -269,14 +262,8 @@ def scan_folder(app, fid, args, token):
 
     with futures.ThreadPoolExecutor(max_workers=DOWNLOAD_WORKERS) as pool:
         for index, (meta, blob) in enumerate(zip(files, pool.map(get_blob, files)), 1):
-            if blob is None:
-                continue
-            image = cv2.imdecode(np.frombuffer(blob, np.uint8), cv2.IMREAD_COLOR)
-            if image is None:
-                continue
             cached_faces = cached.get(meta['id'])
             if cached_faces is not None:
-                images[meta['id']] = image
                 for item in cached_faces:
                     item = dict(item)
                     item['emb'] = np.asarray(item['emb'], dtype=np.float32)
@@ -284,6 +271,11 @@ def scan_folder(app, fid, args, token):
                     records.append(item)
                 if index % 100 == 0 or index == len(files):
                     log(f'    {index}/{len(files)} ảnh · dùng cache · {time.time() - started:.0f}s')
+                continue
+            if blob is None:
+                continue
+            image = cv2.imdecode(np.frombuffer(blob, np.uint8), cv2.IMREAD_COLOR)
+            if image is None:
                 continue
             detected_for_file = []
             for face in app.get(image):
@@ -320,9 +312,28 @@ def scan_folder(app, fid, args, token):
         file_ids = sorted({records[i]['fileId'] for i in members})
         if len(file_ids) < args.min_faces:
             continue
-        best = max(members, key=lambda i: portrait_score(records[i], images[records[i]['fileId']].shape))
-        rec = records[best]
-        face = crop_face(images[rec['fileId']], rec['bbox'])
+        candidates = sorted(members, key=lambda i: portrait_score(records[i], None), reverse=True)
+        face = None
+        rec = None
+        for candidate in candidates:
+            candidate_rec = records[candidate]
+            file_id = candidate_rec['fileId']
+            if file_id not in images:
+                meta = file_by_id.get(file_id)
+                local = local_files.get(str(meta.get('name', '')).casefold()) if meta else None
+                try:
+                    blob = local.read_bytes() if local else download(file_id)
+                    images[file_id] = cv2.imdecode(np.frombuffer(blob, np.uint8), cv2.IMREAD_COLOR) if blob else None
+                except OSError:
+                    images[file_id] = None
+            if images.get(file_id) is None:
+                continue
+            if portrait_score(candidate_rec, images[file_id].shape) < 0:
+                continue
+            rec = candidate_rec
+            face = crop_face(images[file_id], rec['bbox'])
+            if face is not None:
+                break
         if face is None:
             continue
         ok, buf = cv2.imencode('.jpg', face, [int(cv2.IMWRITE_JPEG_QUALITY), 88])
