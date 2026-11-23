@@ -6817,11 +6817,11 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                                 </div>
                                                 <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full whitespace-nowrap">{facePeople.length} người</span>
                                             </div>
-                                            <div className="flex gap-2 md:gap-3 overflow-x-auto no-scrollbar pb-1">
+                                            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12 gap-2 md:gap-3 pb-1">
                                                 <button
                                                     type="button"
                                                     onClick={() => setActiveFaceId('')}
-                                                    className={`shrink-0 px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold whitespace-nowrap transition-all self-center ${!activeFaceId ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                                                    className={`w-full min-h-9 px-2 py-1.5 rounded-lg text-xs md:text-sm font-bold whitespace-nowrap transition-all self-center ${!activeFaceId ? 'bg-blue-600 text-white shadow-md' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
                                                 >
                                                     Tất cả
                                                 </button>
@@ -6831,7 +6831,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                                         type="button"
                                                         onClick={() => setActiveFaceId(activeFaceId === person.id ? '' : person.id)}
                                                         title={`${person.label} · ${person.count} ảnh`}
-                                                        className="shrink-0 flex flex-col items-center gap-1 w-16 md:w-20 group/face"
+                                                        className="min-w-0 flex flex-col items-center gap-1 w-full group/face"
                                                     >
                                                         <img
                                                             src={person.thumb}
