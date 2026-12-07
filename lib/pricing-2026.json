@@ -1,6 +1,6 @@
 {
   "source": "C:\\Users\\lanht\\Desktop\\BAO GIA MERCI 2026\\File goc (sua duoc)\\all.json",
-  "updated": "2026-11-16",
+  "updated": "2026-12-07",
   "groups": [
     {
       "id": "phong-su",
@@ -314,11 +314,11 @@
       "title": "Ảnh cưới Merci House",
       "packages": [
         {
-          "name": "STUDIO 1",
+          "name": "MERCI 1",
           "price": "3.500.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
-          "note": "Merci House",
-          "image": "https://img.mercistudio.net/bao-gia-2026/10-prewedding-studio-1.jpg",
+          "note": "Studio",
+          "image": "https://img.mercistudio.net/bao-gia-2026/10-prewedding-merci-1.jpg",
           "sections": [
             {
               "title": "Nội dung",
@@ -327,22 +327,22 @@
                 "01 bộ vest chú rể",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
               "title": "Sản phẩm",
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
-                "02 ảnh phóng gỗ Laminate 60 × 90",
-                "02 ảnh để bàn ép gỗ 13 × 18",
+                "02 ảnh phóng gỗ Laminate 50 × 75",
+                "02 ảnh để bàn ép gỗ 15 × 21",
                 "10 ảnh chỉnh sửa Photoshop"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -350,11 +350,11 @@
           ]
         },
         {
-          "name": "STUDIO 2A",
+          "name": "MERCI 2A",
           "price": "5.250.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
-          "note": "Merci House",
-          "image": "https://img.mercistudio.net/bao-gia-2026/11-prewedding-studio-2a.jpg",
+          "note": "Studio",
+          "image": "https://img.mercistudio.net/bao-gia-2026/11-prewedding-merci-2a.jpg",
           "sections": [
             {
               "title": "Nội dung",
@@ -363,14 +363,14 @@
                 "01 bộ vest chú rể",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
               "title": "Sản phẩm",
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
-                "02 ảnh phóng gỗ Laminate 60 × 90 cao cấp",
+                "02 ảnh phóng gỗ Laminate 50 × 75 cao cấp",
                 "04 ảnh để bàn ép gỗ 15 × 21",
                 "10 ảnh chỉnh sửa Photoshop"
               ]
@@ -380,16 +380,15 @@
               "items": [
                 "01 váy cưới cô dâu dòng Merci Bridal",
                 "01 áo dài cô dâu dòng Merci Bridal",
-                "01 bộ vest chú rể",
-                "01 lần makeup & làm tóc cô dâu ngày ăn hỏi tại studio",
-                "01 lần makeup & làm tóc cô dâu ngày cưới tại studio",
-                "07 cặp áo bê tráp nhà trai và nhà gái"
+                "01 lần makeup & làm tóc cô dâu Ăn hỏi tại studio",
+                "01 lần makeup & làm tóc cô dâu Cưới tại studio",
+                "07 áo dài bê tráp nữ + 07 nơ hoặc cà vạt nam"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -397,28 +396,28 @@
           ]
         },
         {
-          "name": "STUDIO 2B",
-          "price": "6.000.000",
+          "name": "MERCI 2B",
+          "price": "5.950.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
-          "note": "Merci House",
-          "image": "https://img.mercistudio.net/bao-gia-2026/12-prewedding-studio-2b.jpg",
+          "note": "Studio",
+          "image": "https://img.mercistudio.net/bao-gia-2026/12-prewedding-merci-2b.jpg",
           "sections": [
             {
               "title": "Nội dung",
               "items": [
                 "01 váy cưới cô dâu",
                 "01 bộ vest chú rể",
-                "01 áo dài hoặc váy thường concept",
+                "01 áo dài / váy thường concept",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
               "title": "Sản phẩm",
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
-                "02 ảnh phóng tráng gương 60 × 90 cao cấp",
+                "02 ảnh phóng ép gỗ 60 × 90 cao cấp",
                 "04 ảnh để bàn ép gỗ 15 × 21",
                 "20 ảnh chỉnh sửa Photoshop"
               ]
@@ -428,16 +427,16 @@
               "items": [
                 "01 váy cưới cô dâu dòng Merci Bridal",
                 "01 áo dài cô dâu dòng Merci Bridal",
-                "01 bộ vest chú rể",
-                "01 lần makeup & làm tóc cô dâu ngày ăn hỏi tại studio",
-                "01 lần makeup & làm tóc cô dâu ngày cưới tại studio",
-                "07 cặp áo bê tráp nhà trai và nhà gái"
+                "01 bộ vest chú rể (hoặc áo dài chú rể)",
+                "01 lần makeup & làm tóc cô dâu Ăn hỏi tại studio",
+                "01 lần makeup & làm tóc cô dâu Cưới tại studio",
+                "07 áo dài bê tráp đội nữ + 07 nơ hoặc cà vạt đội nam"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -445,21 +444,21 @@
           ]
         },
         {
-          "name": "STUDIO 3",
+          "name": "MERCI 3",
           "price": "6.900.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
-          "note": "Merci House",
-          "image": "https://img.mercistudio.net/bao-gia-2026/13-prewedding-studio-3.jpg",
+          "note": "Studio",
+          "image": "https://img.mercistudio.net/bao-gia-2026/13-prewedding-merci-3.jpg",
           "sections": [
             {
               "title": "Nội dung",
               "items": [
                 "02 váy cưới cô dâu",
                 "02 bộ vest chú rể",
-                "01 áo dài hoặc váy thường concept",
+                "01 áo dài / váy thường concept",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
@@ -467,7 +466,8 @@
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
                 "02 ảnh phóng tráng gương 60 × 90 cao cấp",
-                "10 ảnh khung Hàn Quốc",
+                "Bộ khung 10 ảnh Hàn Quốc",
+                "02 ảnh để bàn 15 × 21",
                 "20 ảnh chỉnh sửa Photoshop"
               ]
             },
@@ -476,16 +476,16 @@
               "items": [
                 "01 váy cưới cô dâu dòng Merci Bridal",
                 "01 áo dài cô dâu dòng Merci Bridal",
-                "01 bộ vest chú rể",
-                "01 lần makeup & làm tóc cô dâu ngày ăn hỏi tại studio",
-                "01 lần makeup & làm tóc cô dâu ngày cưới tại studio",
-                "07 cặp áo bê tráp nhà trai và nhà gái"
+                "01 bộ vest chú rể (hoặc áo dài chú rể)",
+                "01 lần makeup & làm tóc cô dâu Ăn hỏi tại studio",
+                "01 lần makeup & làm tóc cô dâu Cưới tại studio",
+                "07 cặp áo bê tráp nhà trai + nhà gái"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -493,21 +493,21 @@
           ]
         },
         {
-          "name": "STUDIO 4",
-          "price": "8.000.000",
+          "name": "MERCI 4",
+          "price": "7.900.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
-          "note": "Merci House + Ngoại cảnh",
-          "image": "https://img.mercistudio.net/bao-gia-2026/14-prewedding-studio-4.jpg",
+          "note": "Studio + Ngoại cảnh",
+          "image": "https://img.mercistudio.net/bao-gia-2026/14-prewedding-merci-4.jpg",
           "sections": [
             {
               "title": "Nội dung",
               "items": [
                 "02 váy cưới cô dâu",
                 "02 bộ vest chú rể",
-                "01 áo dài hoặc váy thường concept",
+                "01 áo dài / váy thường concept",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
@@ -515,7 +515,8 @@
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
                 "02 ảnh phóng tráng gương 60 × 90 cao cấp",
-                "15 ảnh khung Hàn Quốc",
+                "Bộ khung 10 ảnh Hàn Quốc",
+                "04 ảnh để bàn 15 × 21",
                 "25 ảnh chỉnh sửa Photoshop"
               ]
             },
@@ -523,17 +524,17 @@
               "title": "Dịch vụ ngày cưới",
               "items": [
                 "01 váy cưới cô dâu dòng Merci Bridal",
-                "01 áo dài cô dâu dòng Merci Bridal",
+                "Cặp áo dài cô dâu & chú rể dòng Merci Bridal",
                 "01 bộ vest chú rể",
-                "01 lần makeup & làm tóc cô dâu ngày ăn hỏi tại studio",
-                "01 lần makeup & làm tóc cô dâu ngày cưới tại studio",
-                "07 cặp áo bê tráp nhà trai và nhà gái"
+                "01 lần makeup & làm tóc cô dâu Ăn hỏi tại studio",
+                "01 lần makeup & làm tóc cô dâu Cưới tại studio",
+                "07 cặp áo bê tráp nhà trai + nhà gái"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -541,21 +542,21 @@
           ]
         },
         {
-          "name": "STUDIO 5",
-          "price": "11.000.000",
+          "name": "MERCI 5",
+          "price": "10.500.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
-          "note": "Merci House + Ngoại cảnh",
-          "image": "https://img.mercistudio.net/bao-gia-2026/15-prewedding-studio-5.jpg",
+          "note": "Studio + Ngoại cảnh",
+          "image": "https://img.mercistudio.net/bao-gia-2026/15-prewedding-merci-5.jpg",
           "sections": [
             {
               "title": "Nội dung",
               "items": [
                 "02 váy cưới cô dâu",
                 "02 bộ vest chú rể",
-                "01 áo dài hoặc váy thường concept",
+                "01 áo dài / váy thường concept",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
@@ -563,25 +564,26 @@
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
                 "02 ảnh phóng tráng gương 60 × 90 kèm khung cao cấp",
-                "15 ảnh khung Hàn Quốc",
+                "Bộ khung 15 ảnh Hàn Quốc",
+                "04 ảnh để bàn 15 × 21",
                 "30 ảnh chỉnh sửa Photoshop"
               ]
             },
             {
               "title": "Dịch vụ ngày cưới",
               "items": [
-                "01 váy cưới cô dâu dòng Luxury",
-                "01 áo dài cô dâu dòng Merci Bridal",
+                "01 váy cưới cô dâu dòng Luxury trị giá 8 – 10 triệu",
+                "Cặp áo dài cô dâu & chú rể dòng Merci Bridal",
                 "01 bộ vest chú rể",
-                "01 lần makeup & làm tóc cô dâu ngày ăn hỏi tại studio",
-                "01 lần makeup & làm tóc cô dâu ngày cưới tại studio",
-                "07 cặp áo bê tráp nhà trai và nhà gái"
+                "01 lần makeup & làm tóc cô dâu Ăn hỏi tại studio",
+                "01 lần makeup & làm tóc cô dâu Cưới tại studio",
+                "07 cặp áo bê tráp nhà trai + nhà gái"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -589,21 +591,21 @@
           ]
         },
         {
-          "name": "STUDIO 6",
+          "name": "MERCI 6",
           "price": "12.000.000",
           "unit": "Trọn gói — đã bao gồm hậu kỳ",
           "note": "Hà Nội / Ninh Bình / Quảng Ninh / Hải Phòng / Vĩnh Phúc",
-          "image": "https://img.mercistudio.net/bao-gia-2026/16-prewedding-studio-6.jpg",
+          "image": "https://img.mercistudio.net/bao-gia-2026/16-prewedding-merci-6.jpg",
           "sections": [
             {
               "title": "Nội dung",
               "items": [
                 "02 váy cưới cô dâu",
                 "02 bộ vest chú rể",
-                "01 áo dài hoặc váy thường concept",
+                "01 áo dài / váy thường concept",
                 "01 lần makeup & làm tóc",
                 "01 thợ chụp + 01 thợ phụ",
-                "Hoa lụa cầm tay và phụ kiện"
+                "Hoa lụa cầm tay, phụ kiện"
               ]
             },
             {
@@ -611,25 +613,26 @@
               "items": [
                 "Bàn giao toàn bộ file ảnh gốc",
                 "02 ảnh phóng tráng gương 60 × 90 cao cấp",
-                "15 ảnh khung Hàn Quốc",
+                "Bộ khung 15 ảnh Hàn Quốc",
+                "04 ảnh để bàn 15 × 21",
                 "35 ảnh chỉnh sửa Photoshop"
               ]
             },
             {
               "title": "Dịch vụ ngày cưới",
               "items": [
-                "01 váy cưới cô dâu dòng Luxury",
-                "01 áo dài cô dâu dòng Merci Bridal",
+                "01 váy cưới cô dâu dòng Luxury trị giá 8 – 10 triệu",
+                "Cặp áo dài cô dâu & chú rể dòng Merci Bridal",
                 "01 bộ vest chú rể",
-                "01 lần makeup & làm tóc cô dâu ngày ăn hỏi tại studio",
-                "01 lần makeup & làm tóc cô dâu ngày cưới tại studio",
-                "07 cặp áo bê tráp nhà trai và nhà gái"
+                "01 lần makeup & làm tóc cô dâu Ăn hỏi tại studio",
+                "01 lần makeup & làm tóc cô dâu Cưới tại studio",
+                "07 cặp áo bê tráp nhà trai + nhà gái"
               ]
             },
             {
               "title": "Ưu đãi khách hàng",
               "items": [
-                "Giảm 50% gói chụp bầu và chụp trẻ em",
+                "Tặng giảm 50% gói chụp bầu, trẻ em",
                 "01 voucher giảm 50% váy cưới, áo dài Merci Bridal",
                 "01 voucher giảm giá mua vest tại ADAM / Tuxedo"
               ]
@@ -640,6 +643,16 @@
       "footnote": [
         "Giá chưa bao gồm chi phí đi lại cho ekip và vé vào cửa điểm chụp (nếu có).",
         "Báo giá có hiệu lực 30 ngày kể từ ngày gửi. Lịch chụp được giữ sau khi khách đặt cọc tối thiểu 1.000.000 VNĐ."
+      ],
+      "extras": [
+        {
+          "title": "Quy trình",
+          "image": "https://img.mercistudio.net/bao-gia-2026/16a-prewedding-quy-trinh.jpg"
+        },
+        {
+          "title": "Điều khoản",
+          "image": "https://img.mercistudio.net/bao-gia-2026/16b-prewedding-dieu-khoan.jpg"
+        }
       ]
     },
     {

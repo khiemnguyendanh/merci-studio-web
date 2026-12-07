@@ -17,7 +17,7 @@ type Pkg = {
     rows?: Row[]; // bảng giá lẻ (makeup): mỗi dòng 1 dịch vụ + giá
     sections: { title: string; items: string[] }[];
 };
-type Group = { id: string; title: string; packages: Pkg[]; footnote: string[] };
+type Group = { id: string; title: string; packages: Pkg[]; footnote: string[]; extras?: { title: string; image: string }[] };
 
 const groups = pricing.groups as Group[];
 const tabLabel: Record<string, string> = {
@@ -137,6 +137,15 @@ export default function PricingSection({ onBook }: { onBook: () => void }) {
                 })}
             </div>
 
+            {group.extras && group.extras.length > 0 && (
+                <div style={{ marginTop: 18, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                    {group.extras.map((x) => (
+                        <button key={x.image} type="button" onClick={() => setPreview({ src: x.image, alt: `${tabLabel[group.id] || group.title} - ${x.title}` })} style={{ ...chip(false), fontSize: 12.5, letterSpacing: 1.6 }}>
+                            XEM {x.title.toUpperCase()}
+                        </button>
+                    ))}
+                </div>
+            )}
             {group.footnote.length > 0 && (
                 <div style={{ marginTop: 18, fontSize: 12, lineHeight: 1.7, color: TAN, fontWeight: 300 }}>
                     {group.footnote.map((n) => <div key={n}>* {n}</div>)}
