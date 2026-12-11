@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { headers } from 'next/headers';
 import { getDriveFolderOg } from '@/lib/server/drive-og';
 import { findPublicContent, listPublicContent } from '@/lib/server/firestore-metadata';
-import { findPublicBlogBySlug, publicBlogs } from '@/lib/server/blogs';
+import { blogsIncluding, findPublicBlogBySlug, publicBlogs } from '@/lib/server/blogs';
 import { STUDIO_LOCATIONS } from '@/lib/locations';
 import { faqs } from '@/lib/faq';
 import ClientOnlyHome from './ClientOnlyHome';
@@ -67,6 +67,60 @@ function stripToParagraphs(raw: string): string[] {
     .map((line) => line.replace(/\s+/g, ' ').trim())
     .filter((line) => line.length > 0)
     .slice(0, 60);
+}
+
+// Noi dung blog la markdown rut gon: "## ", "### ", "- ", "![alt](url)" mot dong,
+// con lai la doan van. Giu dung cau truc H2/H3/danh sach/anh cho bot doc.
+function BlogBody({ content }: { content: string }) {
+  const blocks: React.ReactNode[] = [];
+  let list: string[] = [];
+  const flush = () => {
+    if (list.length) blocks.push(<ul key={`ul${blocks.length}`} className="list-disc space-y-1 pl-6">{list.map((li, i) => <li key={i}>{li}</li>)}</ul>);
+    list = [];
+  };
+  for (const raw of content.replace(/\r/g, '').split('\n')) {
+    const line = raw.trim().replace(/\*\*([^*]+)\*\*/g, '$1');
+    if (!line) { flush(); continue; }
+    const img = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/.exec(line);
+    if (/^[-*]\s+/.test(line)) { list.push(line.replace(/^[-*]\s+/, '')); continue; }
+    flush();
+    const key = `b${blocks.length}`;
+    if (img) {
+      // eslint-disable-next-line @next/next/no-img-element
+      blocks.push(<img key={key} src={img[2]} alt={img[1]} loading="lazy" className="w-full rounded-xl" />);
+    } else if (/^###\s+/.test(line)) {
+      blocks.push(<h3 key={key} className="pt-2 font-serif text-xl font-semibold">{line.replace(/^###\s+/, '')}</h3>);
+    } else if (/^##\s+/.test(line)) {
+      blocks.push(<h2 key={key} className="pt-4 font-serif text-2xl font-semibold">{line.replace(/^##\s+/, '')}</h2>);
+    } else if (!/^#\s/.test(line)) {
+      blocks.push(<p key={key}>{line}</p>);
+    }
+  }
+  flush();
+  return <>{blocks}</>;
+}
+
+// Link noi bo tu bai blog ve trang dich vu dung chu de (dua suc manh SEO ve trang ra tien).
+const SERVICE_LINKS: { re: RegExp; href: string; label: string }[] = [
+  { re: /váy|đầm|douyin/i, href: '/vay-cuoi', label: 'Xem mẫu váy cưới Douyin tại Merci' },
+  { re: /vest|chú rể/i, href: '/vest', label: 'Xem mẫu vest cưới chú rể' },
+  { re: /phóng sự|quay phim|phim cưới/i, href: '/video', label: 'Xem phim phóng sự cưới' },
+  { re: /chụp|concept|prewedding|ảnh cưới|album/i, href: '/bo-su-tap', label: 'Xem album ảnh cưới thực tế' },
+];
+
+function serviceLinksFor(text: string) {
+  return [...SERVICE_LINKS.filter((l) => l.re.test(text)).slice(0, 2), { re: /./, href: '/dat-lich', label: 'Đặt lịch thử váy và tư vấn miễn phí' }];
+}
+
+function relatedBlogs<T extends { id: string; title: string; hashtags?: string[] }>(blog: T, all: T[]) {
+  const words = (s: string) => new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2));
+  const mine = words(`${blog.title} ${(blog.hashtags || []).join(' ')}`);
+  return all
+    .filter((b) => b.id !== blog.id)
+    .map((b) => ({ b, score: [...words(`${b.title} ${(b.hashtags || []).join(' ')}`)].filter((w) => mine.has(w)).length }))
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 6)
+    .map((x) => x.b);
 }
 
 const NAV_LINKS = [
@@ -166,7 +220,7 @@ async function buildSsrContent(slugParts?: string[]) {
           </p>
           {blogs.length > 0 && (
             <ul className="mt-8 space-y-5">
-              {blogs.slice(0, 30).map((b) => (
+              {blogs.map((b) => (
                 <li key={b.id} className="border-b border-[#e8dfd2] pb-4">
                   <Link href={`/${b.slug || b.id}`} className="font-serif text-xl font-semibold text-[#2b241e] hover:underline">
                     {b.title}
@@ -216,23 +270,37 @@ async function buildSsrContent(slugParts?: string[]) {
   if (slugParts?.length === 1) {
     const blog = await findPublicBlogBySlug(slug).catch(() => null);
     if (blog) {
-      const paragraphs = stripToParagraphs(blog.content);
-      const { blogs } = await publicBlogs().catch(() => ({ blogs: [] }));
-      const related = blogs.filter((b) => b.id !== blog.id).slice(0, 6);
+      const related = relatedBlogs(blog, await blogsIncluding(null).catch(() => []));
+      const isHtml = /<\/?(p|div|h[1-6])\b/i.test(blog.content);
+      const published = blog.createdAt ? new Date(blog.createdAt) : null;
       return (
         <SsrShell>
           <article>
+            <nav aria-label="Breadcrumb" className="mb-4 text-xs text-[#7d6a52]">
+              <Link href="/" className="hover:underline">Trang chủ</Link> › <Link href="/blog" className="hover:underline">Kinh nghiệm cưới</Link>
+            </nav>
             <h1 className="font-serif text-4xl font-semibold leading-tight">{blog.title}</h1>
-            {blog.metaDesc && <p className="mt-4 text-base font-medium leading-7 text-[#5c5044]">{blog.metaDesc}</p>}
+            <p className="mt-3 text-xs text-[#7d6a52]">
+              Đội ngũ tư vấn Merci Studio
+              {published && <> · <time dateTime={published.toISOString()}>{published.toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}</time></>}
+            </p>
             {blog.coverUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={blog.coverUrl} alt={blog.title} className="mt-6 max-h-96 w-full rounded-xl object-cover" />
             )}
             <div className="mt-6 space-y-4 text-base leading-8 text-[#2b241e]">
-              {paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+              {isHtml
+                ? stripToParagraphs(blog.content).map((p, i) => <p key={i}>{p}</p>)
+                : <BlogBody content={blog.content} />}
             </div>
+            <aside className="mt-8 rounded-xl border border-[#e8dfd2] bg-white p-5">
+              <p className="font-semibold">Ghé Merci để thử trực tiếp</p>
+              <ul className="mt-2 space-y-1 text-sm">
+                {serviceLinksFor(`${blog.title} ${blog.content.slice(0, 3000)}`).map((l) => (
+                  <li key={l.href}><Link href={l.href} className="text-[#7a5c44] underline">{l.label}</Link></li>
+                ))}
+              </ul>
+            </aside>
             {blog.hashtags?.length > 0 && (
               <p className="mt-6 text-xs text-[#7d6a52]">Từ khóa: {blog.hashtags.join(', ')}</p>
             )}

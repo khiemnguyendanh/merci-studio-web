@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { findPublicContent, type PublicContentMetadata } from '@/lib/server/firestore-metadata';
 import { faqs } from '@/lib/faq';
+import { findPublicBlogBySlug, type PublicBlog } from '@/lib/server/blogs';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '');
 const defaultImage = `${siteUrl}/og-merci-studio-v2.png`;
@@ -64,7 +65,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // JSON-LD theo trang: FAQ ở trang chủ, BlogPosting ở bài viết, ImageGallery ở album, BreadcrumbList ở trang con.
-function structuredDataFor(slug: string, content: PublicContentMetadata | null) {
+// Rut cap hoi-dap tu muc "## Câu hỏi thường gặp" (dang "### <hoi>" + doan tra loi).
+function blogFaq(markdown: string) {
+  const lines = markdown.replace(/\r/g, '').split('\n').map((l) => l.trim());
+  const start = lines.findIndex((l) => /^##\s.*(câu hỏi thường gặp|hỏi đáp|giải đáp|faq)/i.test(l));
+  if (start < 0) return [];
+  const out: { q: string; a: string }[] = [];
+  for (let i = start + 1; i < lines.length && !/^##\s/.test(lines[i]); i += 1) {
+    if (/^###\s/.test(lines[i])) out.push({ q: lines[i].replace(/^###\s+/, ''), a: '' });
+    else if (out.length && lines[i] && !/^!\[/.test(lines[i])) out[out.length - 1].a += (out[out.length - 1].a ? ' ' : '') + lines[i].replace(/^[-*]\s+/, '');
+  }
+  return out.filter((x) => x.q && x.a).slice(0, 8);
+}
+
+function structuredDataFor(slug: string, content: PublicContentMetadata | null, blog: PublicBlog | null = null) {
   if (slug === '') {
     return {
       '@context': 'https://schema.org',
@@ -88,6 +102,8 @@ function structuredDataFor(slug: string, content: PublicContentMetadata | null) 
   if (content.type === 'blog') {
     const datePublished = content.publishedAt ? new Date(content.publishedAt).toISOString() : undefined;
     const dateModified = (content.updatedAt || content.publishedAt) ? new Date(content.updatedAt || content.publishedAt!).toISOString() : undefined;
+    const faq = blog ? blogFaq(blog.content) : [];
+    const words = blog ? blog.content.replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length : undefined;
     return [
       {
         '@context': 'https://schema.org',
@@ -100,9 +116,16 @@ function structuredDataFor(slug: string, content: PublicContentMetadata | null) 
         inLanguage: 'vi-VN',
         datePublished,
         dateModified,
-        author: { '@id': `${siteUrl}/#business` },
+        wordCount: words,
+        keywords: blog?.hashtags?.length ? blog.hashtags.join(', ') : undefined,
+        author: { '@type': 'Organization', name: 'Merci Studio', url: siteUrl, '@id': `${siteUrl}/#business` },
         publisher: { '@id': `${siteUrl}/#business` }
       },
+      ...(faq.length >= 2 ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+      }] : []),
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -143,10 +166,12 @@ export default async function CatchAllLayout({ children, params }: { children: R
   const { slug: parts } = await params;
   const slug = slugOf(parts);
   let content: PublicContentMetadata | null = null;
+  let blog: PublicBlog | null = null;
   if (parts?.length === 1 && !reservedMetadata[slug]) {
     content = await findPublicContent(slug).catch(() => null);
+    if (content?.type === 'blog') blog = await findPublicBlogBySlug(slug).catch(() => null);
   }
-  const data = structuredDataFor(slug, content);
+  const data = structuredDataFor(slug, content, blog);
   return (
     <>
       {data && (

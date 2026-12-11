@@ -3,7 +3,7 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { cachedJson } from './edge-cache';
 import { MANIFEST_KEY } from './photo-manifest';
 import { albumIntro } from '@/lib/album-copy';
-import { publicBlogs } from './blogs';
+import { findPublicBlogBySlug, publicBlogs } from './blogs';
 
 type FirestoreValue = { stringValue?: string; integerValue?: string; doubleValue?: number };
 type FirestoreDocument = { name: string; fields?: Record<string, FirestoreValue> };
@@ -165,7 +165,13 @@ export async function findPublicContent(slug: string): Promise<PublicContentMeta
     const title = field(document, 'title');
     return field(document, 'slug') === slug || createSlug(title) === slug || id === slug;
   });
-  return blog ? blogToContent(blog, slug) : null;
+  if (blog) return blogToContent(blog, slug);
+  // Bai vua dang, danh sach cache chua co.
+  const fresh = await findPublicBlogBySlug(slug).catch(() => null);
+  return fresh ? {
+    type: 'blog', title: fresh.title, slug: fresh.slug, description: fresh.metaDesc || fresh.title,
+    coverUrl: fresh.coverUrl, publishedAt: fresh.createdAt || undefined, updatedAt: fresh.updatedAt || undefined
+  } : null;
 }
 
 export async function listPublicContent(): Promise<PublicContentMetadata[]> {

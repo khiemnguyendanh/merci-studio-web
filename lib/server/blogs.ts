@@ -75,7 +75,34 @@ function slugifyBlog(value: string) {
     .replace(/\s+/g, '-').replace(/[^\w-]+/g, '').replace(/--+/g, '-').replace(/^-|-$/g, '');
 }
 
+// Bai vua dang chua co trong ban cache danh sach (1 gio): hoi thang Firestore
+// theo slug, ket qua (ke ca "khong co") cache 10 phut cho tung slug. Neu khong,
+// bai moi bi tra noindex suot mot gio dau dung luc Google vao lan dau.
+async function loadBySlug(slug: string): Promise<PublicBlog[] | null> {
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+  if (!projectId || !apiKey) return null;
+  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery?key=${apiKey}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'merci_blogs' }], where: { fieldFilter: { field: { fieldPath: 'slug' }, op: 'EQUAL', value: { stringValue: slug } } }, limit: 1 } }),
+    cache: 'no-store'
+  });
+  if (!response.ok) return null;
+  const rows = await response.json() as { document?: FirestoreDocument }[];
+  return rows.filter((r) => r.document).map((r) => toBlog(r.document!));
+}
+
 export async function findPublicBlogBySlug(slug: string): Promise<PublicBlog | null> {
   const { blogs } = await publicBlogs();
-  return blogs.find((b) => b.slug === slug || slugifyBlog(b.title) === slug || b.id === slug) || null;
+  const hit = blogs.find((b) => b.slug === slug || slugifyBlog(b.title) === slug || b.id === slug);
+  if (hit || !/^[a-z0-9]+(-[a-z0-9]+){2,}$/.test(slug) || slug.length > 100) return hit || null;
+  const { data } = await cachedJson<PublicBlog[]>(`public-content/blog-slug/${slug}`, 600, () => loadBySlug(slug));
+  return data?.[0] || null;
+}
+
+// Bai moi nhat co the chua nam trong ban cache: ghep them vao dau danh sach.
+export async function blogsIncluding(blog: PublicBlog | null): Promise<PublicBlog[]> {
+  const { blogs } = await publicBlogs();
+  return blog && !blogs.some((b) => b.id === blog.id) ? [blog, ...blogs] : blogs;
 }
