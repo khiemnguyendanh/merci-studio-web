@@ -30,20 +30,28 @@ function inputForSharp(srcPath) {
 }
 
 // Tên thư mục tiếng Việt trên NTFS có thể lưu ở dạng Unicode NFD — so khớp sau khi chuẩn hoá.
+// Ổ E có CẢ HAI "Mẫu" (NFC và NFD) cùng hiện một tên; bản NFC gần như trống.
+// Chọn bản có nhiều thư mục danh mục nhất, nếu không manifest mất gần hết album.
 function resolveSource(requested) {
-  if (fs.existsSync(requested)) return requested;
   const parts = path.resolve(requested).split(path.sep);
-  let current = parts[0] + path.sep;
+  let candidates = [parts[0] + path.sep];
   for (const part of parts.slice(1)) {
     if (!part) continue;
     const wanted = part.normalize('NFC').toLowerCase();
-    const found = fs.readdirSync(current).find((name) => name.normalize('NFC').toLowerCase() === wanted);
-    if (!found) return requested;
-    current = path.join(current, found);
+    candidates = candidates.flatMap((dir) => {
+      try {
+        return fs.readdirSync(dir).filter((name) => name.normalize('NFC').toLowerCase() === wanted).map((name) => path.join(dir, name));
+      } catch {
+        return [];
+      }
+    });
+    if (!candidates.length) return requested;
   }
-  return current;
+  const size = (dir) => { try { return listDirs(dir).length; } catch { return -1; } };
+  return candidates.sort((a, b) => size(b) - size(a));
 }
-const SOURCE = resolveSource(process.argv[2] || 'E:\\Mẫu\\ANH WEB');
+const SOURCES = [].concat(resolveSource(process.argv[2] || 'E:\\Mẫu\\ANH WEB'));
+const SOURCE = SOURCES[0];
 const OUT_ROOT = path.join(process.cwd(), '.cache', 'photos');
 const PUBLIC_BASE = (process.env.PHOTOS_PUBLIC_BASE || 'https://img.mercistudio.net/photos').replace(/\/+$/, '');
 const WEB_MAX = 1920;
@@ -153,19 +161,20 @@ async function main() {
     console.error('Không tìm thấy thư mục nguồn:', SOURCE);
     process.exit(1);
   }
+  console.log('Nguồn ảnh:', SOURCES.map((s) => `${s} (${listDirs(s).length} danh mục)`).join(' + '));
   fs.mkdirSync(OUT_ROOT, { recursive: true });
   const albums = [];
   const stats = { processed: 0, skipped: 0, failed: 0, albums: 0 };
   const failures = [];
 
-  for (const categoryFolder of listDirs(SOURCE)) {
+  const categoryDirs = SOURCES.flatMap((root) => listDirs(root).map((name) => ({ name, dir: path.join(root, name) })));
+  for (const { name: categoryFolder, dir: categoryDir } of categoryDirs) {
     const key = folderKey(categoryFolder);
     if (SKIP_CATEGORIES.has(key)) continue;
     // Danh mục đã biết -> dùng tên chuẩn; danh mục mới -> dùng luôn tên thư mục
     // (giữ nguyên dấu) để mọi thư mục mới đều lên web, không bị bỏ qua.
     const category = CATEGORY_MAP[key] || categoryFolder.trim();
     const catSlug = slugify(categoryFolder);
-    const categoryDir = path.join(SOURCE, categoryFolder);
 
     // Album = mỗi thư mục con; NGOÀI RA nếu thư mục danh mục có ảnh đặt trực tiếp
     // (không tạo thư mục con) thì gom thành 1 album cùng tên danh mục.
