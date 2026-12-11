@@ -251,7 +251,31 @@ async function main() {
   const manifestBuf = Buffer.from(JSON.stringify(local));
   await putObject(PREFIX + 'manifest.json', manifestBuf, contentType('manifest.json'), 'public, max-age=60', md5(manifestBuf));
   console.log('\nXONG:', stats, `\nmanifest: https://img.mercistudio.net/${PREFIX}manifest.json`);
+
+  // Album moi: bao Bing/Copilot doc trang album ngay (IndexNow). Google tu doc
+  // lai sitemap. Loi mang khong lam hong viec upload anh.
+  const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mercistudio.net';
+  const stateFile = path.join(SRC, '..', 'indexnow-state.json');
+  let known = new Set();
+  try { known = new Set(JSON.parse(fs.readFileSync(stateFile, 'utf8'))); } catch {}
+  const slugs = local.albums.map((a) => a.slug).filter((s) => !known.has(s)).slice(0, 100);
+  if (slugs.length) {
+    try {
+      const res = await fetch('https://api.indexnow.org/indexnow', {
+        method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host: 'www.mercistudio.net', key: INDEXNOW_KEY, keyLocation: `https://www.mercistudio.net/${INDEXNOW_KEY}.txt`, urlList: slugs.map((s) => `${site}/${s}`) }),
+        signal: AbortSignal.timeout(10000)
+      });
+      console.log(`IndexNow: ${res.status} cho ${slugs.length} URL moi`);
+      if (res.ok || res.status === 202) {
+        slugs.forEach((s) => known.add(s));
+        fs.writeFileSync(stateFile, JSON.stringify([...known]));
+      }
+    } catch (e) { console.log('IndexNow lỗi (bỏ qua):', e.message); }
+  }
 }
+
+const INDEXNOW_KEY = '498a6903ac234790fa64fdf13c546d8a';
 
 main().catch((e) => {
   console.error('\nLỗi:', e.message);

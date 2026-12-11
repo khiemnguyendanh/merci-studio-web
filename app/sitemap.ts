@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { listPublicContent } from '@/lib/server/firestore-metadata';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '');
+const xmlSafe = (url: string) => url.replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, '&amp;').replace(/</g, '%3C').replace(/>/g, '%3E').replace(/"/g, '%22');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -25,7 +26,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: ts && ts > 0 ? new Date(ts) : undefined,
         changeFrequency: item.type === 'blog' ? 'monthly' : 'weekly',
         priority: item.type === 'blog' ? 0.7 : 0.8,
-        images: item.coverUrl ? [item.coverUrl] : undefined
+        // Next.js ghi URL anh nguyen van vao XML: '&' tran (link Drive "?id=..&sz=..")
+        // lam Google bao loi phan tich cu phap ca sitemap.
+        images: item.coverUrl ? [xmlSafe(item.coverUrl)] : undefined
       };
     });
     return [...staticRoutes, ...dynamicRoutes];

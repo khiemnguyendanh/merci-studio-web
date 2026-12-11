@@ -9,6 +9,7 @@
 import { NextResponse } from 'next/server';
 import { ApiError, errorResponse } from '@/lib/server/api-security';
 import { adminDb } from '@/lib/server/firebase-admin';
+import { submitIndexNow } from '@/lib/server/indexnow';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -85,7 +86,11 @@ export async function POST(request: Request) {
       aiProvider: 'merci-contents',
       sourceTopic: String(body.topic || '').slice(0, 200)
     });
-    return NextResponse.json({ ok: true, id, slug, url: `${SITE}/${slug}` });
+    // Bao Bing/Copilot/ChatGPT Search doc bai moi ngay (IndexNow). Google tu doc
+    // lai sitemap.xml. Loi o day khong lam hong viec dang bai.
+    const pageUrl = `https://www.mercistudio.net/${slug}`;
+    const pinged = await submitIndexNow([pageUrl, 'https://www.mercistudio.net/blog', 'https://www.mercistudio.net']);
+    return NextResponse.json({ ok: true, id, slug, url: `${SITE}/${slug}`, indexNow: pinged.status });
   } catch (error) {
     // Chi nguoi giu ma moi toi duoc day: tra loi cu the de he thong noi dung
     // ghi lai, thay vi "loi may chu" chung chung.
