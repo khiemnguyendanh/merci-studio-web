@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { findPublicContent, type PublicContentMetadata } from '@/lib/server/firestore-metadata';
 import { faqs } from '@/lib/faq';
 import { findPublicBlogBySlug, type PublicBlog } from '@/lib/server/blogs';
+import { publicVideos } from '@/lib/server/videos';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '');
 const defaultImage = `${siteUrl}/og-merci-studio-v2.png`;
@@ -171,7 +172,30 @@ export default async function CatchAllLayout({ children, params }: { children: R
     content = await findPublicContent(slug).catch(() => null);
     if (content?.type === 'blog') blog = await findPublicBlogBySlug(slug).catch(() => null);
   }
-  const data = structuredDataFor(slug, content, blog);
+  let data: unknown = structuredDataFor(slug, content, blog);
+  if (slug === 'video') {
+    // Danh sach phim cho Google (tab Video) va AI: ItemList cac VideoObject.
+    const videos = (await publicVideos().catch(() => [])).slice(0, 50);
+    if (videos.length) data = [data, {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Phim phóng sự cưới Merci Studio',
+      itemListElement: videos.map((v, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'VideoObject',
+          name: v.title,
+          description: `${v.title} - phim do ekip Merci Studio quay dựng.`,
+          thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+          uploadDate: new Date(v.order > 1e12 ? v.order : Date.now()).toISOString(),
+          embedUrl: `https://www.youtube.com/embed/${v.youtubeId}`,
+          contentUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`,
+          publisher: { '@id': `${siteUrl}/#business` }
+        }
+      }))
+    }].filter(Boolean);
+  }
   return (
     <>
       {data && (

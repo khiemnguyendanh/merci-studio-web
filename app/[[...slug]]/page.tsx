@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { getDriveFolderOg } from '@/lib/server/drive-og';
 import { findPublicContent, listPublicContent } from '@/lib/server/firestore-metadata';
 import { blogsIncluding, findPublicBlogBySlug, publicBlogs } from '@/lib/server/blogs';
+import { publicVideos } from '@/lib/server/videos';
 import { STUDIO_LOCATIONS } from '@/lib/locations';
 import { faqs } from '@/lib/faq';
 import ClientOnlyHome from './ClientOnlyHome';
@@ -244,11 +245,25 @@ async function buildSsrContent(slugParts?: string[]) {
     const albums = allContent.filter(
       (item) => item.type === 'album' && (!staticPage.albumFilter || staticPage.albumFilter(item.category || ''))
     );
+    const videos = slug === 'video' ? await publicVideos().catch(() => []) : [];
     return (
       <SsrShell>
         <section>
           <h1 className="font-serif text-4xl font-semibold">{staticPage.h1}</h1>
           <p className="mt-4 text-base leading-7 text-[#5c5044]">{staticPage.intro}</p>
+          {videos.length > 0 && (
+            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {videos.map((v) => (
+                <li key={v.youtubeId} className="rounded-xl border border-[#e8dfd2] bg-white p-3">
+                  <a href={`https://www.youtube.com/watch?v=${v.youtubeId}`} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt={v.title} loading="lazy" className="w-full rounded-lg" />
+                    <span className="mt-2 block font-serif text-base font-semibold text-[#2b241e]">{v.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {albums.length > 0 && (
             <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {albums.slice(0, 24).map((album) => (
