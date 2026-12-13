@@ -72,7 +72,8 @@ const CATEGORY_MAP = {
   'pre-wedding': 'Wedding',
   'wedding': 'Wedding',
   'vay cuoi': 'Váy cưới',
-  'vest': 'Vest'
+  'vest': 'Vest',
+  'ao trap': 'Áo tráp'
 };
 const SKIP_CATEGORIES = new Set(['feedback']);
 const VEST_SIZES = new Set(['S', 'M', 'L', 'XL', 'XXL', 'XXXL']);

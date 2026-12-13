@@ -359,7 +359,7 @@ const ADMIN_EMAILS = Array.from(new Set([
 ]));
 
 // Danh mục Album
-const ALBUM_CATEGORIES = ['Tất cả', 'Wedding', 'Váy cưới', 'Vest', 'Phóng sự cưới', 'Kỷ Yếu', 'Baby / Family', 'Event', 'Concept'];
+const ALBUM_CATEGORIES = ['Tất cả', 'Wedding', 'Váy cưới', 'Vest', 'Áo tráp', 'Phóng sự cưới', 'Kỷ Yếu', 'Baby / Family', 'Event', 'Concept'];
 
 // Component Icon Facebook 
 const FacebookIcon = ({ className }) => (
