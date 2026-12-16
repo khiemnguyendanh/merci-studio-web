@@ -1,4 +1,6 @@
 export type StudioLocation = {
+  slug: string;
+  placeId: string;
   id: string;
   shortLabel: string;
   name: string;
@@ -18,6 +20,8 @@ export type StudioLocation = {
 export const STUDIO_LOCATIONS: StudioLocation[] = [
   {
     id: 'branch-hanoi',
+    slug: 'thue-vay-cuoi-ba-dinh',
+    placeId: 'ChIJHfccxjNTNDERotlt0cNSU6I',
     shortLabel: 'Cơ sở 1 · Hà Nội',
     name: 'Merci Bridal - Váy cưới thiết kế cao cấp',
     streetAddress: '244 Đội Cấn',
@@ -36,6 +40,8 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
   },
   {
     id: 'branch-bacninh',
+    slug: 'chup-anh-cuoi-viet-yen',
+    placeId: 'ChIJWcoArDMTNTERk6iwiP7Tisc',
     shortLabel: 'Cơ sở 2 · Bắc Ninh',
     name: 'Merci Studio - Chụp ảnh top 1 Việt Yên',
     streetAddress: '650 Thân Nhân Trung',

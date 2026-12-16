@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { STUDIO_LOCATIONS } from '@/lib/locations';
 import { listPublicContent } from '@/lib/server/firestore-metadata';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '');
@@ -6,6 +7,7 @@ const xmlSafe = (url: string) => url.replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, '
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
+    ...STUDIO_LOCATIONS.map(loc => ({ url: `${siteUrl}/co-so/${loc.slug}`, priority: 0.9 })),
     { url: siteUrl, changeFrequency: 'weekly', priority: 1, images: [`${siteUrl}/og-merci-studio-v2.png`] },
     { url: `${siteUrl}/bo-su-tap`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${siteUrl}/vay-cuoi`, changeFrequency: 'weekly', priority: 0.8 },

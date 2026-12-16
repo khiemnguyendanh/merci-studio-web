@@ -581,7 +581,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                     <div style={{ fontSize: 12, letterSpacing: 3, color: TAN, marginBottom: 10 }}>ĐỊA CHỈ</div>
                     {STUDIO_LOCATIONS.map((loc) => (
                         <div key={loc.id}>
-                            <a className="footer-link" href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" style={{ color: SUB, textDecoration: 'none' }}>
+                            <a className="footer-link" href={`/co-so/${loc.slug}`} style={{ color: SUB, textDecoration: 'none' }}>
                                 {loc.fullAddress} ↗
                             </a>
                         </div>

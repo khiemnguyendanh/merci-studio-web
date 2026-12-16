@@ -1,0 +1,49 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { STUDIO_LOCATIONS } from '@/lib/locations';
+
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mercistudio.net').replace(/\/$/, '');
+const copy = {
+  'branch-hanoi': {
+    title: 'Thuê váy cưới Ba Đình – Merci Bridal tại 244 Đội Cấn',
+    intro: 'Xem mẫu váy trước ở nhà, rồi đến phòng thử tại 244 Đội Cấn để so phom trên người. Khi gọi đặt lịch, nàng có thể gửi trước ngày cưới và những mẫu muốn thử.',
+    heading: 'Mang gì khi đến thử váy?',
+    tip: 'Nếu đã chọn giày cưới, hãy mang theo để thử độ dài tà. Khi thử váy lễ hoặc váy đi bàn, nàng nên ngồi xuống và bước vài bước như khi chào bàn tiệc. Muốn biết một mẫu còn trống ngày cưới hay không, hãy hỏi tiệm theo đúng ngày nhận và trả váy.',
+    related: '/vay-cuoi', label: 'Xem bộ sưu tập váy cưới', cta: 'Hẹn thử váy'
+  },
+  'branch-bacninh': {
+    title: 'Chụp ảnh cưới Việt Yên – Merci Studio tại 650 Thân Nhân Trung',
+    intro: 'Hai bạn có thể ghé cơ sở Việt Yên để xem bộ ảnh cưới và bàn lịch chụp trước ngày lễ. Khi hẹn, hãy cho studio biết ngày cần có ảnh để cùng tính ngược thời gian chụp và chọn ảnh.',
+    heading: 'Chọn buổi chụp phù hợp với hai bạn',
+    tip: 'Nếu thích một bộ ảnh gọn, ít di chuyển, hãy xem các bộ chụp studio. Nếu muốn chụp ngoại cảnh, hai bạn nên trao đổi trước về địa điểm, thời gian đi lại và phương án khi trời mưa. Lưu lại vài khung hình mình thích sẽ dễ trao đổi hơn chỉ nói tên phong cách.',
+    related: '/chup-anh-cuoi-viet-yen-chuan-bi-gi', label: '5 điều nên chuẩn bị trước buổi chụp ở Việt Yên', cta: 'Hẹn tư vấn chụp ảnh'
+  }
+} as const;
+type Props = { params: Promise<{slug: string}> };
+function branch(slug: string) {
+  const loc = STUDIO_LOCATIONS.find(l => l.slug === slug);
+  if (!loc || !(loc.id in copy)) notFound();
+  return {loc, info: copy[loc.id as keyof typeof copy], url: `${site}/co-so/${slug}`};
+}
+export function generateStaticParams() { return STUDIO_LOCATIONS.map(({slug}) => ({slug})); }
+export async function generateMetadata({params}: Props): Promise<Metadata> {
+  const {info,url} = branch((await params).slug);
+  return {title: {absolute: info.title}, description: info.intro, alternates: {canonical: url}, openGraph: {title: info.title, description: info.intro, url}, twitter: {title: info.title, description: info.intro}};
+}
+export default async function BranchPage({params}: Props) {
+  const {loc,info,url} = branch((await params).slug);
+  const schema = {'@context':'https://schema.org','@type':'WebPage','@id':url,url,name:info.title,mainEntity:{'@id':`${(process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '')}/#${loc.id}`}};
+  return <main className="mx-auto max-w-3xl px-6 py-12 text-stone-800">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}} />
+    <nav><a href="/" className="underline">MERCI Studio</a> / {loc.shortLabel}</nav>
+    <h1 className="my-6 font-serif text-4xl">{info.title}</h1>
+    <p className="text-lg leading-relaxed">{info.intro}</p>
+    <address className="my-5 not-italic">{loc.fullAddress} · <a className="underline" href={`tel:${loc.telephone}`}>0888.999.545</a></address>
+    <div className="flex flex-wrap gap-4"><a href="/dat-lich" className="rounded bg-stone-800 px-5 py-3 text-white">{info.cta}</a><a className="rounded border px-5 py-3" href={loc.mapsUrl}>Chỉ đường trên Google Maps</a></div>
+    <h2 className="mt-10 mb-3 font-serif text-2xl">{info.heading}</h2><p className="leading-relaxed">{info.tip}</p>
+    <a className="mt-3 inline-block underline" href={info.related}>{info.label} →</a>
+    <h2 className="mt-10 mb-3 font-serif text-2xl">Bản đồ {loc.streetAddress}</h2>
+    <iframe title={`Bản đồ ${loc.fullAddress}`} src={loc.embedUrl} loading="lazy" className="h-80 w-full rounded border-0" referrerPolicy="no-referrer-when-downgrade" />
+    <p className="mt-5">Đã ghé {loc.streetAddress}? <a className="underline" href={`https://search.google.com/local/writereview?placeid=${loc.placeId}`}>Chia sẻ trải nghiệm tại cơ sở này trên Google</a>.</p>
+  </main>;
+}
