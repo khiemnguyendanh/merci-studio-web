@@ -7461,8 +7461,8 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                         </div>
                         <div className="text-sm font-light text-slate-500 leading-loose">
                             <div className="text-xs tracking-[0.25em] text-slate-400 mb-2">ĐỊA CHỈ</div>
-                            <div><a href={STUDIO_LOCATIONS[0].mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">244 Đội Cấn, Ba Đình, Hà Nội ↗</a></div>
-                            <div><a href={STUDIO_LOCATIONS[1].mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">650 Thân Nhân Trung, Việt Yên, Bắc Ninh ↗</a></div>
+                            <div><a href={'/co-so/' + STUDIO_LOCATIONS[0].slug} className="hover:text-blue-600 transition-colors">244 Đội Cấn, Ba Đình, Hà Nội ↗</a></div>
+                            <div><a href={'/co-so/' + STUDIO_LOCATIONS[1].slug} className="hover:text-blue-600 transition-colors">650 Thân Nhân Trung, Việt Yên, Bắc Ninh ↗</a></div>
                         </div>
                         <div className="text-sm font-light text-slate-500 leading-loose">
                             <div className="text-xs tracking-[0.25em] text-slate-400 mb-2">LIÊN HỆ</div>

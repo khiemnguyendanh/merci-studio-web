@@ -193,7 +193,7 @@ function SsrShell({ children }: { children: React.ReactNode }) {
             {STUDIO_LOCATIONS.map((loc) => (
               <li key={loc.id}>
                 <strong>{loc.name}:</strong>{' '}
-                <a href={loc.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                <a href={`/co-so/${loc.slug}`} className="underline">
                   {loc.fullAddress}
                 </a>
               </li>
