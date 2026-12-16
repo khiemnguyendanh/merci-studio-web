@@ -51,7 +51,7 @@ export default async function BranchPage({params}: Props) {
     </section>
     <h2 className="mt-10 mb-3 font-serif text-2xl">{info.heading}</h2><p className="leading-relaxed">{info.tip}</p>
     <a className="mt-3 inline-block underline" href={info.related}>{info.label} →</a>
-    <section className="mt-8"><h2 className="mb-2 font-serif text-2xl">Kinh nghiệm từ MERCI</h2>{branchGuides.filter(g => g.branch === loc.id).map(g => <a key={g.slug} className="underline" href={`/kinh-nghiem/${g.slug}`}>{g.title}</a>)}</section>
+    <section className="mt-8"><h2 className="mb-2 font-serif text-2xl">Kinh nghiệm từ MERCI</h2><ul className="list-disc space-y-2 pl-5">{branchGuides.filter(g => g.branch === loc.id).map(g => <li key={g.slug}><a className="underline" href={`/kinh-nghiem/${g.slug}`}>{g.title}</a></li>)}</ul></section>
     <h2 className="mt-10 mb-3 font-serif text-2xl">Bản đồ {loc.streetAddress}</h2>
     <iframe title={`Bản đồ ${loc.fullAddress}`} src={loc.embedUrl} loading="lazy" className="h-80 w-full rounded border-0" referrerPolicy="no-referrer-when-downgrade" />
     <p className="mt-5">Đã ghé {loc.streetAddress}? <a className="underline" href={`https://search.google.com/local/writereview?placeid=${loc.placeId}`}>Chia sẻ trải nghiệm tại cơ sở này trên Google</a>.</p>
