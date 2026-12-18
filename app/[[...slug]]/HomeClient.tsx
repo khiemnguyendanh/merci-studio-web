@@ -4337,56 +4337,33 @@ export default function Home() {
         if (effectiveSelectedImages.size === 0) return alert("Không có ảnh nào được chọn trong bộ lọc hiện tại!");
 
         setIsLoading(true);
-        setLoadingMessage('Đang tải file gốc từ Google Drive và nén ZIP...');
+        setLoadingMessage('Đang chuẩn bị tải từng ảnh gốc…');
         try {
-            const { default: JSZip } = await import('jszip');
-            const zip = new JSZip();
-            const folderName = "Merci_Album_Da_Chon_" + new Date().toISOString().slice(0, 10);
-            const imgFolder = zip.folder(folderName);
             const selectedIds = Array.from(effectiveSelectedImages);
-            const selectedIdSet = effectiveSelectedImages;
-            const allFolders = clientFolders.length > 0 ? clientFolders : [{ id: currentFolderId, name: 'Ảnh đã chọn' }];
             let downloadedCount = 0;
-            const usedNames = new Set();
-
-            for (const folder of allFolders) {
-                if (!folder?.id) continue;
-                setLoadingMessage(`Đang tìm ảnh đã chọn trong ${folder.name || 'folder'}...`);
-                const folderImages = folder.id === activeClientFolderId && loadedImages.length > 0
-                    ? loadedImages
-                    : (await getAllDriveImages(folder.id)).map(normalizeDriveImage);
-
-                for (const img of folderImages) {
-                    if (!selectedIdSet.has(img.id)) continue;
-                    downloadedCount += 1;
-                    setLoadingMessage(`Đang tải file gốc đã chọn ${downloadedCount}/${selectedIds.length}...`);
-                    const originalBlob = await fetchOriginalDriveFileBlob(img);
-                    const ext = img.name?.slice(img.name.lastIndexOf('.')) || '.jpg';
-                    const randStr = `merci_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-                    const targetName = (activeTab === 'tool') ? img.name : `${randStr}${ext}`;
-                    const fileName = dedupeZipFileName(usedNames, targetName, `image_${downloadedCount}.jpg`);
-                    imgFolder?.file(fileName, originalBlob);
-                }
+            for (const [index, id] of selectedIds.entries()) {
+                setLoadingMessage(`Đang tải ảnh ${index + 1}/${selectedIds.length}. Nếu trình duyệt hỏi, hãy cho phép tải nhiều tệp.`);
+                try {
+                    const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?key=${encodeURIComponent(GOOGLE_API_KEY)}`;
+                    let name = loadedImages.find(img => img.id === id)?.name;
+                    if (!name) {
+                        const meta = await fetch(`${url}&fields=name`);
+                        if (!meta.ok) continue;
+                        name = (await meta.json()).name;
+                    }
+                    const res = await fetch(`${url}&alt=media`);
+                    if (!res.ok || !/^(image\/|application\/octet-stream)/i.test(res.headers.get('content-type') || '')) continue;
+                    const blob = await res.blob();
+                    if (!blob.size || !name) continue;
+                    downloadBlob(blob, name);
+                    downloadedCount++;
+                } catch { /* One unavailable file must not stop the remaining downloads. */ }
             }
 
-            if (downloadedCount === 0) {
-                alert('Không tìm thấy ảnh đã chọn trong các folder hiện tại. Hãy thử tải lại link chọn ảnh.');
-                return;
-            }
-
-            setLoadingMessage('Đang nén file ZIP gốc...');
-            const content = await zip.generateAsync({ type: "blob" });
-            const objectUrl = URL.createObjectURL(content);
-            const a = document.createElement('a');
-            a.href = objectUrl;
-            a.download = folderName + "_file_goc.zip";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+            alert(`Đã gửi yêu cầu tải ${downloadedCount}/${selectedIds.length} ảnh riêng lẻ. Nếu thiếu tệp, hãy cho phép tải nhiều tệp hoặc dùng nút tải trên từng ảnh.`);
         } catch (error) {
-            console.error('ZIP original download error:', error);
-            alert("Đã xảy ra lỗi khi tải file gốc / gom file ZIP. Hãy kiểm tra quyền chia sẻ Google Drive rồi thử lại.");
+            console.error('Selected originals download error:', error);
+            alert('Không tải được ảnh đã chọn. Hãy kiểm tra kết nối rồi thử lại.');
         } finally {
             setIsLoading(false);
         }
@@ -6972,7 +6949,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                                 <Copy className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2 text-pink-500" /> <span>Copy + Note</span>
                                             </button>
 
-                                            <button onClick={handleDownloadAllOriginal} className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg md:px-4 md:py-2 md:rounded-xl text-xs md:text-sm font-bold transition-all shadow-sm flex items-center justify-center flex-shrink-0 snap-start">
+                                            <button onClick={showOnlySelected ? handleDownloadSelected : handleDownloadAllOriginal} className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg md:px-4 md:rounded-xl text-xs md:text-sm font-bold transition-all shadow-sm flex items-center justify-center flex-shrink-0 snap-start">
                                                 <FolderDown className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" /> <span>Tải tất cả</span>
                                             </button>
 
