@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 
 const STORAGE_KEY = 'merci_analytics_consent';
@@ -39,6 +40,7 @@ export default function AnalyticsConsent({ gtmId, gaId }: { gtmId?: string; gaId
           <p className="font-serif text-xl font-semibold text-slate-900">Quyền riêng tư của bạn</p>
           <p className="mt-1 text-sm leading-6 text-slate-600">Merci Studio dùng dữ liệu truy cập ẩn danh để cải thiện website và đo hiệu quả nội dung. Bạn có thể từ chối mà vẫn sử dụng đầy đủ chức năng.</p>
           <div className="mt-4 flex flex-wrap justify-end gap-2">
+            <Link href="/chinh-sach-bao-mat" className="mr-auto self-center text-sm text-slate-700 underline">Chính sách quyền riêng tư</Link>
             <button type="button" onClick={() => choose('declined')} className="border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">Từ chối</button>
             <button type="button" onClick={() => choose('accepted')} className="bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Đồng ý</button>
           </div>
