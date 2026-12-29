@@ -228,13 +228,16 @@ async function buildSsrContent(slugParts?: string[]) {
   return (
     <SiteShell>
       <h1 className={H1}>Thuê váy cưới, chụp ảnh cưới tại Hà Nội và Bắc Ninh</h1>
-      <p className="mt-5 max-w-3xl text-lg leading-8 text-[#463a2f]">
-        Merci Studio cho thuê <a href="/vay-cuoi" className="underline underline-offset-4">váy cưới Douyin, váy cưới Luxury</a>, nhận{' '}
-        <a href="/dich-vu/chup-anh-cuoi-ha-noi" className="underline underline-offset-4">chụp ảnh cưới</a>,{' '}
-        <a href="/dich-vu/chup-phong-su-cuoi" className="underline underline-offset-4">chụp phóng sự cưới</a> và{' '}
-        <a href="/dich-vu/makeup-co-dau" className="underline underline-offset-4">makeup cô dâu</a> tại 244 Đội Cấn, Ba Đình, Hà Nội
-        và 650 Thân Nhân Trung, Việt Yên, Bắc Ninh. Xem <a href="/bang-gia" className="underline underline-offset-4">bảng giá 2026</a>.
-      </p>
+      {/* Mỗi ý một dòng ngắn: đoạn văn dài bị ngắt dòng lại khi font tải xong, làm cả trang nhảy (CLS). */}
+      <ul className="mt-5 space-y-1 text-lg leading-8 text-[#463a2f]">
+        <li><a href="/vay-cuoi" className="underline underline-offset-4">Thuê váy cưới Douyin, Luxury</a></li>
+        <li><a href="/dich-vu/chup-anh-cuoi-ha-noi" className="underline underline-offset-4">Chụp ảnh cưới Hà Nội</a></li>
+        <li><a href="/dich-vu/chup-phong-su-cuoi" className="underline underline-offset-4">Chụp phóng sự cưới</a></li>
+        <li><a href="/dich-vu/makeup-co-dau" className="underline underline-offset-4">Makeup cô dâu</a></li>
+        <li><a href="/bang-gia" className="underline underline-offset-4">Bảng giá 2026</a></li>
+        <li>244 Đội Cấn, Ba Đình, Hà Nội</li>
+        <li>650 Thân Nhân Trung, Bắc Ninh</li>
+      </ul>
       {wedding.length > 0 && (
         <section className="mt-12">
           <h2 className="font-serif text-2xl font-semibold md:text-3xl">Album ảnh cưới, váy cưới</h2>
