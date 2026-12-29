@@ -39,7 +39,7 @@ const COPY: Record<string, Copy> = {
       ] }
     ],
     faqs: [
-      { q: 'Thuê váy cưới ở Hà Nội giá bao nhiêu?', a: 'Tại Merci Bridal, váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Dòng Luxury và váy nhập khẩu cao hơn, tính theo từng mẫu. Khách đặt gói chụp ảnh cưới có voucher giảm 50% thuê váy, áo dài.' },
+      { q: 'Thuê váy cưới ở Hà Nội giá bao nhiêu?', a: 'Tại Merci Bridal, váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Dòng Luxury cao hơn, tính theo từng mẫu. Khách đặt gói chụp ảnh cưới có voucher giảm 50% thuê váy, áo dài.' },
       { q: 'Có cần hẹn trước khi đến thử váy không?', a: 'Nên hẹn trước qua 0888.999.545 để tiệm giữ phòng thử và kiểm tra mẫu nàng thích có trống ngày cưới không.' },
       { q: 'Nên đi thử váy cưới trước bao lâu?', a: 'Nên thử trước ngày cưới 1 đến 2 tháng. Mùa cưới cuối năm nên giữ váy sớm hơn.' }
     ],
@@ -61,7 +61,7 @@ const COPY: Record<string, Copy> = {
     sections: [
       { h2: 'Bảng giá chụp ảnh cưới Bắc Ninh 2026', price: priceTable('prewedding', 'Gói chụp Merci House') },
       { h2: 'Gói nào đã kèm đồ cho ngày cưới?', p: [
-        'MERCI 1 chỉ gồm trang phục trong buổi chụp. Từ MERCI 2A trở lên, gói kèm váy cưới và áo dài cô dâu cho ngày cưới, makeup ăn hỏi và ngày cưới tại studio, áo bê tráp cho đội 7 người.',
+        'MERCI 1 chỉ gồm trang phục trong buổi chụp. Từ MERCI 2A trở lên, gói kèm váy cưới và áo dài cô dâu cho ngày cưới, makeup ăn hỏi và ngày cưới tại studio, 7 áo dài bê tráp nữ. Đội nam có nơ hoặc cà vạt ở gói 2A, 2B và có áo từ MERCI 3.',
         'MERCI 5 và MERCI 6 kèm váy cưới dòng Luxury trị giá 8 đến 10 triệu cho ngày cưới.'
       ] },
       { h2: 'Chọn buổi chụp phù hợp', p: ['Thích bộ ảnh gọn, ít di chuyển thì chọn studio. Muốn ngoại cảnh, hai bạn nên trao đổi trước về địa điểm, thời gian đi lại và phương án khi trời mưa. Lưu vài khung hình mình thích sẽ dễ nói chuyện hơn chỉ nói tên phong cách.'] },

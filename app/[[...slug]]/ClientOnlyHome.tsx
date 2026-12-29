@@ -15,7 +15,7 @@ export default function ClientOnlyHome({ ssrContent }: { ssrContent: ReactNode }
 
   return (
     <Suspense fallback={ssrContent}>
-      <HomeClient />
+      <HomeClient serverContent={ssrContent} />
     </Suspense>
   );
 }

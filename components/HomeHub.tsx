@@ -112,7 +112,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
         { value: '10+', label: 'Năm kinh nghiệm của Owner' },
         { value: '1000+', label: 'Cặp đôi đồng hành' },
         { value: '2', label: 'Cơ sở Hà Nội · Bắc Ninh' },
-        { value: '5/5', label: 'Đánh giá từ các cặp đôi' }
+        { value: '5.0', label: 'Điểm Google cơ sở Hà Nội' }
     ];
 
     const services = [
@@ -130,7 +130,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
         { num: '02', title: 'Chọn concept & trang phục', desc: 'Thử váy cưới, vest tại cơ sở; chốt concept, địa điểm và timeline cùng ekip.' },
         { num: '03', title: 'Ngày chụp & ngày cưới', desc: 'Makeup, chụp ảnh và quay phim theo kịch bản đã thống nhất — bạn chỉ cần tận hưởng.' },
         { num: '04', title: 'Chọn ảnh online', desc: 'Nhận gallery riêng tư có mã bảo mật, thả tim chọn ảnh yêu thích mọi lúc mọi nơi.' },
-        { num: '05', title: 'Nhận album & phim', desc: 'Ảnh phóng, album thiết kế và phim hoàn thiện được trao tận tay cô dâu chú rể.' }
+        { num: '05', title: 'Nhận ảnh & phim', desc: 'Ảnh phóng, ảnh để bàn, khung ảnh và phim theo gói đã đặt, trao tận tay cô dâu chú rể.' }
     ];
 
     const reasons = [
@@ -177,7 +177,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                     <button className="btn-3d" onClick={() => navigateToTab('booking')} style={capsBtn(false)}>ĐẶT LỊCH TƯ VẤN</button>
                 </div>
                 <div className="animate-in fade-in" style={{ animationDelay: '380ms', marginTop: 'clamp(22px, 3vw, 30px)', display: 'flex', flexWrap: 'wrap', gap: '8px 22px', justifyContent: 'center', alignItems: 'center', fontSize: 10.5, letterSpacing: 2.2, color: TAN }}>
-                    <span style={{ color: BROWN }}>★★★★★ 5/5</span>
+                    <span style={{ color: BROWN }}>★ 5.0 TRÊN GOOGLE</span>
                     <span aria-hidden="true" style={{ width: 22, height: 1, background: LINE }} />
                     <span>VÁY CƯỚI DOUYIN</span>
                     <span aria-hidden="true" style={{ width: 22, height: 1, background: LINE }} />
@@ -187,11 +187,11 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
             {/* hero image strip */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 16, padding: '0 clamp(16px, 4vw, 64px)', alignItems: 'end', perspective: 1400 }}>
                 <Reveal delay={0}>
-                    <Image {...imgProps} src={IMG.strip1} alt="Cô dâu tại Merci Studio"
+                    <Image {...imgProps} src={IMG.strip1} alt="Cô dâu tại Merci Studio" fetchPriority="high" priority
                         style={{ width: '100%', height: 'clamp(240px, 30vw, 360px)', objectFit: 'cover', display: 'block' }} />
                 </Reveal>
                 <Reveal delay={110}>
-                    <Image {...imgProps} src={IMG.strip2} alt="Cặp đôi tại Merci Studio" fetchPriority="high" priority
+                    <Image {...imgProps} src={IMG.strip2} alt="Cặp đôi tại Merci Studio" loading="eager"
                         style={{ width: '100%', height: 'clamp(280px, 35vw, 420px)', objectFit: 'cover', display: 'block' }} />
                 </Reveal>
                 <Reveal delay={220}>
@@ -420,7 +420,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
             <section style={{ padding: 'clamp(54px, 8vw, 96px) 0', overflow: 'hidden', borderBottom: `1px solid ${LINE}` }}>
                 <Reveal style={{ padding: '0 clamp(20px, 5vw, 72px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '28px 60px', alignItems: 'end' }}>
                     <div>
-                        <div style={{ fontSize: 11, letterSpacing: 3.5, color: TAN, marginBottom: 14 }}>LOVE NOTES · 5/5</div>
+                        <div style={{ fontSize: 11, letterSpacing: 3.5, color: TAN, marginBottom: 14 }}>LOVE NOTES</div>
                         <h2 style={{ fontFamily: serif, fontSize: 'clamp(34px, 5vw, 60px)', lineHeight: 1.05, fontWeight: 500, margin: 0 }}>
                             Những lời thương<br /><em style={{ fontWeight: 400 }}>được gửi lại</em>
                         </h2>
@@ -430,7 +430,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                             Không có lời giới thiệu nào chân thật hơn cảm nhận của những cô dâu, chú rể đã đồng hành cùng Merci. Mỗi tin nhắn là một kỷ niệm chúng tôi luôn trân trọng.
                         </p>
                         <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 12, color: BROWN }}>
-                            <span aria-label="5 trên 5 sao" style={{ letterSpacing: 4, fontSize: 16 }}>★★★★★</span>
+                            <span aria-hidden="true" style={{ fontSize: 16 }}>♥</span>
                             <span style={{ width: 36, height: 1, background: LINE }} />
                             <span style={{ fontSize: 11, letterSpacing: 2 }}>VÀ CÒN NHIỀU HƠN THẾ</span>
                         </div>

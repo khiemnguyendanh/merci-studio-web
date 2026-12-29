@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/bang-gia`, changeFrequency: 'monthly', priority: 0.9 },
     ...SERVICE_PAGES.map((p) => ({ url: `${siteUrl}/dich-vu/${p.slug}`, priority: 0.9 })),
     { url: `${siteUrl}/kinh-nghiem`, changeFrequency: 'weekly', priority: 0.8 },
-    ...branchGuides.map(g => ({ url: `${siteUrl}/kinh-nghiem/${g.slug}`, priority: 0.7 })),
+    ...branchGuides.map(g => ({ url: `${siteUrl}/kinh-nghiem/${g.slug}`, lastModified: g.date, priority: 0.7 })),
     ...STUDIO_LOCATIONS.map(loc => ({ url: `${siteUrl}/co-so/${loc.slug}`, priority: 0.9 })),
     { url: siteUrl, changeFrequency: 'weekly', priority: 1, images: [`${siteUrl}/og-merci-studio-v2.png`] },
     { url: `${siteUrl}/bo-su-tap`, changeFrequency: 'weekly', priority: 0.9 },

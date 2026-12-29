@@ -26,12 +26,12 @@ export default function FeedbackPage({ images = feedbackImages }: { images?: Fee
         <div className="feedback-page">
             <header className="feedback-page-header">
                 <div>
-                    <p className="feedback-page-kicker">LOVE NOTES · 5/5</p>
+                    <p className="feedback-page-kicker">LOVE NOTES</p>
                     <h1>Những lời thương<br /><em>được gửi lại</em></h1>
                 </div>
                 <div className="feedback-page-intro">
                     <p>Không có lời giới thiệu nào chân thật hơn cảm nhận của những cô dâu, chú rể đã đồng hành cùng Merci. Mỗi tin nhắn là một kỷ niệm chúng tôi luôn trân trọng.</p>
-                    <div className="feedback-page-rating"><span aria-label="5 trên 5 sao">★★★★★</span><i /><small>VÀ CÒN NHIỀU HƠN THẾ</small></div>
+                    <div className="feedback-page-rating"><span aria-hidden="true">♥</span><i /><small>VÀ CÒN NHIỀU HƠN THẾ</small></div>
                 </div>
             </header>
 

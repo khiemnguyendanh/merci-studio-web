@@ -1,16 +1,6 @@
 export const branchGuides = [
   {
-    slug: 'thu-makeup-co-dau-ha-noi', branch: 'branch-hanoi', title: 'Thử makeup cô dâu ở Hà Nội: xem lớp nền dưới hai nguồn sáng',
-    description: 'Cách so màu nền, son và kiểu tóc khi thử makeup cô dâu tại Hà Nội để chọn layout phù hợp cho cả lễ ban ngày lẫn tiệc tối.',
-    intro: 'Một màu son trước gương phòng trang điểm có thể nhìn khác khi ra cửa. Nếu buổi sáng làm lễ ở nhà còn buổi tối đãi tiệc trong sảnh, hãy thử nhìn cùng một layout ở cả hai điều kiện trước khi quyết định.',
-    sections: [
-      ['Mang ảnh váy thay vì chỉ mang ảnh makeup', 'Chọn ảnh chụp rõ cổ áo, màu áo dài và chiếc voan sẽ dùng. Khi trao đổi kiểu tóc, cần biết tóc búi có che cổ áo hay vướng chỗ cài voan không. Nếu thích một ảnh tham khảo, chỉ rõ mình thích màu môi, hàng mi hay độ bóng của nền; không nhất thiết phải lấy nguyên cả layout.'],
-      ['Dùng cùng một máy để so màu', 'Chụp một tấm gần cửa sổ và một tấm dưới đèn trong phòng bằng cùng điện thoại, tắt bộ lọc làm đẹp. Nhìn cả vùng cổ và quai hàm thay vì chỉ nhìn trán. Thử cười và nói chuyện vài phút để nhận ra mi nào hơi nặng, màu môi nào mình vẫn thấy quen.'],
-      ['Chốt những chi tiết muốn giữ', 'Lưu hai ảnh đã chọn và ghi ngắn phần muốn chỉnh, chẳng hạn giảm độ đậm của chân mày. Khi liên hệ cơ sở 244 Đội Cấn, báo ngày lễ, giờ cần hoàn tất và hỏi trước về lịch thử makeup.']
-    ], related:'/co-so/thue-vay-cuoi-ba-dinh', label:'Thông tin cơ sở Ba Đình'
-  },
-  {
-    slug:'chon-vay-cuoi-luxury-ha-noi', branch:'branch-hanoi', title:'Thuê váy cưới Luxury ở Hà Nội: so hai mẫu trong phòng thử',
+    slug:'chon-vay-cuoi-luxury-ha-noi', date: '2026-12-17', branch:'branch-hanoi', title:'Thuê váy cưới Luxury ở Hà Nội: so hai mẫu trong phòng thử',
     description:'Cách thử váy cưới Luxury tại Ba Đình: so phom khi bước và ngồi, kiểm tra chi tiết dưới đèn và hỏi rõ các khoản trong phiếu thuê.',
     intro:'Hai chiếc váy đều đẹp khi đứng trên bục, nhưng ngày cưới còn có lúc ngồi làm lễ, lên xe và chào bàn. Hãy thử cả hai mẫu theo cùng một trình tự rồi mới nhìn lại ảnh để chọn.',
     sections:[
@@ -20,7 +10,7 @@ export const branchGuides = [
     ], related:'/vay-cuoi', label:'Xem bộ sưu tập váy'
   },
   {
-    slug:'chup-anh-cuoi-ha-noi-chon-phong-nen', branch:'branch-hanoi',title:'Chụp ảnh cưới Hà Nội: chọn phông studio theo tấm ảnh muốn treo',
+    slug:'chup-anh-cuoi-ha-noi-chon-phong-nen', date: '2026-12-17', branch:'branch-hanoi',title:'Chụp ảnh cưới Hà Nội: chọn phông studio theo tấm ảnh muốn treo',
     description:'Gợi ý chọn phông sáng, phông tối và khung hình khi lên ý tưởng chụp ảnh cưới studio cho các cặp đôi ở Hà Nội.',
     intro:'Nếu muốn treo ảnh trong phòng khách, hãy bắt đầu từ bức tường chứ chưa cần bắt đầu từ màu váy. Chụp lại vị trí treo, đo khoảng trống và xem một khung ngang hay dọc sẽ hợp hơn.',
     sections:[
@@ -30,7 +20,7 @@ export const branchGuides = [
     ],related:'/bo-su-tap',label:'Xem các bộ ảnh của MERCI'
   },
   {
-    slug:'makeup-co-dau-bac-ninh-gio-an-hoi',branch:'branch-bacninh',title:'Makeup cô dâu Bắc Ninh: tính giờ làm tóc trước lễ ăn hỏi',
+    slug:'makeup-co-dau-bac-ninh-gio-an-hoi', date: '2026-12-17',branch:'branch-bacninh',title:'Makeup cô dâu Bắc Ninh: tính giờ làm tóc trước lễ ăn hỏi',
     description:'Cách lên lịch makeup ngày ăn hỏi ở Việt Yên khi cần mặc áo dài, cài mấn và chụp ảnh gia đình trước giờ đón tráp.',
     intro:'Mốc cần báo cho thợ makeup là lúc cô dâu phải sẵn sàng, không hẳn là giờ đoàn nhà trai tới. Nếu muốn chụp riêng với bố mẹ trước khi đón tráp, hãy đặt mốc hoàn tất theo giờ chụp đó.',
     sections:[
@@ -40,7 +30,7 @@ export const branchGuides = [
     ],related:'/co-so/chup-anh-cuoi-viet-yen',label:'Xem địa chỉ MERCI Việt Yên'
   },
   {
-    slug:'thue-vay-cuoi-bac-ninh-chon-vay-di-ban',branch:'branch-bacninh',title:'Thuê váy cưới Bắc Ninh: có cần thêm váy đi bàn khi đãi tiệc tại nhà?',
+    slug:'thue-vay-cuoi-bac-ninh-chon-vay-di-ban', date: '2026-12-17',branch:'branch-bacninh',title:'Thuê váy cưới Bắc Ninh: có cần thêm váy đi bàn khi đãi tiệc tại nhà?',
     description:'Chọn một hay hai váy cưới cho tiệc tại nhà ở Việt Yên: xem lối giữa bàn, chỗ thay đồ và độ dài tà trước khi thuê.',
     intro:'Có tiệc chỉ cần một chiếc váy từ lễ đến lúc tiễn khách. Có tiệc, đổi sang váy nhẹ lại thuận tiện hơn nhiều. Điểm khác biệt thường nằm ở lối đi giữa các bàn và thời gian thực sự có để thay đồ.',
     sections:[
@@ -50,7 +40,7 @@ export const branchGuides = [
     ],related:'/thue-vay-cuoi-bac-ninh',label:'Hướng dẫn thử và giữ lịch váy tại Bắc Ninh'
   },
   {
-    slug:'chup-anh-cuoi-bac-ninh-lich-chup-gia-dinh',branch:'branch-bacninh',title:'Chụp ảnh cưới Bắc Ninh: xếp lượt chụp cùng ông bà, bố mẹ trong ngày lễ',
+    slug:'chup-anh-cuoi-bac-ninh-lich-chup-gia-dinh', date: '2026-12-17',branch:'branch-bacninh',title:'Chụp ảnh cưới Bắc Ninh: xếp lượt chụp cùng ông bà, bố mẹ trong ngày lễ',
     description:'Cách chuẩn bị danh sách ảnh gia đình và chọn thời điểm chụp phóng sự cưới ở Việt Yên mà không làm gián đoạn lễ gia tiên.',
     intro:'Muốn có một tấm đủ ông bà hai bên, phần khó thường không phải tạo dáng mà là chọn lúc mọi người còn ở cùng một nhà. Đừng chờ đến cuối tiệc mới bắt đầu tìm từng người.',
     sections:[
@@ -60,7 +50,7 @@ export const branchGuides = [
     ],related:'/bo-su-tap',label:'Tham khảo album phóng sự cưới'
   },
   {
-    slug: 'nhan-tra-vay-cuoi-ha-noi', branch: 'branch-hanoi',
+    slug: 'nhan-tra-vay-cuoi-ha-noi', date: '2026-12-17', branch: 'branch-hanoi',
     title: 'Nhận và trả váy cưới ở Hà Nội: kiểm tra gì trước khi rời tiệm?',
     description: 'Từ đôi giày mặc lễ đến túi phụ kiện: danh sách giúp cô dâu kiểm tra váy khi nhận và bàn giao lại sau tiệc tại Hà Nội.',
     intro: 'Lúc chọn váy, điều mình để ý thường là phom. Lúc nhận váy để mang về, câu hỏi lại khác: ai sẽ giúp mình cài lưng, tà váy có vướng khi bước lên xe không, và voan nằm trong túi nào? Hãy kiểm tra theo đúng những việc sẽ làm trong ngày cưới.',
@@ -71,7 +61,7 @@ export const branchGuides = [
     ], related: '/vay-cuoi', label: 'Xem các mẫu váy cưới'
   },
   {
-    slug: 'chon-anh-cong-cuoi-bac-ninh', branch: 'branch-bacninh',
+    slug: 'chon-anh-cong-cuoi-bac-ninh', date: '2026-12-17', branch: 'branch-bacninh',
     title: 'Chọn ảnh cổng cưới ở Bắc Ninh: xem vị trí đặt trước khi chốt ảnh',
     description: 'Cách chọn ảnh prewedding để in cổng cưới: thử khung dọc hoặc ngang, kiểm tra bố cục và gửi thông tin vị trí đặt cho studio ở Việt Yên.',
     intro: 'Bức hai bạn thích nhất khi xem album chưa chắc là bức dễ nhận ra nhất ở lối vào tiệc. Trước khi chọn ảnh in, hãy chụp một tấm từ chỗ khách sẽ đứng nhìn vào cổng. Tấm ảnh chụp bằng điện thoại đó giúp hai bạn và studio quyết định nên chọn khung nào.',
@@ -82,55 +72,120 @@ export const branchGuides = [
     ], related: '/chup-anh-cuoi-viet-yen-chuan-bi-gi', label: 'Chuẩn bị trước buổi chụp ở Việt Yên'
   },
   {
-    slug: 'thue-vay-cuoi-ba-dinh-gia-bao-nhieu', branch: 'branch-hanoi',
+    slug: 'thue-vay-cuoi-ba-dinh-gia-bao-nhieu', date: '2026-12-29', branch: 'branch-hanoi',
     title: 'Thuê váy cưới Hà Nội giá bao nhiêu? Cách tính theo mẫu váy',
     description: 'Thuê váy cưới Hà Nội giá từ khoảng 2.000.000đ tại Merci Bridal, 244 Đội Cấn. Cách so giá váy Douyin, Luxury, phụ kiện kèm theo và voucher giảm 50%.',
-    intro: 'Tại Merci Bridal, 244 Đội Cấn, Ba Đình, váy cưới Douyin cho thuê từ khoảng 2.000.000đ, dòng Luxury và váy nhập khẩu cao hơn theo từng mẫu. Nhưng con số cuối cùng trên phiếu thuê còn phụ thuộc bạn chọn mẫu nào, mặc trong bao lâu, có cần thêm váy đi bàn hay áo dài ăn hỏi không. Bài này bóc tách từng khoản để bạn dự trù đúng trước khi tới thử váy.',
+    intro: 'Tại Merci Bridal, 244 Đội Cấn, Ba Đình, váy cưới Douyin cho thuê từ khoảng 2.000.000đ, dòng Luxury cao hơn theo từng mẫu. Nhưng con số cuối cùng trên phiếu thuê còn phụ thuộc bạn chọn mẫu nào, mặc trong bao lâu, có cần thêm váy đi bàn hay áo dài ăn hỏi không. Dưới đây là những khoản nên hỏi trước khi cọc.',
     sections: [
       ['Giá thuê váy cưới Hà Nội bắt đầu từ đâu?', 'Mức từ khoảng 2.000.000đ là của các mẫu váy Douyin dòng cơ bản, hợp lễ gia tiên và tiệc nhỏ. Các mẫu Luxury nhiều ren, đính đá, tà dài cho sảnh tiệc lớn sẽ cao hơn, vì chi phí giặt, bảo quản và sửa phom sau mỗi lần thuê đều lớn hơn. Khi so giá giữa các tiệm váy ở Hà Nội, đừng chỉ nhìn con số đầu tiên: hãy hỏi mẫu đó có sẵn đúng ngày cưới của bạn không, vì váy đẹp mà trùng lịch thì giá rẻ cũng không dùng được.'],
       ['Những khoản thường đi kèm phiếu thuê', 'Một phiếu thuê đầy đủ thường gồm váy chính, voan, tùng nếu mẫu cần, và thời gian giữ váy từ lúc nhận đến lúc trả. Bạn nên hỏi rõ bốn điểm: phí chỉnh sửa cho vừa eo và chiều dài có tính riêng không, thuê thêm một ngày do lịch hai nhà cách nhau thì tính thế nào, đặt cọc giữ lịch bao nhiêu, và điều kiện đổi mẫu khi gần ngày cưới thay đổi cân nặng hoặc ý thích. Ghi các điểm này ngay trên phiếu thuê thay vì thỏa thuận miệng, nhất là khi người nhận váy thay bạn không phải người đi thử.'],
-      ['Thuê lẻ hay đặt kèm gói chụp sẽ lợi hơn?', 'Nếu bạn đã chụp ảnh cưới hoặc đặt phóng sự tại MERCI, hãy hỏi voucher giảm 50% váy và áo dài khi đặt gói chụp, khoản này giảm đáng kể tiền trang phục ngày cưới. Ngược lại, nếu bạn chỉ cần một chiếc váy cho lễ ăn hỏi tại nhà, thuê lẻ một mẫu Douyin từ khoảng 2.000.000đ là đủ, không cần nâng lên dòng Luxury. Cách tính đơn giản: liệt kê toàn bộ trang phục ngày cưới gồm váy lễ, váy đi bàn, áo dài cô dâu, vest chú rể, rồi mới quyết định thuê lẻ từng món hay gom vào một gói.'],
+      ['Thuê lẻ hay đặt kèm gói chụp sẽ lợi hơn?', 'Khách đặt gói chụp ảnh cưới tại MERCI được 1 voucher giảm 50% khi thuê váy cưới, áo dài. Gói phóng sự không kèm voucher này. Ngược lại, nếu bạn chỉ cần một chiếc váy cho lễ ăn hỏi tại nhà, thuê lẻ một mẫu Douyin từ khoảng 2.000.000đ là đủ, không cần nâng lên dòng Luxury. Cách tính đơn giản: liệt kê toàn bộ trang phục ngày cưới gồm váy lễ, váy đi bàn, áo dài cô dâu, vest chú rể, rồi mới quyết định thuê lẻ từng món hay gom vào một gói.'],
       ['Quy trình thử và giữ váy tại 244 Đội Cấn', 'Bạn nên hẹn trước qua hotline 0888.999.545, gửi ngày cưới và hai, ba mẫu muốn thử để tiệm kiểm tra lịch giữ váy. Khi thử, mang theo đôi giày định mang trong lễ, thử cả lúc đứng, ngồi và bước đi. Chốt mẫu xong, tiệm ghi phiếu thuê với mã váy, ngày nhận trả và phụ kiện đi kèm. Trước ngày cưới, bạn tới thử lại lần cuối với đúng đôi giày để chỉnh độ dài tà, tránh quệt đất khi đổi sang dép thấp lúc chào bàn.'],
       ['Câu hỏi thường gặp khi thuê váy cưới ở Hà Nội', 'Thuê váy có cần đặt cọc không? Có, cọc giữ lịch giúp tiệm khóa mẫu váy đúng ngày của bạn và không cho khách khác thuê trùng. Có được đổi mẫu sau khi cọc không? Tùy tình trạng lịch của mẫu mới, nên hỏi rõ điều kiện đổi ngay lúc ký phiếu. Váy có được giặt và là trước khi giao không? Bạn nên kiểm tra trực tiếp lúc nhận: phom váy, vết bẩn, khóa kéo và phụ kiện, đối chiếu với phiếu giao. Nếu tiệc kết thúc muộn, hãy thống nhất trước giờ trả và người trả thay để không phát sinh phí giữ thêm ngày.']
     ], related: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thông tin cơ sở Ba Đình'
   },
   {
-    slug: 'chup-anh-cuoi-ha-noi-gia-bao-nhieu', branch: 'branch-hanoi',
+    slug: 'chup-anh-cuoi-ha-noi-gia-bao-nhieu', date: '2026-12-29', branch: 'branch-hanoi',
     title: 'Chụp ảnh cưới Hà Nội giá bao nhiêu? So 3 gói 2026',
     description: 'Chụp ảnh cưới Hà Nội giá bao nhiêu? Studio 5.500.000đ, phim trường 7.500.000đ, kèm ngoại cảnh 9.500.000đ. So từng gói và cách chọn theo ngân sách.',
-    intro: 'Chụp ảnh cưới Hà Nội giá bao nhiêu phụ thuộc trước hết vào nơi chụp: trong studio, ở phim trường hay ra ngoại cảnh. Tại Merci Hanoi, 244 Đội Cấn, Ba Đình, gói studio bắt đầu từ 5.500.000đ, phim trường 7.500.000đ, phim trường kèm ngoại cảnh 9.500.000đ. Bài này giúp bạn hiểu mỗi mức giá gồm những gì, khoản nào chưa gồm, và chọn gói nào vừa ngân sách mà không thiếu ảnh cần dùng.',
+    intro: 'Chụp ảnh cưới Hà Nội giá bao nhiêu phụ thuộc trước hết vào nơi chụp: trong studio, ở phim trường hay ra ngoại cảnh. Tại Merci Hanoi, 244 Đội Cấn, Ba Đình, gói studio bắt đầu từ 5.500.000đ, phim trường 7.500.000đ, phim trường kèm ngoại cảnh 9.500.000đ. Cả ba gói đã có váy, vest, makeup trong buổi chụp; tiền đi lại của ekip và vé vào điểm chụp tính riêng.',
     sections: [
       ['Ba mức giá chụp ảnh cưới Hà Nội tại MERCI', 'Gói Studio 1 giá 5.500.000đ hợp với cặp đôi muốn bộ ảnh gọn, chụp trong nhà, không phụ thuộc thời tiết. Gói phim trường 7.500.000đ có nhiều bối cảnh dựng sẵn, đổi được nhiều concept trong một buổi. Gói phim trường kèm ngoại cảnh 9.500.000đ dành cho bạn muốn thêm ảnh ngoài trời thật, nhưng cần tính thêm thời gian di chuyển và vé vào điểm chụp nếu có. Cả ba gói đều gồm váy, vest, makeup trong buổi chụp và trả toàn bộ ảnh gốc. Riêng hai gói phim trường còn kèm váy cưới, vest và áo dài cô dâu cho ngày cưới; gói Studio 1 không có mục này.'],
-      ['Khoản nào thường chưa gồm trong giá gói?', 'Theo ghi chú bảng giá 2026 của MERCI, giá gồm trang phục, makeup, ekip theo gói, chưa gồm di chuyển ekip và vé vào điểm chụp. Báo giá có hiệu lực 30 ngày và cọc tối thiểu 1.000.000đ để giữ lịch. Khi so giá giữa các studio ở Hà Nội, hãy cộng các khoản chưa gồm vào cùng một mặt bằng: một gói rẻ hơn nhưng tính riêng váy Luxury, ảnh sửa thêm và phí di chuyển có thể đắt hơn gói trọn. Hỏi rõ số ảnh Photoshop được sửa, kích thước ảnh cổng và album, file gốc có giao không, vì đây là những chỗ phát sinh tiền nhiều nhất sau buổi chụp.'],
+      ['Khoản nào thường chưa gồm trong giá gói?', 'Theo ghi chú bảng giá 2026 của MERCI, giá gồm trang phục, makeup, ekip theo gói, chưa gồm di chuyển ekip và vé vào điểm chụp. Báo giá có hiệu lực 30 ngày và cọc tối thiểu 1.000.000đ để giữ lịch. Khi so giá giữa các studio ở Hà Nội, hãy cộng các khoản chưa gồm vào cùng một mặt bằng: một gói rẻ hơn nhưng tính riêng váy Luxury, ảnh sửa thêm và phí di chuyển có thể đắt hơn gói trọn. Hỏi rõ số ảnh Photoshop được sửa, kích thước ảnh in, có album hay không, file gốc có giao không, vì đây là những chỗ phát sinh tiền nhiều nhất sau buổi chụp.'],
       ['Chọn gói theo cách bạn sẽ dùng ảnh', 'Nếu ảnh chủ yếu để in cổng cưới và treo một tấm trong phòng khách, gói studio đã đủ, phần tiền chênh nên dành cho váy ngày cưới hoặc phóng sự. Nếu bạn muốn album nhiều concept để chiếu tiệc và đăng mạng xã hội, phim trường cho nhiều bối cảnh trong ít thời gian di chuyển. Ngoại cảnh chỉ đáng tiền khi hai bạn có địa điểm thật sự gắn với câu chuyện của mình, hoặc muốn ảnh hoàng hôn ngoài trời; nếu chỉ cần nền đẹp, phim trường thường ổn định hơn vì không lo mưa và nắng gắt.'],
-      ['Quy trình đặt lịch chụp tại Ba Đình', 'Bạn liên hệ hotline 0888.999.545 hoặc ghé 244 Đội Cấn để xem album thật của từng gói, thử váy và chốt ngày chụp. Nên chụp trước ngày cưới ít nhất vài tuần để có thời gian chọn ảnh, sửa và in. Trước buổi chụp, ekip sẽ trao đổi concept, trang phục và giờ bắt đầu; bạn chuẩn bị giày, phụ kiện cá nhân và ăn nhẹ trước khi makeup. Sau buổi chụp, bạn chọn ảnh sửa theo số lượng của gói, kiểm tra bản dựng album và ảnh cổng trước khi in.'],
-      ['Câu hỏi thường gặp về giá chụp ảnh cưới Hà Nội', 'Chụp studio có cần mang trang phục riêng không? Gói đã gồm trang phục theo gói, bạn chỉ cần mang đồ cá nhân như giày và nội y phù hợp. Trời mưa thì sao với gói ngoại cảnh? Hãy thống nhất phương án đổi ngày hoặc chuyển bối cảnh ngay khi đặt cọc. Có chụp phóng sự ngày cưới riêng không? Có, chụp phóng sự từ 2.900.000đ và quay phim cưới từ 4.500.000đ, tách riêng với gói prewedding. Makeup cô dâu ngày cưới tính thế nào? Ngày cưới 1.500.000đ, ăn hỏi 1.300.000đ, tiệc tối 1.000.000đ, chưa gồm phụ phí makeup tại nhà.']
+      ['Quy trình đặt lịch chụp tại Ba Đình', 'Bạn liên hệ hotline 0888.999.545 hoặc ghé 244 Đội Cấn để xem album thật của từng gói, thử váy và chốt ngày chụp. Nên chụp trước ngày cưới 1 đến 3 tháng để kịp chọn ảnh, sửa và in. Trước buổi chụp, ekip sẽ trao đổi concept, trang phục và giờ bắt đầu; bạn chuẩn bị giày, phụ kiện cá nhân và ăn nhẹ trước khi makeup. Sau buổi chụp, bạn chọn ảnh sửa theo số lượng của gói và duyệt trước khi in ảnh phóng, ảnh để bàn. Album là mục nâng cấp, tính thêm.'],
+      ['Câu hỏi thường gặp về giá chụp ảnh cưới Hà Nội', 'Chụp studio có cần mang trang phục riêng không? Không cần. Gói đã có váy và vest, bạn chỉ mang giày và nội y màu da. Trời mưa thì sao với gói ngoại cảnh? Hãy thống nhất phương án đổi ngày hoặc chuyển bối cảnh ngay khi đặt cọc. Có chụp phóng sự ngày cưới riêng không? Có, chụp phóng sự từ 2.900.000đ và quay phim cưới từ 4.500.000đ, tách riêng với gói prewedding. Makeup cô dâu ngày cưới tính thế nào? Ngày cưới 1.500.000đ, ăn hỏi 1.300.000đ, tiệc tối 1.000.000đ, chưa gồm phụ phí makeup tại nhà.']
     ], related: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thông tin cơ sở Ba Đình'
   },
   {
-    slug: 'thue-vay-cuoi-bac-ninh-gia-bao-nhieu', branch: 'branch-bacninh',
+    slug: 'thue-vay-cuoi-bac-ninh-gia-bao-nhieu', date: '2026-12-29', branch: 'branch-bacninh',
     title: 'Thuê váy cưới Bắc Ninh giá bao nhiêu? Cách chọn ở Việt Yên',
     description: 'Thuê váy cưới Bắc Ninh giá từ khoảng 2.000.000đ tại Merci Studio, 650 Thân Nhân Trung, Việt Yên. Voucher giảm 50% váy, áo dài khi đặt gói chụp ảnh cưới.',
-    intro: 'Thuê váy cưới Bắc Ninh giá bao nhiêu là câu hỏi nhiều cô dâu ở Việt Yên, Yên Dũng, Hiệp Hòa hỏi trước khi lên Hà Nội tìm váy. Tại Merci Studio, 650 Thân Nhân Trung, Việt Yên, váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Bài này nói rõ cách tính giá, khi nào thuê tại Việt Yên lợi hơn đi xa, và những điểm cần chốt trên phiếu thuê.',
+    intro: 'Tại Merci Studio, 650 Thân Nhân Trung, Việt Yên, váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Cô dâu ở Bắc Ninh, Bắc Giang thử, sửa và trả váy ngay tại đây, không phải đi Hà Nội.',
     sections: [
       ['Mức giá thuê váy cưới Bắc Ninh tại MERCI Việt Yên', 'Mức từ khoảng 2.000.000đ là của váy Douyin dòng cơ bản, hợp lễ gia tiên và tiệc tại nhà. Mẫu Luxury nhiều đính kết, tà dài cho nhà hàng, trung tâm tiệc cưới sẽ cao hơn theo độ cầu kỳ và chi phí bảo quản. Điểm khác khi thuê ngay tại Việt Yên là bạn thử váy, chỉnh sửa và nhận trả đều ở một chỗ gần nhà, không mất công đi lại Hà Nội nhiều lần, nhất là sát ngày cưới khi lịch hai họ dày. Muốn thử buổi tối sau giờ làm, bạn hẹn trước qua hotline 0888.999.545.'],
       ['Một hay hai váy cho tiệc tại nhà?', 'Nhiều tiệc ở Việt Yên tổ chức tại nhà hoặc rạp dựng ở sân, lối đi giữa bàn hẹp hơn sảnh nhà hàng. Nếu váy lễ đủ gọn và tà thu lại được, một chiếc váy dùng từ lễ đến lúc tiễn khách là tiết kiệm nhất. Chỉ thêm váy đi bàn khi váy lễ quá xòe, khó di chuyển giữa các bàn, hoặc bạn muốn đổi phong cách cho phần đãi khách. Khi thử, hãy đi lại, ngồi ghế và quay người như lúc chào bàn thật; mang theo ảnh sơ đồ rạp nếu đã có để so độ xòe của váy với lối đi.'],
-      ['Thuê lẻ hay kèm gói chụp, gói phóng sự?', 'Nếu bạn đặt gói chụp ảnh cưới tại MERCI, voucher giảm 50% váy và áo dài khi đặt gói chụp giúp tổng chi phí trang phục ngày cưới giảm rõ rệt so với thuê lẻ từng món. Gói chụp studio tại Việt Yên từ 3.500.000đ, ngoại cảnh từ 7.900.000đ, nhiều gói đã kèm trang phục ngày cưới theo chi tiết từng gói. Ngược lại, nếu bạn đã chụp ảnh ở nơi khác và chỉ cần váy, thuê lẻ từ khoảng 2.000.000đ là đủ: chọn mẫu, thử vừa, cọc giữ lịch, nhận váy trước ngày cưới.'],
+      ['Thuê lẻ hay lấy kèm gói chụp ảnh cưới?', 'Nếu bạn đặt gói chụp ảnh cưới tại MERCI, voucher giảm 50% váy và áo dài khi đặt gói chụp giúp tổng chi phí trang phục ngày cưới giảm rõ rệt so với thuê lẻ từng món. Gói chụp studio tại Việt Yên từ 3.500.000đ, ngoại cảnh từ 7.900.000đ, nhiều gói đã kèm trang phục ngày cưới theo chi tiết từng gói. Ngược lại, nếu bạn đã chụp ảnh ở nơi khác và chỉ cần váy, thuê lẻ từ khoảng 2.000.000đ là đủ: chọn mẫu, thử vừa, cọc giữ lịch, nhận váy trước ngày cưới.'],
       ['Quy trình thử, giữ lịch và nhận trả váy', 'Bạn gửi ngày cưới và mẫu muốn thử qua hotline 0888.999.545 để tiệm kiểm tra lịch giữ váy, tránh tới nơi mới biết mẫu đã có khách đặt trùng ngày. Khi thử tại 650 Thân Nhân Trung, mang đôi giày định mang trong lễ và thử cả lúc ngồi. Chốt mẫu xong, phiếu thuê ghi mã váy, ngày nhận trả, phụ kiện như voan, tùng và điều kiện đổi mẫu. Trước ngày cưới, thử lại lần cuối để chỉnh eo và độ dài tà. Nếu nhà ở xa như Hiệp Hòa hay Yên Dũng, thống nhất trước người nhận và trả thay, cùng giờ giấc cụ thể.'],
       ['Câu hỏi thường gặp khi thuê váy cưới ở Bắc Ninh', 'Có cần đặt cọc giữ váy không? Có, cọc giúp khóa mẫu đúng ngày cưới của bạn. Thuê thêm áo dài ăn hỏi và vest chú rể có giảm không? Hãy hỏi khi gom trang phục cả hai vợ chồng vào một phiếu, và kiểm tra voucher nếu bạn có đặt gói chụp. Váy có được chỉnh cho vừa người không? Hỏi rõ phí chỉnh sửa và thời gian cần trước ngày cưới ngay lúc thử. Gặp vết bẩn sau tiệc thì sao? Chụp lại và hỏi tiệm cách xử lý, đừng tự tẩy trên ren hoặc phần đính kết.']
     ], related: '/co-so/chup-anh-cuoi-viet-yen', label: 'Xem địa chỉ MERCI Việt Yên'
   },
   {
-    slug: 'chup-anh-cuoi-viet-yen-gia-bao-nhieu', branch: 'branch-bacninh',
+    slug: 'chup-anh-cuoi-viet-yen-gia-bao-nhieu', date: '2026-12-29', branch: 'branch-bacninh',
     title: 'Chụp ảnh cưới Bắc Ninh giá bao nhiêu? Bảng giá 7 gói',
     description: 'Chụp ảnh cưới Bắc Ninh, Bắc Giang tại Merci Studio Việt Yên: studio từ 3.500.000đ, kèm ngoại cảnh từ 7.900.000đ. So 7 gói: số váy, số ảnh sửa, đồ ngày cưới.',
-    intro: 'Chụp ảnh cưới Bắc Ninh giá bao nhiêu? Tại Merci Studio, 650 Thân Nhân Trung, Việt Yên, gói chụp studio bắt đầu từ 3.500.000đ, gói studio kèm ngoại cảnh 7.900.000đ. Giá đã gồm trang phục, makeup và ekip theo gói. Bài này trình bày các gói chính trong bảng giá 2026 và cách chọn gói hợp với lịch cưới của hai bạn.',
+    intro: 'Tại Merci Studio, 650 Thân Nhân Trung, Việt Yên, có bảy gói chụp ảnh cưới: studio từ 3.500.000đ, studio kèm ngoại cảnh từ 7.900.000đ, đi tỉnh 12.000.000đ. Gói nào cũng có váy, vest, makeup và toàn bộ ảnh gốc.',
     sections: [
-      ['Các gói chụp ảnh cưới Việt Yên trong bảng giá 2026', 'Gói Merci 1 giá 3.500.000đ chụp studio gồm 1 váy, 1 vest, makeup, file gốc, 2 ảnh 50x75, 2 ảnh bàn và 10 ảnh Photoshop, chưa gồm đồ ngày cưới. Merci 2A 5.250.000đ và 2B 5.950.000đ thêm ảnh sửa và trang phục ngày cưới như váy, áo dài cô dâu, makeup ăn hỏi và cưới tại studio, áo dài bê tráp. Merci 3 giá 6.900.000đ có 2 váy, 2 vest, áo dài hoặc concept và ảnh 60x90. Merci 4 giá 7.900.000đ kết hợp studio và ngoại cảnh với 25 ảnh sửa. Merci 5 giá 10.500.000đ và Merci 6 giá 12.000.000đ dành cho ngoại cảnh xa như Hà Nội, Ninh Bình, Quảng Ninh, Hải Phòng, Vĩnh Phúc.'],
+      ['Các gói chụp ảnh cưới Việt Yên trong bảng giá 2026', 'Gói Merci 1 giá 3.500.000đ chụp studio gồm 1 váy, 1 vest, makeup, file gốc, 2 ảnh 50x75, 2 ảnh bàn và 10 ảnh Photoshop, chưa gồm đồ ngày cưới. Merci 2A giá 5.250.000đ vẫn 10 ảnh Photoshop nhưng thêm đồ ngày cưới: váy, áo dài cô dâu, makeup ăn hỏi và ngày cưới tại studio, 7 áo dài bê tráp nữ. Merci 2B giá 5.950.000đ có 20 ảnh Photoshop, thêm vest hoặc áo dài chú rể. Merci 3 giá 6.900.000đ có 2 váy, 2 vest, áo dài hoặc concept và ảnh 60x90. Merci 4 giá 7.900.000đ kết hợp studio và ngoại cảnh với 25 ảnh sửa. Merci 5 giá 10.500.000đ chụp studio và ngoại cảnh, 30 ảnh sửa, kèm váy Luxury cho ngày cưới. Merci 6 giá 12.000.000đ chụp tại Hà Nội, Ninh Bình, Quảng Ninh, Hải Phòng hoặc Vĩnh Phúc, 35 ảnh sửa.'],
       ['Giá gói đã gồm gì, chưa gồm gì?', 'Theo ghi chú bảng giá, giá gồm trang phục, makeup, ekip theo gói; chưa gồm di chuyển ekip và vé vào điểm chụp. Báo giá hiệu lực 30 ngày, cọc tối thiểu 1.000.000đ để giữ lịch. Khi so giá với studio khác ở Bắc Ninh, hãy so cùng số váy, số ảnh sửa, kích thước ảnh in và trang phục ngày cưới đi kèm, thay vì chỉ nhìn con số đầu tiên. Một gói rẻ nhưng không gồm đồ ngày cưới có thể đắt hơn gói cao hơn đã gồm váy, áo dài và makeup hai buổi. Ngoài ra, gói chụp còn kèm voucher giảm 50% váy, áo dài và ưu đãi chụp bầu, em bé theo chi tiết từng gói.'],
       ['Nên chọn studio hay ngoại cảnh ở Việt Yên?', 'Chụp studio hợp khi lịch của hai bạn ít ngày trống, muốn kiểm soát ánh sáng và không phụ thuộc thời tiết. Ngoại cảnh cho ảnh tự nhiên, nhiều không gian, nhưng cần thêm thời gian di chuyển và phương án dự phòng khi mưa. Nhiều cặp đôi ở Việt Yên chọn gói studio kèm ngoại cảnh gần để có cả ảnh phông sạch in cổng cưới lẫn ảnh ngoài trời cho album. Nếu gia đình muốn chụp cùng ông bà, bố mẹ, hãy trao đổi trước để ekip xếp lượt chụp riêng, tránh dồn vào cuối buổi khi mọi người đã mệt.'],
-      ['Quy trình đặt lịch và buổi chụp', 'Bạn hẹn tư vấn qua hotline 0888.999.545 hoặc ghé 650 Thân Nhân Trung xem album và thử váy. Chốt gói và ngày chụp xong, bạn đặt cọc giữ lịch, ekip trao đổi concept, trang phục và giờ makeup. Nên chụp trước ngày cưới vài tuần để kịp chọn ảnh, sửa và in ảnh cổng. Sau buổi chụp, bạn chọn ảnh sửa theo số lượng của gói, duyệt bản dựng album trước khi in. Nếu cần thêm phóng sự ngày cưới, chụp từ 2.900.000đ, quay phim từ 4.500.000đ, makeup cô dâu ngày cưới 1.500.000đ, ăn hỏi 1.300.000đ.'],
+      ['Quy trình đặt lịch và buổi chụp', 'Bạn hẹn tư vấn qua hotline 0888.999.545 hoặc ghé 650 Thân Nhân Trung xem album và thử váy. Chốt gói và ngày chụp xong, bạn đặt cọc giữ lịch, ekip trao đổi concept, trang phục và giờ makeup. Nên chụp trước ngày cưới 1 đến 3 tháng để kịp chọn ảnh, sửa và in. Sau buổi chụp, bạn chọn ảnh sửa theo số lượng của gói và duyệt ảnh trước khi in. Nếu cần thêm phóng sự ngày cưới, chụp từ 2.900.000đ, quay phim từ 4.500.000đ, makeup cô dâu ngày cưới 1.500.000đ, ăn hỏi 1.300.000đ.'],
       ['Câu hỏi thường gặp về chụp ảnh cưới ở Việt Yên', 'Ở Hiệp Hòa, Yên Dũng, Quế Võ có chụp được không? Bạn gửi vị trí cụ thể để ekip xác nhận phạm vi phục vụ và thời gian di chuyển. Trời mưa hôm chụp ngoại cảnh thì sao? Thống nhất phương án đổi ngày hoặc chuyển bối cảnh ngay khi đặt cọc. File gốc có giao không? Có, tất cả các gói đều giao toàn bộ file ảnh gốc. Bao lâu có ảnh in? Phụ thuộc lịch chọn và sửa ảnh của hai bạn, nên chụp sớm và chốt ảnh đúng hẹn để không sát ngày cưới.']
     ], related: '/co-so/chup-anh-cuoi-viet-yen', label: 'Xem địa chỉ MERCI Việt Yên'
+  },
+  {
+    slug: 'vay-cuoi-che-bap-tay-tay-dai', date: '2026-12-29', branch: 'branch-hanoi',
+    title: 'Váy cưới che bắp tay: tay dài, tay lửng hay voan choàng?',
+    description: 'Chọn váy cưới che bắp tay: so tay dài ren, tay bồng, tay lửng và voan choàng rời, kiểu cổ đi kèm và cách thử để không bị kích nách khi giơ tay.',
+    intro: 'Muốn che bắp tay, hãy bắt đầu từ chỗ tay áo kết thúc. Tay áo dừng đúng phần to nhất của bắp tay sẽ làm chỗ đó nổi hơn. Tay dừng ở khuỷu, ở cổ tay, hoặc một lớp voan rủ qua vai sẽ dễ mặc hơn nhiều.',
+    sections: [
+      ['Bốn kiểu tay váy che bắp tay', '| Kiểu tay | Hợp với | Cần để ý |\n| --- | --- | --- |\n| Tay dài ren mỏng | Lễ gia tiên, tiệc mùa lạnh | Giơ tay lên xem nách có bị kéo |\n| Tay lửng qua khuỷu | Người thấp, tiệc trong nhà | Tay áo ôm vừa, không bó |\n| Tay bồng, trễ vai | Vai nhỏ, bắp tay hơi to | Người vai rộng nên thử trước gương nghiêng |\n| Voan choàng rời | Muốn đổi kiểu giữa lễ và tiệc | Hỏi xem voan có kèm váy không |'],
+      ['Cổ váy cũng quyết định cánh tay trông to hay nhỏ', 'Cổ vuông và cổ chữ V mở phần xương quai xanh, mắt người nhìn dồn vào giữa nên tay trông gọn hơn. Cổ kín kèm tay dài ren sang và ấm, nhưng người vai dày dễ có cảm giác nặng phần trên. Váy hai dây hoặc cúp ngực vẫn mặc được nếu thêm voan choàng hoặc tay rời.'],
+      ['Thử tay áo thế nào cho chắc', 'Mặc váy vào rồi làm bốn động tác: giơ hai tay như ném hoa, khoác tay người bên cạnh, cúi chào và cầm ly. Tay áo tốt là khi bạn làm đủ bốn động tác mà thân váy không bị kéo lên. Nhờ người đi cùng chụp ảnh chính diện và ảnh nghiêng, vì bắp tay thường trông khác nhất ở góc nghiêng.'],
+      ['Trời nóng có mặc váy tay dài được không?', 'Được, nếu tay áo là ren hoặc voan một lớp, không lót. Tiệc ngoài rạp mùa hè nên chọn tay rời hoặc voan choàng để tháo ra khi chào bàn. Tiệc mùa đông miền Bắc thì tay dài là lợi thế: ảnh vẫn đẹp mà không cần khoác thêm áo.'],
+      ['Khi tạo dáng chụp ảnh', 'Đừng ép cánh tay sát người. Hãy để hở một khoảng nhỏ giữa tay và eo, hoặc cầm hoa ngang hông và hơi đẩy khuỷu tay ra sau. Cách này làm cánh tay thon hơn trong ảnh mà không cần chỉnh sửa. Khi đặt lịch thử, bạn gửi ảnh kiểu tay mình thích để tiệm lọc trước các mẫu còn trống ngày cưới.']
+    ], related: '/vay-cuoi', label: 'Xem ảnh thật váy cưới tại Merci'
+  },
+  {
+    slug: 'an-hoi-mac-ao-dai-mau-gi', date: '2026-12-29', branch: 'branch-hanoi',
+    title: 'Ăn hỏi mặc áo dài màu gì? Đỏ, trắng, hồng hay vàng',
+    description: 'Đám hỏi mặc áo dài màu gì: đỏ, hồng, vàng ánh kim hay trắng, chọn theo phông lễ và màu da. Cách phối áo dài chú rể và áo đội bê tráp cho hợp.',
+    intro: 'Áo dài đỏ là lựa chọn quen thuộc nhất trong lễ ăn hỏi, nhưng không bắt buộc. Màu nào cũng mặc được nếu hai gia đình đồng ý và áo không chìm vào phông lễ. Hãy xem phông trước, rồi mới chọn áo.',
+    sections: [
+      ['Chọn màu theo phông và bàn lễ', '| Phông lễ | Áo cô dâu nổi bật | Nên tránh |\n| --- | --- | --- |\n| Đỏ, vàng truyền thống | Trắng ngà, vàng ánh kim, hồng nhạt | Đỏ trùng màu phông |\n| Trắng, kem, pastel | Đỏ, hồng đậm, xanh ngọc | Trắng tinh |\n| Gỗ, không gian nhà thờ họ | Đỏ, vàng ánh kim | Nâu, be tối |'],
+      ['Ăn hỏi mặc áo dài trắng được không?', 'Được. Nhiều cô dâu chọn trắng ngà thêu hoa hoặc đính kết vì nhẹ nhàng và lên ảnh sáng. Một số gia đình vẫn chuộng đỏ, nên bạn hỏi ý kiến bố mẹ hai bên trước khi đặt áo. Nếu cần dung hòa, áo trắng đi với khăn đóng đỏ hoặc vàng là cách dễ được đồng ý.'],
+      ['Áo dài chú rể mặc màu gì?', 'Chú rể có thể mặc cùng màu với cô dâu nhưng đậm hơn một bậc, hoặc chọn màu trung tính như xanh than, vàng nhạt. Hai áo nên có chung một chi tiết, chẳng hạn cùng hoa văn hoặc cùng màu khăn đóng, để đứng cạnh nhau trông thành một đôi.'],
+      ['Phối áo đội bê tráp', 'Đội bê tráp mặc đồng màu và khác màu cô dâu. Cô dâu mặc đỏ thì đội nữ mặc hồng nhạt hoặc trắng; cô dâu mặc trắng thì đội nữ mặc đỏ hoặc hồng. Chốt danh sách người bê tráp kèm chiều cao, cân nặng sớm, vì gom đủ size cho cả đội mất thời gian hơn chọn một chiếc áo cô dâu.'],
+      ['Thử áo dài cần để ý gì?', 'Ngồi xuống, đứng lên và cúi chào tổ tiên như trong lễ. Tà áo không được bó khi quỳ, cổ áo không được cấn khi cúi. Mang đúng đôi giày sẽ đi để xem ống quần có quét đất không. Tại Việt Yên, các gói chụp ảnh cưới từ MERCI 2A (5.250.000đ) đã kèm áo dài cô dâu và 7 áo dài bê tráp nữ.']
+    ], related: '/dich-vu/thue-ao-dai-cuoi', label: 'Thuê áo dài cưới, áo dài bê tráp'
+  },
+  {
+    slug: 'chup-anh-cuoi-chuan-bi-toc-nail-kinh', date: '2026-12-29', branch: 'branch-hanoi',
+    title: 'Chụp ảnh cưới nên làm nail, tóc, đeo kính thế nào?',
+    description: 'Chụp ảnh cưới nên làm nail màu gì, nhuộm tóc trước bao lâu, có nên đeo kính hay lens. Danh sách chuẩn bị cho cô dâu, chú rể trước buổi chụp.',
+    intro: 'Bàn tay có mặt trong rất nhiều khung hình cưới: cầm hoa, khoác tay, đeo nhẫn. Kính và tóc cũng vậy. Ba thứ này nên xong trước buổi chụp vài ngày, vì đến lúc makeup thì không kịp sửa nữa.',
+    sections: [
+      ['Nail màu gì dễ lên ảnh?', 'Hồng nude, trắng sữa và màu da là ba lựa chọn an toàn: hợp cả váy trắng lẫn áo dài. Nếu chụp cả concept áo dài đỏ, bạn vẫn dùng được nude. Màu neon, đen hoặc đính đá to dễ hút mắt khỏi khuôn mặt và khó hợp khi thay trang phục. Chú rể cũng nên cắt gọn móng và thoa kem dưỡng tay.'],
+      ['Tóc: nhuộm và cắt trước bao lâu?', 'Nhuộm trước buổi chụp khoảng 1 đến 2 tuần để màu dịu xuống và kịp chỉnh nếu lên màu lệch. Màu nâu trầm giữ được độ óng dưới đèn; tóc đen tuyền chụp trên phông tối dễ mất khối, hãy nói trước với ekip. Chú rể cắt tóc trước 3 đến 5 ngày để đường tóc mềm lại. Tối hôm trước gội sạch và không dùng nhiều dầu xả, tóc sẽ dễ vào nếp hơn.'],
+      ['Có nên đeo kính khi chụp ảnh cưới?', 'Nếu hằng ngày bạn luôn đeo kính, hãy chụp cả hai kiểu, có kính và không kính. Ảnh có kính giống bạn nhất; ảnh không kính dễ bắt sáng ở mắt. Vấn đề của kính là bóng đèn phản vào tròng. Cách xử lý đơn giản nhất là mang theo một gọng cùng kiểu đã tháo tròng, hoặc cúi nhẹ cằm theo hướng dẫn của thợ chụp.'],
+      ['Đeo lens màu gì?', 'Chọn lens nâu hoặc đen tự nhiên, đường kính vừa phải để lòng trắng còn đủ rõ. Lens xám, xanh dễ làm mắt trông vô hồn khi chụp cận. Chưa quen đeo lens thì tập trước vài ngày, không thử lần đầu vào đúng hôm chụp. Đeo lens trước khi makeup và mang theo nước nhỏ mắt dành cho lens.'],
+      ['Danh sách mang theo hôm chụp', '- Giày cưới và một đôi dép thấp để di chuyển.\n- Nội y màu da, áo lót không dây hoặc miếng dán ngực.\n- Nhẫn cưới nếu đã có.\n- Kính, gọng không tròng hoặc lens dự phòng.\n- Áo cài cúc hoặc kéo khóa trước để thay đồ không hỏng tóc.\n- Đồ ăn nhẹ và ống hút để uống nước không trôi son.\n\nVáy, vest, makeup và hoa lụa cầm tay đã có trong các gói chụp ảnh cưới của Merci, bạn không cần chuẩn bị thêm.']
+    ], related: '/dich-vu/chup-anh-cuoi-ha-noi', label: 'Gói chụp ảnh cưới Hà Nội'
+  },
+  {
+    slug: 'kich-thuoc-anh-cong-cuoi', date: '2026-12-29', branch: 'branch-bacninh',
+    title: 'Kích thước ảnh cổng cưới bao nhiêu? File in cần mấy pixel',
+    description: 'Kích thước ảnh cổng cưới 60×90, 80×120 hay 100×150 cm: chọn theo khoảng cách nhìn, số pixel tối thiểu để in nét, chọn ảnh dọc hay ngang.',
+    intro: 'Trước khi in, hãy hỏi bên dựng cổng kích thước khung thật của họ. Đó là con số quyết định, không phải con số đẹp nhất trên mạng. Bảng dưới đây giúp bạn kiểm tra file ảnh của mình có đủ nét cho khung đó không.',
+    sections: [
+      ['Kích thước và số pixel cần có', '| Khổ in (cm) | In xem gần, 150 dpi | Treo cổng nhìn xa, 100 dpi |\n| --- | --- | --- |\n| 40 × 60 | 2362 × 3543 | 1575 × 2362 |\n| 60 × 90 | 3543 × 5315 | 2362 × 3543 |\n| 80 × 120 | 4724 × 7087 | 3150 × 4724 |\n| 100 × 150 | 5906 × 8858 | 3937 × 5906 |\n\nCách tự tính: lấy số cm chia 2,54 rồi nhân với dpi. Các khổ trên đều có tỉ lệ 2:3, đúng với tỉ lệ ảnh gốc của phần lớn máy ảnh, nên in ra không phải cắt bớt hình.'],
+      ['Ảnh dọc hay ảnh ngang?', 'Cổng cưới thường đặt khung đứng bên lối vào, nên ảnh dọc chụp toàn thân hoặc từ đầu gối trở lên là dễ dùng nhất. Ảnh ngang hợp với phông lớn sau bàn đón khách. Nếu khung không phải tỉ lệ 2:3, hãy chọn tấm còn nhiều nền quanh hai người để khi cắt không mất tà váy hoặc đỉnh đầu.'],
+      ['Chọn tấm nào để in cổng?', 'Đứng cách màn hình khoảng ba mét, tấm nào vẫn nhận ra ngay hai khuôn mặt là tấm nên chọn. Nền đơn giản, áo váy tách khỏi nền và ánh mắt nhìn thẳng sẽ dễ thấy từ ngoài đường hơn ảnh nghệ thuật có nhiều chi tiết. Ảnh ghép hai tấm chỉ nên dùng khi hai tấm cùng tông màu.'],
+      ['Gửi file in cho đúng', 'Gửi file gốc hoặc file đã sửa ở độ phân giải đầy đủ, không gửi ảnh qua tin nhắn vì ứng dụng tự nén. Dùng Google Drive hoặc gửi dưới dạng tệp. Hỏi xưởng in cần JPG hay TIFF, có cần chừa lề không, và xin xem bản duyệt trước khi in. Các gói chụp ảnh cưới của Merci đều bàn giao toàn bộ file ảnh gốc, nên bạn có đủ file để in khổ lớn.'],
+      ['Nên in trước bao lâu?', 'Chốt ảnh sớm để còn thời gian in lại nếu màu lệch hoặc bong mép. Cách an toàn là có ảnh trong tay trước ngày dựng rạp vài ngày, và chụp lại khung ngay khi nhận để đối chiếu. Nhớ đo cả chân khung nếu cổng đặt trên nền đất, tránh ảnh bị nghiêng.']
+    ], related: '/co-so/chup-anh-cuoi-viet-yen', label: 'Gói chụp ảnh cưới Việt Yên, Bắc Ninh'
+  },
+  {
+    slug: 'chup-anh-cuoi-nen-mac-gi', date: '2026-12-29', branch: 'branch-bacninh',
+    title: 'Chụp ảnh cưới nên mặc gì? Chọn váy và màu vest theo phông',
+    description: 'Chụp ảnh cưới nên mặc gì: mấy bộ là đủ, vest màu gì hợp váy trắng, trang phục theo phông studio hay ngoại cảnh, và gói chụp đã gồm những đồ nào.',
+    intro: 'Hai bộ khác hẳn nhau sẽ cho album phong phú hơn bốn bộ na ná. Cách chọn dễ nhất là một bộ trang trọng với váy cưới và vest, một bộ gần gũi hơn như áo dài, váy ngắn hoặc sơ mi.',
+    sections: [
+      ['Vest màu gì hợp với váy trắng?', '| Màu vest | Hợp với váy | Hợp phông |\n| --- | --- | --- |\n| Đen | Trắng tinh, dáng cổ điển | Trắng, xám, sảnh tối |\n| Xanh than | Trắng tinh hoặc trắng ngà | Hầu hết các phông |\n| Be, nâu nhạt | Trắng ngà, champagne | Kem, vườn, ngoại cảnh nắng |\n| Xám | Trắng tinh | Phông xanh, phông pastel |'],
+      ['Chọn trang phục theo nơi chụp', 'Trong studio, bạn mặc được váy tà dài và chi tiết cầu kỳ vì nền sạch và có người chỉnh tà. Ra ngoại cảnh, hãy ưu tiên váy nhẹ, tà vừa và giày đi được trên cỏ hoặc sỏi. Chụp mùa đông miền Bắc nên có áo khoác lông hoặc khoác dạ sáng màu, vừa ấm vừa dùng làm phụ kiện.'],
+      ['Màu nào nên tránh?', 'Tránh trang phục trùng màu phông, vì người sẽ chìm vào nền. Tránh kẻ sọc nhỏ và caro li ti do dễ bị rối vân trên ảnh. Nếu chụp cùng bố mẹ, mời gia đình mặc hai hoặc ba màu trung tính gần nhau thay vì mỗi người một màu nổi.'],
+      ['Chụp mấy bộ là vừa?', 'Mỗi lần thay đồ là một lần chỉnh lại tóc và phụ kiện, nên nhiều bộ quá thì thời gian chụp thật bị rút ngắn. Ở Merci Việt Yên, MERCI 1 có 1 váy và 1 vest; từ MERCI 3 có 2 váy, 2 vest và 1 áo dài hoặc váy concept. Gói 1 váy vẫn đủ nếu bạn chỉ cần vài tấm đẹp để treo phòng.'],
+      ['Cần tự chuẩn bị gì?', 'Váy, vest, makeup, hoa lụa cầm tay và phụ kiện đã nằm trong gói. Bạn mang giày, nội y màu da và món đồ có ý nghĩa riêng muốn đưa vào ảnh. Hãy gửi trước cho ekip vài tấm mẫu bạn thích để chọn phông và trang phục cùng tông.']
+    ], related: '/co-so/chup-anh-cuoi-viet-yen', label: 'Gói chụp ảnh cưới Việt Yên, Bắc Ninh'
   }
 ];

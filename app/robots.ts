@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: '/',
+      // Trình duyệt của Google cần mấy API công khai này để dựng đúng trang.
+      allow: ['/', '/api/public-'],
       disallow: '/api/',
     },
     sitemap: `${siteUrl}/sitemap.xml`,

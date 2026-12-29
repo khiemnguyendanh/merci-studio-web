@@ -53,13 +53,13 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
     intro: 'Ảnh thật các mẫu váy cưới đang có tại Merci Bridal: váy cưới Douyin nhập khẩu, dòng Luxury, Signature và váy đi bàn. Chọn vài mẫu nàng thích, gửi kèm ngày cưới để tiệm kiểm tra lịch váy trước khi ghé thử.',
     sections: [
       { h2: 'Chọn dòng váy theo kiểu tiệc', ul: [
-        'Váy cưới Douyin: đính kết bắt sáng, phom ôm eo, lên ảnh nổi dưới đèn sảnh. Hợp nàng thích phong cách lộng lẫy, trẻ.',
+        'Váy cưới Douyin: đính kết bắt sáng, phom ôm eo, lên ảnh nổi dưới đèn sảnh. Hợp cô dâu thích váy lấp lánh, trẻ trung.',
         'Váy cưới Luxury: nhiều lớp ren và đính đá, tà dài. Hợp sảnh lớn, lối đi rộng.',
         'Váy đi bàn: gọn, nhẹ, dễ bước giữa các bàn. Nên có khi váy lễ quá xòe hoặc tiệc kéo dài.'
       ] },
       { h2: 'Giá thuê váy cưới tại Merci', p: [
-        'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Dòng Luxury và váy nhập khẩu cao hơn tùy độ cầu kỳ của mẫu; tiệm báo giá theo đúng chiếc váy và ngày cưới của nàng.',
-        'Khi đặt gói chụp ảnh cưới, nàng được tặng 1 voucher giảm 50% thuê váy cưới, áo dài. Từ gói MERCI 2A (5.250.000đ), gói chụp đã kèm sẵn váy và áo dài cho ngày cưới.'
+        'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Dòng Luxury cao hơn tùy độ cầu kỳ của mẫu; tiệm báo giá theo đúng chiếc váy và ngày cưới của nàng.',
+        'Khi đặt gói chụp ảnh cưới, nàng được tặng 1 voucher giảm 50% thuê váy cưới, áo dài. Tại Việt Yên, từ gói MERCI 2A (5.250.000đ) đã kèm sẵn váy và áo dài cô dâu cho ngày cưới. Tại Hà Nội, hai gói phim trường kèm váy, vest và áo dài cô dâu cho ngày cưới.'
       ] },
       { h2: 'Thử váy thế nào cho đúng', p: [
         'Mang theo đôi giày định đi trong lễ, mặc nội y màu da. Khi thử, nàng nên ngồi xuống, giơ tay và bước vài bước như lúc chào bàn, vì váy đẹp khi đứng yên chưa chắc thoải mái cả ngày.',
@@ -68,7 +68,9 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       { q: 'Nên đi thử váy cưới trước bao lâu?', a: 'Nên thử trước ngày cưới 1 đến 2 tháng để còn nhiều mẫu trống lịch và đủ thời gian chỉnh sửa. Mùa cưới cuối năm nên giữ váy sớm hơn.' },
-      { q: 'Merci có váy cưới cho cô dâu bầu hoặc người mập không?', a: 'Có những phom chữ A và váy xòe nhẹ dễ mặc. Nàng gửi số đo hiện tại và ngày cưới, tiệm sẽ lọc trước các mẫu vừa người.' },
+      { q: 'Cô dâu bầu hoặc đầy đặn có váy mặc vừa không?', a: 'Có. Váy chữ A và váy xòe nhẹ là hai dáng dễ mặc nhất. Nàng gửi số đo và ngày cưới, tiệm chọn sẵn mẫu vừa người trước khi nàng tới.' },
+      { q: 'Cô dâu thấp nên chọn váy cưới như thế nào?', a: 'Nên chọn váy có eo cao, thân trên gọn, tà suông hoặc chữ A nhẹ. Tránh chân váy quá bồng và tà quá dài vì dễ làm người trông thấp hơn. Khi thử nhớ mang đúng đôi giày cưới.' },
+      { q: 'Đi thử váy cưới mặc áo lót gì?', a: 'Mặc áo lót không dây hoặc miếng dán ngực, quần lót liền màu da. Nhiều váy đã dựng gọng sẵn nên có thể không cần áo lót, nhưng nàng vẫn nên mang theo để so hai cách mặc.' },
       ADDRESS_FAQ
     ],
     links: [
@@ -76,6 +78,7 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
       { href: '/kinh-nghiem/thue-vay-cuoi-ba-dinh-gia-bao-nhieu', label: 'Thuê váy cưới Hà Nội giá bao nhiêu?' },
       { href: '/thue-vay-cuoi-bac-ninh', label: 'Kinh nghiệm thuê váy cưới Bắc Ninh' },
       { href: '/vay-cuoi-douyin-la-gi', label: 'Váy cưới Douyin là gì?' },
+      { href: '/kinh-nghiem/vay-cuoi-che-bap-tay-tay-dai', label: 'Váy cưới che bắp tay, váy cưới tay dài' },
       { href: '/vay-di-ban-co-dau-gon-nhe-dap-anh', label: 'Cách chọn váy đi bàn' },
       { href: '/dich-vu/thue-ao-dai-cuoi', label: 'Thuê áo dài cưới, áo dài bê tráp' }
     ]
@@ -89,7 +92,7 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
       { h2: 'Thuê lẻ hay lấy theo gói chụp', p: ['Các gói chụp ảnh cưới của Merci đã gồm vest chú rể khi chụp. Từ gói MERCI 2B (5.950.000đ) còn kèm một bộ vest hoặc áo dài chú rể cho ngày cưới. Nếu chỉ cần thuê vest, bạn gửi mẫu, size và ngày dùng để tiệm báo giá.'] }
     ],
     faqs: [
-      { q: 'Chú rể cao hoặc mập có vest vừa không?', a: 'Merci có vest từ size S đến XXL. Bạn gửi chiều cao, cân nặng và số đo vai, tiệm chọn sẵn vài bộ trước khi bạn tới thử.' },
+      { q: 'Chú rể cao hoặc to người có vest vừa không?', a: 'Merci có vest từ size S đến XXL. Bạn gửi chiều cao, cân nặng và số đo vai, tiệm chọn sẵn vài bộ trước khi bạn tới thử.' },
       ADDRESS_FAQ
     ],
     links: [
@@ -262,7 +265,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'Makeup cô dâu giá bao nhiêu?', a: 'Tại Merci: ngày cưới 1.500.000đ, ăn hỏi 1.300.000đ, đãi khách hoặc tiệc tối 1.000.000đ, buổi thử 1.000.000đ. Dặm lại và đổi tóc 500.000đ.' },
       { q: 'Makeup mẹ cô dâu giá bao nhiêu?', a: 'Makeup và làm tóc mẹ cô dâu hoặc mẹ chú rể 700.000đ. Người nhà makeup nhẹ 400.000đ.' },
       { q: 'Merci có makeup tại nhà không?', a: 'Có. Phụ phí makeup tại nhà và chi phí đi lại được báo riêng theo địa điểm và giờ làm.' },
-      { q: 'Gói chụp ảnh cưới có kèm makeup ngày cưới không?', a: 'Từ gói MERCI 2A (5.250.000đ) đã kèm 1 lần makeup ăn hỏi và 1 lần makeup ngày cưới tại studio.' }
+      { q: 'Gói chụp ảnh cưới có kèm makeup ngày cưới không?', a: 'Tùy cơ sở. Tại Việt Yên, các gói từ MERCI 2A (5.250.000đ) kèm 1 lần makeup ăn hỏi và 1 lần makeup ngày cưới, làm tại studio. Ba gói chụp tại Hà Nội chỉ gồm makeup trong buổi chụp.' }
     ],
     links: [
       { href: '/makeup-co-dau', label: 'Ảnh thật các layout cô dâu' },
@@ -286,7 +289,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         'MERCI 2A (5.250.000đ): áo dài cô dâu, 7 áo dài bê tráp nữ và 7 nơ hoặc cà vạt cho đội nam.',
         'MERCI 2B (5.950.000đ): như trên, thêm vest hoặc áo dài chú rể.',
         'MERCI 3 (6.900.000đ): áo dài cô dâu và 7 cặp áo bê tráp cho nhà trai, nhà gái.',
-        'MERCI 4 (7.900.000đ) trở lên: cặp áo dài cô dâu chú rể và 7 cặp áo bê tráp.'
+        'MERCI 4 (7.900.000đ) trở lên: cặp áo dài cô dâu chú rể và 7 cặp áo bê tráp.',
+        'PHIM TRƯỜNG (7.500.000đ) và PHIM TRƯỜNG + NGOẠI CẢNH (9.500.000đ) tại Hà Nội: áo dài cô dâu dòng Luxury cho ngày cưới, không kèm áo bê tráp.'
       ] },
       { h2: 'Thuê lẻ thì tính thế nào?', p: ['Giá thuê lẻ tùy mẫu áo, số lượng và số ngày giữ áo. Bạn gửi ngày ăn hỏi, số người trong đội bê tráp kèm chiều cao, cân nặng từng người qua Zalo 0888.999.545, tiệm báo giá theo đúng bộ. Khách có voucher từ gói chụp được giảm 50% khi thuê váy cưới, áo dài.'] },
       { h2: 'Chọn áo dài ăn hỏi cho hợp', ul: [
@@ -296,7 +300,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       ] }
     ],
     faqs: [
-      { q: 'Đội bê tráp thường có mấy người?', a: 'Miền Bắc thường dùng số tráp lẻ như 5, 7, 9, và mỗi bên cử số người bằng số tráp. Các gói chụp của Merci tính sẵn cho đội 7 người.' },
+      { q: 'Đội bê tráp thường có mấy người?', a: 'Miền Bắc thường dùng số tráp lẻ như 5, 7, 9, và mỗi bên cử số người bằng số tráp. Các gói từ MERCI 2A đến MERCI 6 tại Việt Yên tính sẵn cho 7 nữ và 7 nam; ở 2A, 2B đội nam nhận nơ hoặc cà vạt.' },
       { q: 'Thuê áo dài ăn hỏi trước bao lâu?', a: 'Nên giữ áo trước ngày ăn hỏi 3 đến 4 tuần, sớm hơn nếu cần đồng bộ cả đội bê tráp.' },
       ADDRESS_FAQ
     ],
@@ -383,7 +387,7 @@ export const PRICE_PAGE = {
   dress: {
     h2: 'Giá thuê váy cưới',
     p: [
-      'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Dòng Luxury và váy nhập khẩu cao hơn, tính theo từng mẫu. Gửi mẫu váy và ngày cưới qua Zalo 0888.999.545 để nhận đúng giá.',
+      'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ. Dòng Luxury cao hơn, tính theo từng mẫu. Gửi mẫu váy và ngày cưới qua Zalo 0888.999.545 để nhận đúng giá.',
       'Khách đặt gói chụp ảnh cưới được tặng 1 voucher giảm 50% thuê váy cưới, áo dài Merci Bridal.'
     ]
   },

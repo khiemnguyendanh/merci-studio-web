@@ -27,7 +27,7 @@ export default async function GuidePage({ params }: Props) {
   const schema = [
     {
       '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description, url,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': url }, image: `${SITE_URL}/og-merci-studio-v2.png`, inLanguage: 'vi-VN',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url }, image: `${SITE_URL}/og-merci-studio-v2.png`, inLanguage: 'vi-VN', datePublished: `${g.date}T08:00:00+07:00`,
       author: { '@type': 'Organization', name: 'Merci Studio', '@id': BUSINESS_ID }, publisher: { '@id': BUSINESS_ID }
     },
     breadcrumbSchema([{ name: 'Kinh nghiệm', path: 'kinh-nghiem' }, { name: g.title, path }])

@@ -4,7 +4,7 @@
 export const faqs = [
     {
         q: 'Thuê váy cưới tại Merci giá bao nhiêu?',
-        a: 'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ, dòng Luxury và váy nhập khẩu cao hơn tùy mẫu. Bạn gửi mẫu váy và ngày cưới qua Zalo 0888.999.545 để tiệm kiểm tra lịch và báo đúng giá.'
+        a: 'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ, dòng Luxury cao hơn tùy mẫu. Bạn gửi mẫu váy và ngày cưới qua Zalo 0888.999.545 để tiệm kiểm tra lịch và báo đúng giá.'
     },
     {
         q: 'Giá chụp ảnh cưới tại Merci bao nhiêu?',
@@ -16,7 +16,7 @@ export const faqs = [
     },
     {
         q: 'Gói chụp đã bao gồm váy cưới, vest và makeup chưa?',
-        a: 'Có. Các gói chụp ảnh cưới đã gồm váy cưới cô dâu, vest chú rể, makeup & làm tóc, hoa lụa cầm tay và phụ kiện. Từ gói MERCI 2A còn kèm đồ cho ngày cưới: váy cưới, áo dài, makeup ngày ăn hỏi và ngày cưới, áo bê tráp cho 7 người mỗi đội.'
+        a: 'Có. Các gói chụp ảnh cưới đã gồm váy cưới cô dâu, vest chú rể, makeup & làm tóc, hoa lụa cầm tay và phụ kiện. Tại Việt Yên, từ gói MERCI 2A còn kèm đồ cho ngày cưới: váy cưới, áo dài, makeup ngày ăn hỏi và ngày cưới, 7 áo dài bê tráp nữ. MERCI 2A, 2B kèm nơ hoặc cà vạt cho đội nam; từ MERCI 3 có đủ 7 cặp áo.'
     },
     {
         q: 'Bao lâu thì nhận được ảnh phóng sự cưới?',

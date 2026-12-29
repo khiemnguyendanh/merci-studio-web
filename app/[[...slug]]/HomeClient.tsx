@@ -833,7 +833,8 @@ function AnalyticsDashboard({ sessions = [], bookings = [], albums = [], getDriv
     );
 }
 
-export default function Home() {
+// serverContent: trang do máy chủ dựng sẵn cho đúng link đang mở (đủ đầu trang, chân trang).
+export default function Home({ serverContent = null }: { serverContent?: React.ReactNode }) {
     // === STATES ===
     const [mounted, setMounted] = useState(false);
     const [analyticsConsent, setAnalyticsConsent] = useState(false);
@@ -898,6 +899,10 @@ export default function Home() {
     const [newAlbum, setNewAlbum] = useState({ title: '', sub: '', category: 'Wedding', sizes: '', hashtags: '', driveLink: '' });
     const [albumDriveLink, setAlbumDriveLink] = useState('');
     const [pendingSlug, setPendingSlug] = useState(null);
+    // Mở thẳng link album/bài viết: giữ trang của máy chủ tới khi tìm ra đúng album/bài đó.
+    // API lỗi hay bị chặn (robot tìm kiếm) thì vẫn là đúng bài, không biến thành trang chủ.
+    const [showServer, setShowServer] = useState(true);
+    const serverPathRef = useRef(typeof window === 'undefined' ? '' : window.location.pathname);
     const [albumsReady, setAlbumsReady] = useState(false);
     const [blogsReady, setBlogsReady] = useState(false);
     const [videosReady, setVideosReady] = useState(false);
@@ -1287,6 +1292,7 @@ export default function Home() {
         if (!mounted) return;
 
         const parseUrl = () => {
+            let waitsForSlug = false;
             try {
                 const urlParams = new URLSearchParams(window.location.search);
                 const folderId = urlParams.get('folder');
@@ -1346,6 +1352,7 @@ export default function Home() {
                             setActiveAlbumId(null);
                         }
                     } else if (pathname && pathname !== '') {
+                        waitsForSlug = true;
                         setPendingSlug(pathname);
                     } else {
                         setActiveTab('home');
@@ -1354,6 +1361,7 @@ export default function Home() {
                     }
                 }
             } catch (e) { console.warn("URL Parsing bypass"); }
+            setShowServer(waitsForSlug && window.location.pathname === serverPathRef.current);
         };
 
         parseUrl();
@@ -1377,7 +1385,7 @@ export default function Home() {
 
     // Albums - Cần load ngay vì xuất hiện ở Home và cần cho pendingSlug.
     // Cả KHÁCH lẫn ADMIN xem cùng nguồn ảnh tĩnh Cloudflare (manifest) để hiển thị
-    // thống nhất. Video đọc qua /api/public-content (cache 30 phút).
+    // thống nhất. Video đọc qua /api/public-videos (cache 1 giờ).
     useEffect(() => {
         if (!mounted) return;
 
@@ -1411,12 +1419,12 @@ export default function Home() {
             }
         } catch { /* cache hỏng thì bỏ qua */ }
 
-        // Video (và album Firestore dự phòng) tải SONG SONG với manifest: trước đây video
-        // chỉ được gọi sau khi manifest ~800 KB về xong, mạng chậm là trang Video trống.
-        const publicContent = fetch('/api/public-content')
+        // Video tải SONG SONG với manifest, qua API riêng chỉ có video (vài KB). Album Firestore
+        // dự phòng (~1,7 MB) chỉ tải khi manifest lỗi.
+        fetch('/api/public-videos')
             .then(res => (res.ok ? res.json() : null))
-            .catch(() => null);
-        publicContent.then(data => {
+            .catch(() => null)
+            .then(data => {
             if (cancelled) return;
             const fetchedVideos = ((data && data.videos) || []).map(withOrder);
             fetchedVideos.sort((a: any, b: any) => (b.order || 0) - (a.order || 0));
@@ -1424,7 +1432,8 @@ export default function Home() {
             setVideosReady(true);
         });
 
-        fetch(`${PHOTOS_MANIFEST_URL}?t=${Date.now()}`)
+        // no-cache: hỏi lại máy chủ bằng ETag, không đổi thì khỏi tải lại; luôn thấy ảnh mới nhất.
+        fetch(PHOTOS_MANIFEST_URL, { cache: 'no-cache' })
             .then(res => (res.ok ? res.json() : null))
             .catch(() => null)
             .then(async manifest => {
@@ -1437,7 +1446,7 @@ export default function Home() {
                     setAlbums(staticAlbums);
                     try { localStorage.setItem(MANIFEST_CACHE_KEY, JSON.stringify({ albums: manifest.albums })); } catch { /* đầy bộ nhớ */ }
                 } else {
-                    const data = await publicContent;
+                    const data = await fetch('/api/public-content').then(res => (res.ok ? res.json() : null)).catch(() => null);
                     if (cancelled) return;
                     const fetchedAlbums = ((data && data.albums) || [])
                         .filter((a: any) => a && a.id !== '_album_layout')
@@ -1451,7 +1460,7 @@ export default function Home() {
         return () => { cancelled = true; };
     }, [mounted, isAdmin, photosVersion]);
 
-    // Videos - Khách đã nhận video từ /api/public-content ở effect trên;
+    // Videos - Khách đã nhận video từ /api/public-videos ở effect trên;
     // chỉ admin cần realtime để quản lý danh sách video.
     useEffect(() => {
         if (!mounted || !db || !isAdmin) return;
@@ -1544,13 +1553,15 @@ export default function Home() {
                 setActiveTab('collection');
                 setActiveAlbumId(foundAlbum.id);
                 setAlbumDriveLink(foundAlbum.driveLink || '');
+                setShowServer(false);
                 setPendingSlug(null);
             } else if (foundBlog) {
                 setActiveTab('blog');
                 setActiveBlogId(foundBlog.id);
+                setShowServer(false);
                 setPendingSlug(null);
             } else if (albumsReady && blogsReady) {
-                // Đã tải xong mà không có album/bài viết nào khớp link -> về trang chủ.
+                // Đã tải xong mà không khớp link nào -> giữ trang của máy chủ (nếu có), không thì về trang chủ.
                 setPendingSlug(null);
             }
         }
@@ -4801,7 +4812,7 @@ export default function Home() {
         );
     };
 
-    if (!mounted) return <div className="min-h-screen bg-slate-50" />;
+    if (!mounted || showServer) return serverContent || <div className="min-h-screen bg-slate-50" />;
 
     return (
         <div lang="vi" className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-900 transition-opacity duration-500 vi-safe-font pb-[calc(60px+env(safe-area-inset-bottom))] md:pb-0">
