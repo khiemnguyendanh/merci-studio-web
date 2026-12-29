@@ -43,7 +43,7 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
     slug: 'chup-anh-cuoi-viet-yen',
     placeId: 'ChIJWcoArDMTNTERk6iwiP7Tisc',
     shortLabel: 'Cơ sở 2 · Bắc Ninh',
-    name: 'Merci Studio - Chụp ảnh top 1 Việt Yên',
+    name: 'Merci Studio - Chụp ảnh cưới Việt Yên, Bắc Ninh',
     streetAddress: '650 Thân Nhân Trung',
     addressLocality: 'Việt Yên',
     addressRegion: 'Bắc Ninh',
@@ -56,6 +56,6 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
       'https://www.google.com/maps/place/Merci+Studio+-+Ch%E1%BB%A5p+%E1%BA%A3nh+top+1+Vi%E1%BB%87t+Y%C3%AAn/@21.2790587,106.0914141,17z/data=!3m1!4b1!4m6!3m5!1s0x31351333ac00ca59:0xc78ad3fe88b0a893!8m2!3d21.2790587!4d106.0914141!16s%2Fg%2F11yhqznr0f',
     embedUrl:
       'https://maps.google.com/maps?q=Merci+Studio+-+Ch%E1%BB%A5p+%E1%BA%A3nh+top+1+Vi%E1%BB%87t+Y%C3%AAn,+650+Th%C3%A2n+Nh%C3%A2n+Trung,+Vi%E1%BB%87t+Y%C3%AAn,+B%E1%BA%AFc+Ninh&hl=vi&z=16&output=embed',
-    areaServed: 'Bắc Ninh',
+    areaServed: 'Bắc Ninh, Bắc Giang',
   },
 ];

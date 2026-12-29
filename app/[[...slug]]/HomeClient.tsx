@@ -21,6 +21,12 @@ import { albumIntro } from '@/lib/album-copy';
 import { BOOKING_SERVICES, DEFAULT_BOOKING_SERVICE } from '@/lib/booking-services';
 import { apiFetch } from '@/lib/client/api';
 import { STUDIO_LOCATIONS } from '@/lib/locations';
+import { albumSeo, albumTitle, canonicalUrl, metaDescription, pageTitle, routeSeo } from '@/lib/seo';
+import { relatedPosts, serviceLinksFor } from '@/lib/internal-links';
+import { ROUTE_CONTENT } from '@/lib/service-content';
+import BlogBody from '@/components/BlogBody';
+import SeoContent, { LinkList } from '@/components/SeoContent';
+import { FooterLinks } from '@/components/SiteShell';
 
 // === FIREBASE IMPORTS ===
 import { initializeApp, getApps } from 'firebase/app';
@@ -46,6 +52,13 @@ if (typeof window !== 'undefined') {
 }
 
 
+
+// Thẻ album/bài viết là link thật để Google đi theo được và khách mở tab mới được.
+// Bấm thường: chặn tải lại trang, để onClick của thẻ cha mở ngay trong ứng dụng.
+const spaLinkClick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { e.stopPropagation(); return; }
+    e.preventDefault();
+};
 
 const getLightboxImageUrl = (img, getDriveThumbUrl, size = 'w2400') => {
     if (!img) return DEFAULT_COVER;
@@ -1550,53 +1563,49 @@ export default function Home() {
         return () => clearTimeout(timer);
     }, [pendingSlug]);
 
-    // Cập nhật Title + Meta SEO khi xem Blog/Album
+    // Tiêu đề, mô tả, canonical khi khách chuyển mục trong ứng dụng. Google đọc trang SAU
+    // khi đoạn này chạy, nên phải ra đúng kết quả như bản server: cùng lấy từ lib/seo.ts.
     useEffect(() => {
-        const upsertMeta = (name, content) => {
-            let tag = document.querySelector(`meta[name="${name}"]`);
-            if (!tag) {
-                tag = document.createElement('meta');
-                tag.setAttribute('name', name);
-                document.head.appendChild(tag);
+        if (!mounted || pendingSlug) return; // đang tìm album/bài theo link: giữ thẻ của server
+        const apply = ({ title, description, url }) => {
+            document.title = title;
+            const set = (selector, attribute, value) => document.querySelectorAll(selector).forEach((el) => el.setAttribute(attribute, value));
+            set('meta[name="description"]', 'content', description);
+            set('meta[property="og:title"]', 'content', title);
+            set('meta[property="og:description"]', 'content', description);
+            set('meta[property="og:url"]', 'content', url);
+            if (!document.querySelector('link[rel="canonical"]')) {
+                const link = document.createElement('link');
+                link.setAttribute('rel', 'canonical');
+                document.head.appendChild(link);
             }
-            tag.setAttribute('content', content || '');
-        };
-
-        const upsertCanonical = (href) => {
-            let tag = document.querySelector('link[rel="canonical"]');
-            if (!tag) {
-                tag = document.createElement('link');
-                tag.setAttribute('rel', 'canonical');
-                document.head.appendChild(tag);
-            }
-            tag.setAttribute('href', href || window.location.href);
+            set('link[rel="canonical"]', 'href', url);
         };
 
         if (activeTab === 'blog' && activeBlogId) {
             const blog = blogs.find(b => b.id === activeBlogId);
-            if (blog) {
-                const slugToUse = blog.slug || createSlug(blog.title) || blog.id;
-                document.title = `${blog.title} | Merci Studio`;
-                upsertMeta('description', blog.metaDesc || blog.title);
-                upsertCanonical(`${window.location.origin}/${slugToUse}`);
-            }
-        } else if (activeTab === 'collection' && activeAlbumId) {
+            if (blog) apply({ title: pageTitle(blog.title), description: metaDescription(blog.metaDesc || blog.title), url: canonicalUrl(blog.slug || createSlug(blog.title) || blog.id) });
+            return;
+        }
+        if (activeTab === 'collection' && activeAlbumId) {
             const album = albums.find(a => a.id === activeAlbumId);
             if (album) {
-                document.title = `${album.title} | Merci Studio`;
-                upsertMeta('description', album.sub || `${album.title} - Bộ sưu tập ảnh của Merci Studio`);
-                upsertCanonical(window.location.href);
+                const seo = albumSeo(album);
+                apply({ title: seo.title, description: seo.description, url: canonicalUrl(album.slug || createSlug(album.title) || album.id) });
             }
-        } else if (activeTab === 'booking') {
-            document.title = 'Đặt lịch & Liên hệ tư vấn | Merci Studio';
-            upsertMeta('description', 'Đặt lịch chụp ảnh cưới, phóng sự cưới, kỷ yếu tại Merci Studio. Liên hệ tư vấn dịch vụ chụp ảnh cưới chuyên nghiệp.');
-            upsertCanonical(`${window.location.origin}/dat-lich`);
-        } else {
-            document.title = 'Merci Wedding Studio';
-            upsertMeta('description', 'Merci Studio - chụp ảnh cưới, kỷ yếu, gia đình, photobooth và váy cưới.');
-            upsertCanonical(window.location.origin);
+            return;
         }
-    }, [activeTab, activeBlogId, activeAlbumId, blogs, albums]);
+        const category = createSlug(activeCategory || '');
+        const slug = activeTab === 'collection'
+            ? (category === 'vay-cuoi' ? 'vay-cuoi' : category === 'vest' ? 'vest' : 'bo-su-tap')
+            : { home: '', blog: 'blog', videos: 'video', feedback: 'feedback', booking: 'dat-lich', dashboard: 'thong-ke', tool: 'tool' }[activeTab];
+        // Không tải được album/bài theo link thì màn hình về trang chủ nhưng địa chỉ vẫn là
+        // của album đó: giữ thẻ của server, kẻo Google tưởng album là bản sao của trang chủ.
+        if (slug === '' && window.location.pathname !== '/') return;
+        const route = slug === undefined ? null : routeSeo(slug);
+        // Trang chọn ảnh của khách (?folder=...) giữ tiêu đề riêng do server đặt.
+        if (route && !(activeTab === 'tool' && window.location.search)) apply(route);
+    }, [mounted, pendingSlug, activeTab, activeCategory, activeBlogId, activeAlbumId, blogs, albums]);
 
     const nextImg = useCallback(() => {
         const imgs = lightboxData.images || [];
@@ -4627,6 +4636,7 @@ export default function Home() {
         : loadedImages;
     const displayedImages = showOnlySelected ? faceFilteredImages.filter(img => effectiveSelectedImages.has(img.id)) : faceFilteredImages;
     const currentViewBlog = blogs.find(b => b.id === activeBlogId);
+    const collectionContent = ROUTE_CONTENT[{ 'vay-cuoi': 'vay-cuoi', 'vest': 'vest' }[createSlug(activeCategory || '')] || 'bo-su-tap'];
 
     const IMAGES_PER_PAGE = 50;
 
@@ -5954,7 +5964,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                     {activeTab === 'videos' && (
                         <div className="space-y-8 md:space-y-12 animate-in slide-in-from-right duration-500">
                             <div className="flex justify-between items-center">
-                                <h2 className="text-3xl md:text-4xl font-bold font-serif text-slate-900">Phim Phóng Sự & Concept</h2>
+                                <h1 className="text-3xl md:text-4xl font-bold font-serif text-slate-900">{ROUTE_CONTENT.video.h1}</h1>
                                 {isAdmin && (
                                     <button onClick={() => setIsAddingVideo(true)} className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-blue-700 text-sm md:text-base">
                                         <Plus size={18} /> <span className="hidden sm:inline">Thêm Video</span>
@@ -6024,6 +6034,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                     </div>
                                 )}
                             </div>
+                            <SeoContent content={ROUTE_CONTENT.video} />
                         </div>
                     )}
 
@@ -6035,7 +6046,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                     <div className="flex justify-between items-center gap-3">
                                         <div>
                                             <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Blog Merci Studio</p>
-                                            <h2 className="text-2xl md:text-4xl font-semibold font-serif text-slate-900">Blog Cưới</h2>
+                                            <h1 className="text-2xl md:text-4xl font-semibold font-serif text-slate-900">{ROUTE_CONTENT.blog.h1}</h1>
                                         </div>
                                         {isAdmin && (
                                             <button onClick={openNewBlogModal} className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-blue-700 text-sm md:text-base">
@@ -6108,7 +6119,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                                             ))}
                                                         </div>
                                                     )}
-                                                    <h3 className="text-base md:text-2xl font-semibold font-serif text-slate-900 mb-2 md:mb-3 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">{blog.title}</h3>
+                                                    <h3 className="text-base md:text-2xl font-semibold font-serif text-slate-900 mb-2 md:mb-3 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug"><a href={`/${blog.slug || createSlug(blog.title) || blog.id}`} onClick={spaLinkClick}>{blog.title}</a></h3>
                                                     <p className="text-slate-500 text-xs md:text-sm leading-relaxed line-clamp-2 md:line-clamp-3 mb-3 md:mb-6 flex-grow">{blog.metaDesc || blog.content}</p>
                                                     <span className="text-blue-600 font-semibold text-xs md:text-sm flex items-center gap-1 mt-auto">Đọc tiếp <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" /></span>
                                                 </div>
@@ -6131,6 +6142,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                             </div>
                                         )}
                                     </div>
+                                    <SeoContent content={ROUTE_CONTENT.blog} />
                                 </>
                             ) : (
                                 <div className="animate-in slide-in-from-right duration-500 max-w-4xl mx-auto bg-white p-6 md:p-12 rounded-2xl md:rounded-3xl shadow-sm border border-slate-100">
@@ -6198,38 +6210,13 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                                 </div>
                                             )}
 
-                                            {/* Phần nội dung bài viết hỗ trợ Markdown đơn giản để tốt hơn cho SEO */}
-                                            <div className="text-slate-700 leading-relaxed space-y-5 text-base md:text-lg">
-                                                {currentViewBlog.content.split('\n').map((line, idx) => {
-                                                    const textLine = line.trim();
-                                                    if (!textLine) return <br key={idx} />;
-
-                                                    const imageMatch = textLine.match(/^!\[(.*?)\]\((.*?)\)$/);
-                                                    if (imageMatch) {
-                                                        const altText = imageMatch[1] || currentViewBlog.title;
-                                                        const imageUrl = imageMatch[2];
-                                                        return (
-                                                            <figure key={idx} className="my-8">
-                                                                <img src={imageUrl} alt={altText} className="w-full rounded-2xl shadow-sm object-cover" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
-                                                                {altText && <figcaption className="text-center text-sm text-slate-400 mt-2">{altText}</figcaption>}
-                                                            </figure>
-                                                        );
-                                                    }
-
-                                                    if (textLine.startsWith('### ')) {
-                                                        return <h3 key={idx} className="text-xl md:text-2xl font-bold text-slate-900 mt-8 mb-3">{textLine.replace(/^###\s+/, '')}</h3>;
-                                                    }
-
-                                                    if (textLine.startsWith('## ')) {
-                                                        return <h2 key={idx} className="text-2xl md:text-3xl font-bold text-slate-900 mt-10 mb-4">{textLine.replace(/^##\s+/, '')}</h2>;
-                                                    }
-
-                                                    if (textLine.startsWith('- ')) {
-                                                        return <p key={idx} className="pl-4 border-l-4 border-blue-100">• {textLine.replace(/^-\s+/, '')}</p>;
-                                                    }
-
-                                                    return <p key={idx}>{textLine}</p>;
-                                                })}
+                                            {/* Cùng bộ dựng với bản server (components/BlogBody.tsx) để Google và khách thấy một bài. */}
+                                            <div className="text-slate-700 leading-relaxed space-y-5 text-lg md:text-xl md:leading-9">
+                                                <BlogBody content={currentViewBlog.content} path={`/${currentViewBlog.slug}`} />
+                                            </div>
+                                            <div className="mt-12 space-y-12 border-t border-[#d9d0c3] pt-10">
+                                                <LinkList title="Dịch vụ liên quan" links={serviceLinksFor(currentViewBlog.title, currentViewBlog.content)} />
+                                                <LinkList title="Bài viết liên quan" links={relatedPosts(currentViewBlog, blogs).map(b => ({ href: `/${b.slug || b.id}`, label: b.title }))} />
                                             </div>
                                         </article>
                                     )}
@@ -6245,8 +6232,8 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                 <>
                                     <div className="flex justify-between items-center">
                                         <div>
-                                            <h2 className="text-3xl md:text-4xl font-bold font-serif text-slate-900">{createSlug(activeCategory) === 'vest' ? 'Bộ Sưu Tập Vest' : 'Bộ Sưu Tập'}</h2>
-                                            {createSlug(activeCategory) === 'vest' && <p className="text-sm text-slate-500 mt-2">Chọn kích cỡ phù hợp để xem nhanh các mẫu Vest hiện có.</p>}
+                                            <h1 className="text-3xl md:text-4xl font-bold font-serif text-slate-900">{collectionContent.h1}</h1>
+                                            <p className="text-base md:text-lg text-slate-500 mt-2 max-w-3xl leading-relaxed">{collectionContent.intro}</p>
                                         </div>
                                         {isAdmin && albumsAreStatic && (
                                             <button onClick={() => setShowDriveR2Sync(true)} className="bg-emerald-600 text-white px-4 md:px-5 py-2 md:py-3 rounded-xl md:rounded-2xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-all hover:bg-emerald-700 text-sm md:text-base">
@@ -6401,7 +6388,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                                 className={`group cursor-pointer relative transition-all duration-200 ${draggingAlbumId === a.id ? 'opacity-50 scale-95' : ''} ${dragOverAlbumId === a.id ? 'ring-4 ring-blue-400 rounded-2xl md:rounded-2xl' : ''}`}
                                             >
                                                 <div className="aspect-[4/5] rounded-2xl md:rounded-2xl overflow-hidden mb-2 md:mb-3 bg-slate-200 relative shadow-md group-hover:shadow-2xl transition-all duration-500">
-                                                    <img src={a.coverUrl || (a.coverId ? getDriveThumbUrl(a.coverId, 'w1200') : DEFAULT_COVER)} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={a.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.src = a.coverId ? getDriveThumbUrl(a.coverId, 'w600') : DEFAULT_COVER; }} />
+                                                    <img src={a.coverUrl || (a.coverId ? getDriveThumbUrl(a.coverId, 'w1200') : DEFAULT_COVER)} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={albumTitle(a)} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.src = a.coverId ? getDriveThumbUrl(a.coverId, 'w600') : DEFAULT_COVER; }} />
                                                     <span aria-hidden="true" className="tilt-glare" />
                                                     <div className="absolute top-2 md:top-6 left-2 md:left-6 z-10 flex flex-col items-start gap-1 max-w-[88%]">
                                                         <span className="bg-white/95 backdrop-blur-md px-2 md:px-3 py-0.5 md:py-1.5 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest text-slate-900 shadow-sm">
@@ -6430,7 +6417,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
 
                                                 {/* Tên album nằm dưới ảnh bìa để không che mặt cô dâu chú rể */}
                                                 <div className="px-1 md:px-2 mb-2 md:mb-3">
-                                                    <h3 className="text-base md:text-2xl font-semibold font-serif text-slate-900 leading-snug line-clamp-2" title={a.title}>{a.title}</h3>
+                                                    <h3 className="text-base md:text-2xl font-semibold font-serif text-slate-900 leading-snug line-clamp-2" title={a.title}><a href={`/${a.slug || createSlug(a.title) || a.id}`} onClick={spaLinkClick} draggable={false}>{a.title}</a></h3>
                                                     <p className="mt-0.5 text-[10px] md:text-xs font-medium uppercase tracking-widest text-slate-500">{a.images?.length || 0} tác phẩm</p>
                                                 </div>
 
@@ -6456,6 +6443,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                             </div>
                                         )}
                                     </div>
+                                    <SeoContent content={collectionContent} />
                                 </>
                             ) : (
                                 <div className="space-y-8 md:space-y-10 animate-in slide-in-from-right duration-500">
@@ -6499,7 +6487,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                     </div>
                                     <div className="text-center px-4 flex flex-col items-center gap-2">
                                         {currentViewAlbum?.sub && <p className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.3em] text-[#7d6a52]">{currentViewAlbum?.sub}</p>}
-                                        <h1 className="text-3xl md:text-5xl font-bold font-serif text-slate-900 mb-1">{currentViewAlbum?.title}</h1>
+                                        <h1 className="text-3xl md:text-5xl font-bold font-serif text-slate-900 mb-1">{albumTitle(currentViewAlbum)}</h1>
                                         <p className="text-slate-500 text-sm md:text-base max-w-xl">
                                             {albumImages.length} ảnh · {albumIntro(currentViewAlbum)}
                                         </p>
@@ -6587,13 +6575,13 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                                             <h2 className="font-serif text-2xl md:text-3xl font-medium text-slate-900 mb-4 md:mb-6">Album tương tự</h2>
                                             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
                                                 {relatedAlbums.map(a => (
-                                                    <button key={a.id} type="button" onClick={() => openAlbumView(a)} className="home-album-card text-left">
+                                                    <a key={a.id} href={`/${a.slug || createSlug(a.title) || a.id}`} onClick={(e) => { spaLinkClick(e); if (e.defaultPrevented) openAlbumView(a); }} className="home-album-card block text-left">
                                                         <div className="aspect-[4/5] overflow-hidden bg-slate-100">
-                                                            <img src={a.coverUrl || a.coverImageUrl} alt={`Album ${a.title} - Merci Studio`} loading="lazy" decoding="async" className="home-album-image w-full h-full object-cover" />
+                                                            <img src={a.coverUrl || a.coverImageUrl} alt={albumTitle(a)} loading="lazy" decoding="async" className="home-album-image w-full h-full object-cover" />
                                                         </div>
                                                         <p className="mt-2 font-serif text-base md:text-lg font-medium text-slate-900 leading-tight">{a.title}</p>
                                                         <p className="text-xs text-slate-500">{a.imageCount || (a.images || []).length} ảnh</p>
-                                                    </button>
+                                                    </a>
                                                 ))}
                                             </div>
                                         </div>
@@ -7143,7 +7131,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                                 <div>
                                     <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Merci Studio Booking</p>
-                                    <h2 className="text-2xl md:text-4xl font-semibold font-serif text-slate-900 mt-1">Đặt Lịch &amp; Tư Vấn</h2>
+                                    <h1 className="text-2xl md:text-4xl font-semibold font-serif text-slate-900 mt-1">{ROUTE_CONTENT['dat-lich'].h1}</h1>
                                     <p className="text-slate-500 text-sm mt-1">Hãy để Merci Studio đồng hành và ghi lại những khoảnh khắc tuyệt vời nhất của bạn.</p>
                                 </div>
                                 {isAdmin && (
@@ -7431,6 +7419,7 @@ Photobooth tiệc cưới Bắc Ninh có đáng thuê không | photobooth tiệc
             {/* FOOTER LIÊN HỆ — đồng bộ trang chủ */}
             {activeTab !== 'home' && (
                 <footer className="border-t border-slate-200 bg-[#faf7f1]">
+                    <FooterLinks className="max-w-7xl mx-auto px-6 md:px-12 pt-12 md:pt-16 text-base" />
                     <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
                         <div>
                             <div className="font-serif text-3xl font-semibold text-slate-900">Merci Studio</div>

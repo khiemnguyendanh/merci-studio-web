@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
-
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '');
+import { SITE_URL as siteUrl } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -27,6 +27,9 @@ const CSP = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Title/description/canonical luôn nằm sẵn trong <head> cho mọi người đọc (Google, Zalo,
+  // Facebook), không gửi muộn ở cuối trang.
+  htmlLimitedBots: /.*/,
   async rewrites() {
     return [
       {

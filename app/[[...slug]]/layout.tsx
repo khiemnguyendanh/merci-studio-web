@@ -1,67 +1,62 @@
 import type { Metadata } from 'next';
-import { findPublicContent, type PublicContentMetadata } from '@/lib/server/firestore-metadata';
+import { findPublicContent, publicContentLoaded, type PublicContentMetadata } from '@/lib/server/firestore-metadata';
 import { faqs } from '@/lib/faq';
+import { ROUTE_CONTENT } from '@/lib/service-content';
+import { BRAND, SITE_URL, canonicalUrl, metaDescription, pageTitle, routeSeo } from '@/lib/seo';
+import { BUSINESS_ID, breadcrumbSchema, faqSchema, jsonLd } from '@/lib/schema';
 import { findPublicBlogBySlug, type PublicBlog } from '@/lib/server/blogs';
 import { publicVideos } from '@/lib/server/videos';
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mercistudio.net').replace(/\/$/, '');
-const defaultImage = `${siteUrl}/og-merci-studio-v2.png`;
-const reservedMetadata: Record<string, { title: string; description: string; noIndex?: boolean }> = {
-  '': { title: 'Ảnh Cưới Đẹp & Váy Cưới Douyin', description: 'Chụp ảnh cưới đẹp, phóng sự cưới và váy cưới Douyin tại Hà Nội, Bắc Ninh. Xem album thực tế, bảng giá 2026 và đặt lịch Merci Studio.' },
-  'bo-su-tap': { title: 'Bộ Sưu Tập Ảnh Cưới Đẹp', description: 'Xem album ảnh cưới đẹp, chụp ảnh cưới studio và phóng sự đám cưới thực tế của Merci Studio tại Hà Nội, Bắc Ninh.' },
-  'vest': { title: 'Vest Cưới Nam', description: 'Khám phá các mẫu vest cưới nam tại Merci Studio và lọc nhanh theo kích cỡ phù hợp.' },
-  'vay-cuoi': { title: 'Váy Cưới Đẹp', description: 'Khám phá các mẫu váy cưới đẹp, váy cưới Douyin và thử váy cưới tại Merci Studio ở Hà Nội, Bắc Ninh.' },
-  'blog': { title: 'Kinh Nghiệm Chụp Ảnh Cưới', description: 'Cẩm nang chụp ảnh cưới, chọn váy cưới, makeup cô dâu và chuẩn bị đám cưới dành cho các cặp đôi.' },
-  'video': { title: 'Phim Phóng Sự Đám Cưới', description: 'Những thước phim phóng sự đám cưới chân thực, tự nhiên và giàu cảm xúc từ Merci Studio.' },
-  'feedback': { title: 'Feedback Khách Hàng', description: 'Những lời nhắn và đánh giá thực tế từ khách hàng của Merci Studio.' },
-  'dat-lich': { title: 'Đặt Lịch Chụp Ảnh Cưới', description: 'Đặt lịch chụp ảnh cưới, thử váy cưới Douyin và nhận tư vấn concept từ Merci Studio.' },
-  'booking': { title: 'Đặt Lịch Chụp Ảnh Cưới', description: 'Đặt lịch chụp ảnh cưới, thử váy cưới Douyin và nhận tư vấn concept từ Merci Studio.' },
-  'tool': { title: 'Công cụ khách hàng', description: 'Công cụ dành cho khách hàng Merci Studio.', noIndex: true },
-  'tao-trang': { title: 'Tạo trang chọn ảnh', description: 'Công cụ nội bộ Merci Studio.', noIndex: true },
-  'chon-anh': { title: 'Chọn ảnh', description: 'Trang chọn ảnh dành cho khách hàng Merci Studio.', noIndex: true },
-  'loc-anh': { title: 'Lọc ảnh', description: 'Công cụ lọc ảnh Merci Studio.', noIndex: true },
-  'thong-ke': { title: 'Thống kê', description: 'Khu vực quản trị Merci Studio.', noIndex: true }
-};
+const defaultImage = `${SITE_URL}/og-merci-studio-v2.png`;
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
-function slugOf(parts?: string[]) {
-  return parts?.join('/') || '';
-}
+const slugOf = (parts?: string[]) => parts?.join('/') || '';
+const NOINDEX: Metadata = { robots: { index: false, follow: false } };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug: parts } = await params;
   const slug = slugOf(parts);
-  const reserved = reservedMetadata[slug];
-  if (reserved) {
-    const url = slug ? `${siteUrl}/${slug}` : siteUrl;
+  const route = routeSeo(slug);
+  if (route) {
     return {
-      title: reserved.title,
-      description: reserved.description,
-      alternates: { canonical: url },
-      robots: reserved.noIndex ? { index: false, follow: false } : undefined,
+      title: { absolute: route.title },
+      description: route.description,
+      alternates: { canonical: route.url },
+      robots: route.noIndex ? { index: false, follow: false } : undefined,
       // Mỗi trang con phải tự khai báo OG, nếu không Facebook hiện tiêu đề trang chủ.
-      openGraph: { title: `${reserved.title} | Merci Studio`, description: reserved.description, url, siteName: 'Merci Wedding Studio', locale: 'vi_VN', type: 'website', images: [defaultImage] },
-      twitter: { card: 'summary_large_image', title: `${reserved.title} | Merci Studio`, description: reserved.description, images: [defaultImage] }
+      openGraph: { title: route.title, description: route.description, url: route.url, siteName: BRAND, locale: 'vi_VN', type: 'website', images: [defaultImage] },
+      twitter: { card: 'summary_large_image', title: route.title, description: route.description, images: [defaultImage] }
     };
   }
-  if (parts?.length !== 1) return { robots: { index: false, follow: false } };
+  if (parts?.length !== 1) return NOINDEX;
 
   try {
     const content = await findPublicContent(slug);
-    if (!content) return { robots: { index: false, follow: false } };
-    const url = `${siteUrl}/${slug}`;
+    // Chỉ gắn noindex khi chắc chắn slug không tồn tại. Kho ảnh/Firestore lỗi tạm thời
+    // thì để trống, kẻo Google gỡ nhầm album và bài viết có thật.
+    if (!content) return await publicContentLoaded() ? NOINDEX : { alternates: { canonical: canonicalUrl(slug) } };
+    const url = canonicalUrl(content.slug);
     const image = /^https?:\/\//.test(content.coverUrl) ? content.coverUrl : `/api/og?title=${encodeURIComponent(content.title)}`;
-    const title = content.title.trim();
+    const title = content.seoTitle || pageTitle(content.title);
+    const description = metaDescription(content.description);
+    const isBlog = content.type === 'blog';
     return {
-      title,
-      description: content.description,
+      title: { absolute: title },
+      description,
       alternates: { canonical: url },
-      openGraph: { title: `${title} | Merci Studio`, description: content.description, url, siteName: 'Merci Wedding Studio', locale: 'vi_VN', type: content.type === 'blog' ? 'article' : 'website', images: [{ url: image, alt: title }] },
-      twitter: { card: 'summary_large_image', title: `${title} | Merci Studio`, description: content.description, images: [image] }
+      openGraph: {
+        title, description, url, siteName: BRAND, locale: 'vi_VN', images: [{ url: image, alt: content.title }],
+        ...(isBlog ? {
+          type: 'article' as const,
+          publishedTime: content.publishedAt ? new Date(content.publishedAt).toISOString() : undefined,
+          modifiedTime: content.updatedAt ? new Date(content.updatedAt).toISOString() : undefined
+        } : { type: 'website' as const })
+      },
+      twitter: { card: 'summary_large_image', title, description, images: [image] }
     };
   } catch {
-    return { robots: { index: false, follow: false } };
+    return { alternates: { canonical: canonicalUrl(slug) } };
   }
 }
 
@@ -79,30 +74,18 @@ function blogFaq(markdown: string) {
   return out.filter((x) => x.q && x.a).slice(0, 8);
 }
 
-function structuredDataFor(slug: string, content: PublicContentMetadata | null, blog: PublicBlog | null = null) {
-  if (slug === '') {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
-    };
+function structuredDataFor(slug: string, content: PublicContentMetadata | null, blog: PublicBlog | null = null): unknown[] {
+  if (slug === '') return [faqSchema(faqs)];
+  const route = routeSeo(slug);
+  if (route) {
+    if (route.noIndex) return [];
+    const faq = ROUTE_CONTENT[slug]?.faqs || [];
+    return [breadcrumbSchema([{ name: route.name, path: route.slug }]), ...(faq.length ? [faqSchema(faq)] : [])];
   }
-  const reserved = reservedMetadata[slug];
-  if (reserved && !reserved.noIndex) {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: reserved.title, item: `${siteUrl}/${slug}` }
-      ]
-    };
-  }
-  if (!content) return null;
-  const url = `${siteUrl}/${slug}`;
+  if (!content) return [];
+  const url = canonicalUrl(content.slug);
   if (content.type === 'blog') {
-    const datePublished = content.publishedAt ? new Date(content.publishedAt).toISOString() : undefined;
-    const dateModified = (content.updatedAt || content.publishedAt) ? new Date(content.updatedAt || content.publishedAt!).toISOString() : undefined;
+    const iso = (t?: number) => (t ? new Date(t).toISOString() : undefined);
     const faq = blog ? blogFaq(blog.content) : [];
     const words = blog ? blog.content.replace(/!\[[^\]]*\]\([^)]*\)/g, '').split(/\s+/).filter(Boolean).length : undefined;
     return [
@@ -115,30 +98,17 @@ function structuredDataFor(slug: string, content: PublicContentMetadata | null, 
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         image: content.coverUrl || defaultImage,
         inLanguage: 'vi-VN',
-        datePublished,
-        dateModified,
+        datePublished: iso(content.publishedAt),
+        dateModified: iso(content.updatedAt || content.publishedAt),
         wordCount: words,
         keywords: blog?.hashtags?.length ? blog.hashtags.join(', ') : undefined,
-        author: { '@type': 'Organization', name: 'Merci Studio', url: siteUrl, '@id': `${siteUrl}/#business` },
-        publisher: { '@id': `${siteUrl}/#business` }
+        author: { '@type': 'Organization', name: BRAND, url: SITE_URL, '@id': BUSINESS_ID },
+        publisher: { '@id': BUSINESS_ID }
       },
-      ...(faq.length >= 2 ? [{
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
-      }] : []),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: 'Kinh nghiệm cưới', item: `${siteUrl}/blog` },
-          { '@type': 'ListItem', position: 3, name: content.title, item: url }
-        ]
-      }
+      ...(faq.length >= 2 ? [faqSchema(faq)] : []),
+      breadcrumbSchema([{ name: 'Kinh nghiệm cưới', path: 'blog' }, { name: content.title, path: content.slug }])
     ];
   }
-  if (content.type !== 'album') return null;
   return [
     {
       '@context': 'https://schema.org',
@@ -147,19 +117,10 @@ function structuredDataFor(slug: string, content: PublicContentMetadata | null, 
       description: content.description,
       url,
       image: content.coverUrl || undefined,
-      numberOfItems: content.imageCount || undefined,
       genre: content.category || undefined,
-      author: { '@id': `${siteUrl}/#business` }
+      author: { '@id': BUSINESS_ID }
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: 'Bộ sưu tập', item: `${siteUrl}/bo-su-tap` },
-        { '@type': 'ListItem', position: 3, name: content.title, item: url }
-      ]
-    }
+    breadcrumbSchema([{ name: 'Bộ sưu tập', path: 'bo-su-tap' }, { name: content.title, path: content.slug }])
   ];
 }
 
@@ -168,15 +129,16 @@ export default async function CatchAllLayout({ children, params }: { children: R
   const slug = slugOf(parts);
   let content: PublicContentMetadata | null = null;
   let blog: PublicBlog | null = null;
-  if (parts?.length === 1 && !reservedMetadata[slug]) {
+  if (parts?.length === 1 && !routeSeo(slug)) {
     content = await findPublicContent(slug).catch(() => null);
     if (content?.type === 'blog') blog = await findPublicBlogBySlug(slug).catch(() => null);
   }
-  let data: unknown = structuredDataFor(slug, content, blog);
+  const data = structuredDataFor(slug, content, blog);
   if (slug === 'video') {
     // Danh sach phim cho Google (tab Video) va AI: ItemList cac VideoObject.
-    const videos = (await publicVideos().catch(() => [])).slice(0, 50);
-    if (videos.length) data = [data, {
+    // Google bat buoc uploadDate la ngay that: phim khong co ngay dang thi bo qua, khong tu dat.
+    const videos = (await publicVideos().catch(() => [])).filter((v) => v.order > 1e12).slice(0, 50);
+    if (videos.length) data.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Phim phóng sự cưới Merci Studio',
@@ -188,20 +150,20 @@ export default async function CatchAllLayout({ children, params }: { children: R
           name: v.title,
           description: `${v.title} - phim do ekip Merci Studio quay dựng.`,
           thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
-          uploadDate: new Date(v.order > 1e12 ? v.order : Date.now()).toISOString(),
+          uploadDate: new Date(v.order).toISOString(),
           embedUrl: `https://www.youtube.com/embed/${v.youtubeId}`,
           contentUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`,
-          publisher: { '@id': `${siteUrl}/#business` }
+          publisher: { '@id': BUSINESS_ID }
         }
       }))
-    }].filter(Boolean);
+    });
   }
   return (
     <>
-      {data && (
+      {data.length > 0 && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(data) }}
         />
       )}
       {children}

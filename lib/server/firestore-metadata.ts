@@ -1,8 +1,9 @@
 import 'server-only';
+import { cache } from 'react';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { cachedJson } from './edge-cache';
 import { MANIFEST_KEY } from './photo-manifest';
-import { albumIntro } from '@/lib/album-copy';
+import { albumSeo } from '@/lib/seo';
 import { findPublicBlogBySlug, publicBlogs } from './blogs';
 
 type FirestoreValue = { stringValue?: string; integerValue?: string; doubleValue?: number };
@@ -11,9 +12,12 @@ type FirestoreDocument = { name: string; fields?: Record<string, FirestoreValue>
 export type PublicContentMetadata = {
   type: 'album' | 'blog';
   title: string;
+  /** Tieu de trang (the <title>), da kem ten thuong hieu neu con cho. */
+  seoTitle?: string;
   slug: string;
   description: string;
   coverUrl: string;
+  thumbUrl?: string;
   imageCount?: number;
   category?: string;
   publishedAt?: number;
@@ -88,7 +92,7 @@ async function readManifest(): Promise<{ albums?: ManifestAlbum[] } | null> {
 }
 
 // Chỉ giữ trường cần cho SEO để bản cache nhỏ (manifest gốc ~800 KB vì có danh sách ảnh).
-async function fetchManifestAlbums(): Promise<ManifestAlbum[]> {
+const fetchManifestAlbums = cache(async (): Promise<ManifestAlbum[]> => {
   const { data } = await cachedJson<ManifestAlbum[]>('metadata/photos-manifest-v2', MANIFEST_CACHE_SECONDS, async () => {
     const json = await readManifest();
     if (!json) return null;
@@ -106,16 +110,18 @@ async function fetchManifestAlbums(): Promise<ManifestAlbum[]> {
     }));
   });
   return data ?? [];
-}
+});
 
 function albumToContent(album: ManifestAlbum): PublicContentMetadata {
-  const title = String(album.title || '').trim();
   const count = album.imageCount || 0;
+  const seo = albumSeo(album);
   return {
     type: 'album',
-    title,
-    slug: album.slug || createSlug(title) || album.id,
-    description: `${title}${count ? ` - ${count} ảnh` : ''}. ${albumIntro(album)}`,
+    title: seo.heading,
+    seoTitle: seo.title,
+    slug: album.slug || createSlug(String(album.title || '')) || album.id,
+    description: seo.description,
+    thumbUrl: album.coverUrl || album.coverImageUrl || '',
     // Ưu tiên share-*.jpg 1200x630 (Facebook không đọc ổn định WebP), rồi mới tới ảnh bìa 1920px.
     coverUrl: album.shareUrl || album.coverImageUrl || album.coverUrl || '',
     imageCount: count,
@@ -165,13 +171,20 @@ export async function findPublicContent(slug: string): Promise<PublicContentMeta
     const title = field(document, 'title');
     return field(document, 'slug') === slug || createSlug(title) === slug || id === slug;
   });
-  if (blog) return blogToContent(blog, slug);
+  if (blog) return blogToContent(blog);
   // Bai vua dang, danh sach cache chua co.
   const fresh = await findPublicBlogBySlug(slug).catch(() => null);
   return fresh ? {
     type: 'blog', title: fresh.title, slug: fresh.slug, description: fresh.metaDesc || fresh.title,
     coverUrl: fresh.coverUrl, publishedAt: fresh.createdAt || undefined, updatedAt: fresh.updatedAt || undefined
   } : null;
+}
+
+// Du danh sach album VA blog da tai duoc chua. Trang 404 chi duoc tra khi chac chan
+// slug khong ton tai; mang loi thi khong ket luan (tranh go nham trang khoi Google).
+export async function publicContentLoaded(): Promise<boolean> {
+  const [albums, blogs] = await Promise.all([fetchManifestAlbums(), fetchBlogs()]);
+  return albums.length > 0 && blogs.length > 0;
 }
 
 export async function listPublicContent(): Promise<PublicContentMetadata[]> {

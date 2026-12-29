@@ -1,5 +1,7 @@
 import 'server-only';
+import { cache } from 'react';
 import { cachedJson, type CacheStatus } from './edge-cache';
+import { BLOG_REDIRECTS, applyBlogSeo } from '@/lib/blog-seo';
 
 // Danh sach blog cong khai, dung chung cho:
 //   - /api/public-blogs (trang Blog cua khach)
@@ -62,13 +64,15 @@ async function loadAll(): Promise<PublicBlog[] | null> {
     pageToken = json.nextPageToken;
   }
   out.sort((a, b) => b.createdAt - a.createdAt);
-  return out;
+  return out.length ? out : null;
 }
 
-export async function publicBlogs(): Promise<{ blogs: PublicBlog[]; status: CacheStatus }> {
+// cache() cua React: layout, metadata va page cung goi trong mot luot render -> doc 1 lan.
+export const publicBlogs = cache(async (): Promise<{ blogs: PublicBlog[]; status: CacheStatus }> => {
   const { data, status } = await cachedJson<PublicBlog[]>('public-content/blogs-v1', BLOG_CACHE_SECONDS, loadAll);
-  return { blogs: data ?? [], status };
-}
+  // Chinh SEO ap SAU cache: sua lib/blog-seo.ts roi deploy la co hieu luc ngay.
+  return { blogs: (data ?? []).filter((b) => !BLOG_REDIRECTS[b.slug]).map(applyBlogSeo), status };
+});
 
 function slugifyBlog(value: string) {
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
@@ -98,7 +102,7 @@ export async function findPublicBlogBySlug(slug: string): Promise<PublicBlog | n
   const hit = blogs.find((b) => b.slug === slug || slugifyBlog(b.title) === slug || b.id === slug);
   if (hit || !/^[a-z0-9]+(-[a-z0-9]+){2,}$/.test(slug) || slug.length > 100) return hit || null;
   const { data } = await cachedJson<PublicBlog[]>(`public-content/blog-slug/${slug}`, 600, () => loadBySlug(slug));
-  return data?.[0] || null;
+  return data?.[0] ? applyBlogSeo(data[0]) : null;
 }
 
 // Bai moi nhat co the chua nam trong ban cache: ghep them vao dau danh sach.

@@ -22,6 +22,9 @@ const eslintConfig = defineConfig([
   {
     rules: {
       "@typescript-eslint/ban-ts-comment": "off",
+      // Trang dich vu va trang chu la hai lop khac nhau (server / SPA tu quan duong dan):
+      // link <a> thuong tai lai trang la chu y, <Link> se giu nguyen SPA cu.
+      "@next/next/no-html-link-for-pages": "off",
     },
   },
 ]);

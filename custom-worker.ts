@@ -10,6 +10,8 @@ import { default as handler } from './.open-next/worker.js';
 // @ts-ignore `.open-next/worker.js` được sinh lúc build
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from './.open-next/worker.js';
 
+import { redirectFor } from './lib/redirects';
+
 type Env = { CF_VERSION_METADATA?: { id?: string } } & Record<string, unknown>;
 type Ctx = { waitUntil(promise: Promise<unknown>): void; passThroughOnException(): void };
 type EdgeCache = {
@@ -59,6 +61,9 @@ export default {
     if (PROBE_RE.test(url.pathname)) {
       return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'public, max-age=86400' } });
     }
+
+    const target = redirectFor(request.method, url);
+    if (target) return new Response(null, { status: 301, headers: { Location: target, 'Cache-Control': 'public, max-age=3600' } });
 
     const cache = (globalThis as unknown as { caches?: { default?: EdgeCache } }).caches?.default;
     if (!cache || !cacheable(request, url)) return handler.fetch(request, env, ctx);

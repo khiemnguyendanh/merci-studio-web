@@ -3,8 +3,12 @@
 // Dùng cho cả trang chủ lẫn dữ liệu FAQPage (Google).
 export const faqs = [
     {
+        q: 'Thuê váy cưới tại Merci giá bao nhiêu?',
+        a: 'Váy cưới Douyin cho thuê từ khoảng 2.000.000đ, dòng Luxury và váy nhập khẩu cao hơn tùy mẫu. Bạn gửi mẫu váy và ngày cưới qua Zalo 0888.999.545 để tiệm kiểm tra lịch và báo đúng giá.'
+    },
+    {
         q: 'Giá chụp ảnh cưới tại Merci bao nhiêu?',
-        a: 'Gói chụp ảnh cưới (Pre-wedding) tại Merci House từ 3.500.000đ, gói ngoại cảnh từ 8.000.000đ. Phóng sự ngày cưới từ 2.900.000đ, quay phim cưới từ 4.500.000đ. Xem chi tiết từng gói ở mục Bảng giá phía trên.'
+        a: 'Gói chụp ảnh cưới (Pre-wedding) tại Merci House từ 3.500.000đ, gói studio kèm ngoại cảnh từ 7.900.000đ. Phóng sự ngày cưới từ 2.900.000đ, quay phim cưới từ 4.500.000đ. Xem chi tiết từng gói ở mục Bảng giá phía trên.'
     },
     {
         q: 'Đặt lịch cần cọc bao nhiêu?',
@@ -12,7 +16,7 @@ export const faqs = [
     },
     {
         q: 'Gói chụp đã bao gồm váy cưới, vest và makeup chưa?',
-        a: 'Có. Các gói chụp ảnh cưới đã gồm váy cưới cô dâu, vest chú rể, makeup & làm tóc, hoa lụa cầm tay và phụ kiện. Từ gói Studio 2A còn kèm ưu đãi cho ngày cưới: váy cưới, áo dài, vest, makeup ngày ăn hỏi và ngày cưới, 07 cặp áo bê tráp.'
+        a: 'Có. Các gói chụp ảnh cưới đã gồm váy cưới cô dâu, vest chú rể, makeup & làm tóc, hoa lụa cầm tay và phụ kiện. Từ gói MERCI 2A còn kèm đồ cho ngày cưới: váy cưới, áo dài, makeup ngày ăn hỏi và ngày cưới, áo bê tráp cho 7 người mỗi đội.'
     },
     {
         q: 'Bao lâu thì nhận được ảnh phóng sự cưới?',
@@ -24,7 +28,7 @@ export const faqs = [
     },
     {
         q: 'Có chụp ngoại cảnh, đi tỉnh không?',
-        a: 'Có. Gói Studio 4 và 5 chụp tại Merci House kết hợp ngoại cảnh; gói Studio 6 chụp tại Hà Nội, Ninh Bình, Quảng Ninh, Hải Phòng, Vĩnh Phúc. Chi phí đi lại của ekip, vé vào cửa và phí phát sinh tại điểm chụp tính riêng.'
+        a: 'Có. Gói MERCI 4 và 5 chụp tại Merci House kết hợp ngoại cảnh; gói MERCI 6 chụp tại Hà Nội, Ninh Bình, Quảng Ninh, Hải Phòng, Vĩnh Phúc. Chi phí đi lại của ekip, vé vào cửa và phí phát sinh tại điểm chụp tính riêng.'
     },
     {
         q: 'Merci có những cơ sở nào?',

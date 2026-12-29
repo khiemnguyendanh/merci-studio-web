@@ -6,6 +6,11 @@ import PricingSection from '@/components/PricingSection';
 import { feedbackImages, type FeedbackImage } from '@/lib/feedback';
 import { faqs } from '@/lib/faq';
 import { STUDIO_LOCATIONS } from '@/lib/locations';
+import { FooterLinks } from '@/components/SiteShell';
+import { albumTitle } from '@/lib/seo';
+
+// Link thật của từng mục, để Google đi theo được và khách mở tab mới được.
+const TAB_PATH: Record<string, string> = { collection: 'bo-su-tap', videos: 'video', blog: 'blog', booking: 'dat-lich', feedback: 'feedback' };
 import strip1 from '@/public/home/strip-1.webp';
 import strip2 from '@/public/home/strip-2.webp';
 import strip3 from '@/public/home/strip-3.webp';
@@ -160,8 +165,8 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
         <div style={{ background: CREAM, color: INK, border: `1px solid ${LINE}` }}>
             {/* hero */}
             <div style={{ textAlign: 'center', padding: 'clamp(52px, 8vw, 88px) clamp(20px, 6vw, 120px) clamp(36px, 5vw, 56px)' }}>
-                <div className="animate-in fade-in slide-in-from-bottom-4" style={{ fontSize: 12, letterSpacing: 4, color: TAN, marginBottom: 'clamp(16px, 3vw, 26px)' }}>PHOTO · MAKEUP · BRIDAL</div>
                 <h1 className="animate-in fade-in slide-in-from-bottom-4" style={{ animationDelay: '90ms', fontFamily: serif, fontSize: 'clamp(38px, 6.5vw, 82px)', lineHeight: 1.08, fontWeight: 500, margin: 0, textWrap: 'balance' }}>
+                    <span style={{ display: 'block', fontFamily: 'var(--font-be-vietnam-pro), sans-serif', fontSize: 'clamp(15px, 1.7vw, 19px)', lineHeight: 1.5, letterSpacing: 0.5, color: TAN, marginBottom: 'clamp(16px, 3vw, 26px)' }}>Thuê váy cưới, chụp ảnh cưới Hà Nội và Bắc Ninh</span>{' '}
                     Lưu giữ khoảnh khắc<br /><em style={{ fontWeight: 400 }}>vượt thời gian</em>
                 </h1>
                 <p className="animate-in fade-in slide-in-from-bottom-4" style={{ animationDelay: '180ms', maxWidth: 580, margin: 'clamp(18px, 3vw, 30px) auto 0', fontSize: 'clamp(14px, 1.6vw, 16px)', lineHeight: 1.8, fontWeight: 300, color: SUB }}>
@@ -252,17 +257,18 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 46%), 1fr))', gap: 'clamp(10px, 1.6vw, 18px)' }}>
                         {latestAlbums.map((a, i) => (
                             <Reveal key={a.id} delay={(i % 4) * 80}>
-                                <button type="button" onClick={() => openAlbum?.(a)} className="home-album-card" aria-label={`Xem album ${a.title}`}
-                                    style={{ display: 'block', width: '100%', padding: 0, border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: INK }}>
+                                <a href={`/${a.slug || a.id}`} className="home-album-card"
+                                    onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || !openAlbum) return; event.preventDefault(); openAlbum(a); }}
+                                    style={{ display: 'block', width: '100%', padding: 0, border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit', color: INK, textDecoration: 'none' }}>
                                     <div style={{ aspectRatio: '4 / 5', overflow: 'hidden', background: BAND }}>
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={a.coverUrl || a.coverImageUrl} alt={`Album ${a.title} - Merci Studio`} loading="lazy" decoding="async"
+                                        <img src={a.coverUrl || a.coverImageUrl} alt={albumTitle(a)} loading="lazy" decoding="async"
                                             className="home-album-image" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                                     </div>
                                     <div style={{ marginTop: 10, fontSize: 10.5, letterSpacing: 2, color: TAN, textTransform: 'uppercase' }}>{a.category}</div>
                                     <div style={{ marginTop: 4, fontFamily: serif, fontSize: 'clamp(18px, 1.9vw, 22px)', fontWeight: 500, lineHeight: 1.2 }}>{a.title}</div>
                                     <div style={{ marginTop: 2, fontSize: 12, color: SUB, fontWeight: 300 }}>{a.imageCount || a.images?.length || 0} ảnh</div>
-                                </button>
+                                </a>
                             </Reveal>
                         ))}
                     </div>
@@ -326,7 +332,8 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                                 </div>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '26px 28px 30px', flex: 1 }}>
                                     <div style={{ fontSize: 11, letterSpacing: 3, color: c.dark ? '#b99f80' : TAN }}>{c.tag}</div>
-                                    <div style={{ fontFamily: serif, fontSize: 30, fontWeight: 500 }}>{c.title}</div>
+                                    <div style={{ fontFamily: serif, fontSize: 30, fontWeight: 500 }}><a href={`/${TAB_PATH[c.tab] ?? ''}`} tabIndex={-1} style={{ color: 'inherit', textDecoration: 'none' }}
+                                        onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey) event.stopPropagation(); else event.preventDefault(); }}>{c.title}</a></div>
                                     <div style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.7, color: c.dark ? '#c9bda9' : SUB }}>{c.desc}</div>
                                     <div style={{ marginTop: 'auto', paddingTop: 14, fontSize: 13, letterSpacing: 2, color: c.dark ? '#d9b998' : BROWN }}>{c.cta}</div>
                                 </div>
@@ -569,6 +576,10 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                     ))}
                 </div>
             </section>
+            {/* link tới mọi trang dịch vụ: khách tìm nhanh, Google đi hết được web */}
+            <div style={{ padding: 'clamp(36px, 5vw, 56px) clamp(20px, 5vw, 64px)', borderBottom: `1px solid ${LINE}`, fontSize: 16 }}>
+                <FooterLinks />
+            </div>
             {/* contact footer */}
             <Reveal style={{ padding: 'clamp(44px, 6vw, 72px) clamp(20px, 5vw, 64px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '40px 48px' }}>
                 <div>
