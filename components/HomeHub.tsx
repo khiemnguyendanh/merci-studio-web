@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from 'next/image';
 import { useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Reveal, TiltCard } from '@/components/Motion';
 import PricingSection from '@/components/PricingSection';
+import { createPortal } from 'react-dom';
 import { feedbackImages, type FeedbackImage } from '@/lib/feedback';
 import { faqs } from '@/lib/faq';
 import { STUDIO_LOCATIONS } from '@/lib/locations';
@@ -438,18 +439,18 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                 </Reveal>
 
                 <div className="feedback-rail" aria-label="Phản hồi của khách hàng Merci Studio">
-                    {feedbackList.map((feedback, index) => (
+                    {feedbackList.filter((feedback) => !feedback.comment && !feedback.extra).map((feedback, index) => (
                         <TiltCard
                             as="button"
                             type="button"
                             key={feedback.src}
                             onClick={() => setActiveFeedback(feedback)}
-                            className="feedback-card"
+                            className={feedback.card ? 'feedback-card feedback-card-designed' : 'feedback-card'}
                             aria-label={`Xem phản hồi khách hàng ${index + 1}`}
                             maxTilt={5}
                             lift={8}
                         >
-                            <span className="feedback-card-number">{String(index + 1).padStart(2, '0')}</span>
+                            {!feedback.card && <span className="feedback-card-number">{String(feedback.no).padStart(2, '0')}</span>}
                             <Image
                                 src={feedback.thumb}
                                 alt={feedback.alt}
@@ -459,7 +460,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                                 loading="lazy"
                                 className="feedback-card-image"
                             />
-                            <span className="feedback-card-caption">Tin nhắn của cô dâu chú rể</span>
+                            {!feedback.card && <span className="feedback-card-caption">Tin nhắn của cô dâu chú rể</span>}
                         </TiltCard>
                     ))}
                 </div>
@@ -615,7 +616,8 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                 </div>
             </Reveal>
 
-            {activeFeedback && (
+            {/* Đưa ra body: khung trang có transform nên position: fixed bên trong bị lệch khỏi màn hình */}
+            {activeFeedback && createPortal(
                 <div
                     role="dialog"
                     aria-modal="true"
@@ -637,7 +639,8 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                             priority
                         />
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );

@@ -133,6 +133,10 @@ trên trang chủ và trang Feedback, xếp theo tên file. Thêm / xoá / thay 
 trùng tên vẫn đổi theo vì tên file trên R2 theo nội dung ảnh). `public/home/feedback`
 chỉ là bộ dự phòng khi manifest chưa tải được.
 
+Thẻ thiết kế đặt tên `the-NNN-khach.jpg` (lời khách) hoặc `the-NNN-binh-luan.jpg`
+(bình luận Facebook, có mục riêng ở trang Feedback, không lên trang chủ). Thẻ thứ 2 trở đi
+của cùng một người thêm `them`: `the-NNN-them-khach.jpg`, chỉ hiện ở trang Feedback.
+
 ### Nạp ảnh từ Google Drive
 
 Double-click `CAP-NHAT-ANH-TU-DRIVE.bat` (shortcut **"Cap nhat anh tu Drive"**),
