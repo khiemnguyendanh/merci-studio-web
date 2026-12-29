@@ -122,7 +122,7 @@ export default async function BranchPage({ params }: Props) {
         <Breadcrumb items={[{ href: '/', label: 'Trang chủ' }, { label: loc.shortLabel }]} />
         <h1 className="font-serif text-4xl font-semibold leading-tight md:text-6xl">{info.h1}</h1>
         <p className="mt-5 text-lg leading-8 text-[#463a2f] md:text-xl md:leading-9">{info.intro}</p>
-        <address className="mt-4 text-lg not-italic">{loc.fullAddress} · <a className="underline underline-offset-4" href={`tel:${loc.telephone}`}>0888.999.545</a></address>
+        <address className="mt-4 text-lg not-italic">{loc.fullAddress} · <a className="underline underline-offset-4" href={`tel:${loc.telephone}`}>0888.999.545</a> · {loc.hours.label}</address>
         <CtaButtons label={info.cta} mapsUrl={loc.mapsUrl} />
         <div className="mt-14 space-y-12">
           <Sections sections={info.sections} />

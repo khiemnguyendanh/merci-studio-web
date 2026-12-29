@@ -15,6 +15,8 @@ export type StudioLocation = {
   mapsUrl: string;
   embedUrl: string;
   areaServed: string;
+  // Khớp Hồ sơ doanh nghiệp trên Google Maps (đối chiếu 29/12/2026). Đổi giờ thì đổi cả hai nơi.
+  hours: { opens: string; closes: string; label: string };
 };
 
 export const STUDIO_LOCATIONS: StudioLocation[] = [
@@ -37,6 +39,7 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
     embedUrl:
       'https://maps.google.com/maps?q=Merci+Bridal+-+V%C3%A1y+c%C6%B0%E1%BB%9Bi+thi%E1%BA%BFt+k%E1%BA%BF+cao+c%E1%BA%A5p,+244+%C4%90%E1%BB%99i+C%E1%BA%A5n,+Ba+%C4%90%C3%ACnh,+H%C3%A0+N%E1%BB%99i&hl=vi&z=16&output=embed',
     areaServed: 'Hà Nội',
+    hours: { opens: '08:00', closes: '21:00', label: '08:00 – 21:00 hằng ngày' },
   },
   {
     id: 'branch-bacninh',
@@ -57,5 +60,7 @@ export const STUDIO_LOCATIONS: StudioLocation[] = [
     embedUrl:
       'https://maps.google.com/maps?q=Merci+Studio+-+Ch%E1%BB%A5p+%E1%BA%A3nh+top+1+Vi%E1%BB%87t+Y%C3%AAn,+650+Th%C3%A2n+Nh%C3%A2n+Trung,+Vi%E1%BB%87t+Y%C3%AAn,+B%E1%BA%AFc+Ninh&hl=vi&z=16&output=embed',
     areaServed: 'Bắc Ninh, Bắc Giang',
+    // 00:00–23:59 là cách schema.org/Google quy ước cho mở cả ngày.
+    hours: { opens: '00:00', closes: '23:59', label: 'mở cửa 24/24' },
   },
 ];

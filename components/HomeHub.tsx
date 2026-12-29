@@ -538,7 +538,7 @@ export default function HomeHub({ user, isAdmin, navigateToTab, navigateToVest, 
                             <h2 style={h2Style}>Ghé thăm <em style={{ fontWeight: 400 }}>Merci Studio</em></h2>
                         </div>
                         <p style={{ margin: 0, fontSize: 14, fontWeight: 300, color: SUB, maxWidth: 420, lineHeight: 1.7 }}>
-                            Mở cửa hàng ngày 08:30 – 21:30. Chọn cơ sở gần bạn nhất để xem chỉ đường trực tiếp trên Google Maps.
+                            {STUDIO_LOCATIONS.map((loc) => `${loc.addressRegion}: ${loc.hours.label}`).join('. ')}. Chọn cơ sở gần bạn nhất để xem chỉ đường trực tiếp trên Google Maps.
                         </p>
                     </div>
                 </Reveal>

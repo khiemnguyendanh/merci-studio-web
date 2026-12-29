@@ -19,12 +19,7 @@ const SAME_AS = [
   'https://www.tiktok.com/@mercistudiovn',
   'https://www.tiktok.com/@mercibridal'
 ];
-const HOURS = {
-  '@type': 'OpeningHoursSpecification',
-  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-  opens: '08:30',
-  closes: '21:30'
-};
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 // Cơ sở Hà Nội chính là tiệm váy; cơ sở Việt Yên chính là studio chụp ảnh.
 const BRANCH_TYPE: Record<string, string[]> = {
   'branch-hanoi': ['LocalBusiness', 'ClothingStore'],
@@ -51,7 +46,7 @@ export function siteSchema(description: string) {
         name: l.name, url: canonicalUrl(`co-so/${l.slug}`), image: IMAGE, logo: LOGO,
         telephone: l.telephone, email: EMAIL, priceRange: '500.000đ - 20.000.000đ', currenciesAccepted: 'VND',
         hasMap: l.mapsUrl, areaServed: l.areaServed.split(',').map((name) => ({ '@type': 'AdministrativeArea', name: name.trim() })),
-        openingHoursSpecification: [HOURS], sameAs: SAME_AS, parentOrganization: { '@id': BUSINESS_ID },
+        openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: l.hours.opens, closes: l.hours.closes }], sameAs: SAME_AS, parentOrganization: { '@id': BUSINESS_ID },
         address: {
           '@type': 'PostalAddress', streetAddress: l.streetAddress, addressLocality: l.addressLocality,
           addressRegion: l.addressRegion, postalCode: l.postalCode, addressCountry: 'VN'

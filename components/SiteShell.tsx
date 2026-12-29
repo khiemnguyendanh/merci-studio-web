@@ -47,7 +47,7 @@ export default function SiteShell({ children, cta = false }: { children: ReactNo
           <FooterLinks />
           <ul className="mt-10 space-y-2 border-t border-[#d9d0c3] pt-6 text-[#5c5044]">
             {STUDIO_LOCATIONS.map((loc) => (
-              <li key={loc.id}>{loc.shortLabel}: <a href={`/co-so/${loc.slug}`} className="underline underline-offset-4">{loc.fullAddress}</a></li>
+              <li key={loc.id}>{loc.shortLabel}: <a href={`/co-so/${loc.slug}`} className="underline underline-offset-4">{loc.fullAddress}</a>, {loc.hours.label}</li>
             ))}
             <li>Hotline: <a href="tel:0888999545" className="underline underline-offset-4">0888.999.545</a> · <a href="tel:0877999545" className="underline underline-offset-4">0877.999.545</a></li>
           </ul>
