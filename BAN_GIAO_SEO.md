@@ -124,13 +124,16 @@ Không tạo trang theo quận, huyện: Google coi đó là trang cửa ngõ. M
 - /thue-vay-cuoi-bac-ninh: từ bài kinh nghiệm thành trang thuê váy cho Bắc Ninh, Bắc Giang; có giá, mẫu, cách chọn thuê lẻ hay theo gói. Nội dung thêm nằm ở `lead` trong `lib/blog-seo.ts`.
 - 3 bài mới: địa điểm chụp ảnh Việt Yên, bao lâu có ảnh, ngoại cảnh Hà Nội.
 - /vest, áo dài, gia đình: thêm Bắc Giang và địa chỉ thử ở hai cơ sở.
-- Link: bài có địa danh trong tiêu đề tự dẫn về đúng cơ sở (`BRANCH_LINKS` trong `lib/internal-links.ts`). Trước đó 121 trang dẫn về trang chụp ảnh Hà Nội, kể cả bài Bắc Ninh.
+- Link: bài có địa danh trong tiêu đề tự dẫn về đúng cơ sở (`BRANCH_LINKS` trong `lib/internal-links.ts`). Số trang dẫn về cơ sở Hà Nội tăng từ 13 lên 24, Việt Yên từ 15 lên 25.
 - Link bản đồ dùng mã địa điểm (cid), đổi tên hồ sơ Google Maps không ảnh hưởng.
 - Schema: mỗi cơ sở khai mạng xã hội, khu vực và dịch vụ của riêng mình.
 - Cọc, đổi lịch, trả ảnh lấy từ ảnh `16b-prewedding-dieu-khoan` trong báo giá 2026, chỉ áp cho MERCI 1 đến 6. Đổi điều khoản thì sửa ở trang cơ sở Việt Yên, bài "bao lâu có ảnh", bài "7 gói" và bài địa điểm Việt Yên.
 
 Sao lưu: `K:\Code\_backup\merci-studio-cloudflare-20270101-local\`.
 Quay lui về trước đợt 3: `npx wrangler rollback d8216f9b-fe07-4435-931e-b46c03cb7c54`.
+
+Đã gửi Google ngày 01/01/2027 (đã yêu cầu, chưa chắc đã lập chỉ mục): hai trang cơ sở, /thue-vay-cuoi-bac-ninh, 3 bài mới, và 4 bài cũ: mặc gì khi chụp, áo dài ăn hỏi màu gì, váy che bắp tay, kích thước ảnh cổng. IndexNow: 19 trang, máy chủ trả 200.
+Trước ngày này /thue-vay-cuoi-bac-ninh chưa từng được Google quét. Sau 1 đến 2 tuần mở Search Console, mục Kiểm tra URL, xem lại trang này trước.
 
 Mốc so sánh (Search Console, 28 ngày tới 01/01/2027): 29 lượt bấm, 1.380 lượt hiển thị, CTR 2,1%, vị trí 8,1.
 "chụp ảnh cưới bắc ninh" vị trí 25,6. Trên Google, Merci chưa có ở trang đầu cho: thuê váy cưới hà nội, thuê váy cưới bắc giang, thuê áo dài bắc giang, studio chụp ảnh đội cấn.
