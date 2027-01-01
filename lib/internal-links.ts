@@ -6,7 +6,7 @@ type Rule = { re: RegExp; href: string };
 // Cụm dài/cụ thể đứng trước. Mỗi đích chỉ gắn 1 lần, tối đa MAX_LINKS link/bài.
 const RULES: Rule[] = [
   { re: /thuê váy cưới (?:tại |ở )?Hà Nội/i, href: '/co-so/thue-vay-cuoi-ba-dinh' },
-  { re: /thuê váy cưới (?:tại |ở )?Bắc Ninh/i, href: '/thue-vay-cuoi-bac-ninh' },
+  { re: /thuê váy cưới (?:tại |ở )?(?:Bắc Ninh|Bắc Giang|Việt Yên)/i, href: '/thue-vay-cuoi-bac-ninh' },
   { re: /chụp ảnh cưới (?:tại |ở )?(?:Bắc Ninh|Bắc Giang|Việt Yên)/i, href: '/co-so/chup-anh-cuoi-viet-yen' },
   { re: /chụp ảnh cưới (?:tại |ở )?Hà Nội/i, href: '/dich-vu/chup-anh-cuoi-ha-noi' },
   { re: /váy cưới Douyin|váy cưới Luxury/i, href: '/vay-cuoi' },
@@ -55,15 +55,24 @@ const SERVICE_LINKS: { re: RegExp; href: string; label: string }[] = [
   { re: /makeup|trang điểm|lớp nền/i, href: '/dich-vu/makeup-co-dau', label: 'Makeup cô dâu: bảng giá và lịch thử' },
   { re: /phóng sự|quay phim|phim cưới/i, href: '/dich-vu/chup-phong-su-cuoi', label: 'Chụp phóng sự cưới từ 2.900.000đ' },
   { re: /ảnh cá nhân|học đường|học sinh/i, href: '/dich-vu/chup-anh-concept', label: 'Chụp ảnh beauty, concept từ 1.500.000đ' },
-  { re: /chụp|concept|prewedding|ảnh cưới|album/i, href: '/dich-vu/chup-anh-cuoi-ha-noi', label: 'Chụp ảnh cưới: các gói và giá' }
+  { re: /chụp|concept|prewedding|ảnh cưới|album/i, href: '/dich-vu/chup-anh-cuoi-ha-noi', label: 'Chụp ảnh cưới Hà Nội: các gói và giá' }
+];
+// Bài có địa danh trong tiêu đề thì dẫn về đúng cơ sở ở đó.
+const BRANCH_LINKS = [
+  { re: /Bắc Ninh|Bắc Giang|Việt Yên/i, href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Chụp ảnh cưới Bắc Ninh, Bắc Giang tại Merci Việt Yên' },
+  { re: /Hà Nội|Ba Đình|Đội Cấn/i, href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thuê váy cưới Hà Nội tại 244 Đội Cấn' }
 ];
 
 // Xét tiêu đề trước (chủ đề chính của bài), thiếu mới xét nội dung.
 export function serviceLinksFor(title: string, content = '') {
-  const picked = SERVICE_LINKS.filter((l) => l.re.test(title));
-  for (const l of SERVICE_LINKS) if (picked.length < 2 && !picked.includes(l) && l.re.test(content.slice(0, 3000))) picked.push(l);
+  const branch = BRANCH_LINKS.filter((l) => l.re.test(title));
+  // Bài Bắc Ninh, Bắc Giang: không kéo người đọc sang trang chụp ảnh Hà Nội.
+  const northOnly = branch.length === 1 && branch[0] === BRANCH_LINKS[0];
+  const services = northOnly ? SERVICE_LINKS.filter((l) => l.href !== '/dich-vu/chup-anh-cuoi-ha-noi') : SERVICE_LINKS;
+  const picked = services.filter((l) => l.re.test(title));
+  for (const l of services) if (picked.length < 2 && !picked.includes(l) && l.re.test(content.slice(0, 3000))) picked.push(l);
   return [
-    ...picked.slice(0, 2).map(({ href, label }) => ({ href, label })),
+    ...[...branch, ...picked.slice(0, 2)].map(({ href, label }) => ({ href, label })),
     { href: '/bang-gia', label: 'Bảng giá Merci 2026' },
     { href: '/dat-lich', label: 'Đặt lịch thử váy và tư vấn' }
   ];

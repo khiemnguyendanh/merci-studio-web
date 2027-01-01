@@ -8,7 +8,7 @@ export const faqs = [
     },
     {
         q: 'Giá chụp ảnh cưới tại Merci bao nhiêu?',
-        a: 'Gói chụp ảnh cưới (Pre-wedding) tại Merci House từ 3.500.000đ, gói studio kèm ngoại cảnh từ 7.900.000đ. Phóng sự ngày cưới từ 2.900.000đ, quay phim cưới từ 4.500.000đ. Xem chi tiết từng gói ở mục Bảng giá phía trên.'
+        a: 'Tại Merci House Việt Yên, gói chụp ảnh cưới từ 3.500.000đ, studio kèm ngoại cảnh từ 7.900.000đ. Tại Hà Nội, gói studio 5.500.000đ, phim trường 7.500.000đ. Phóng sự ngày cưới từ 2.900.000đ, quay phim cưới từ 4.500.000đ. Xem chi tiết từng gói ở mục Bảng giá phía trên.'
     },
     {
         q: 'Đặt lịch cần cọc bao nhiêu?',

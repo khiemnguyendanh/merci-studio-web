@@ -76,7 +76,7 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
     links: [
       { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thuê váy cưới Hà Nội – 244 Đội Cấn' },
       { href: '/kinh-nghiem/thue-vay-cuoi-ba-dinh-gia-bao-nhieu', label: 'Thuê váy cưới Hà Nội giá bao nhiêu?' },
-      { href: '/thue-vay-cuoi-bac-ninh', label: 'Kinh nghiệm thuê váy cưới Bắc Ninh' },
+      { href: '/thue-vay-cuoi-bac-ninh', label: 'Thuê váy cưới Bắc Ninh, Bắc Giang' },
       { href: '/vay-cuoi-douyin-la-gi', label: 'Váy cưới Douyin là gì?' },
       { href: '/kinh-nghiem/vay-cuoi-che-bap-tay-tay-dai', label: 'Váy cưới che bắp tay, váy cưới tay dài' },
       { href: '/vay-di-ban-co-dau-gon-nhe-dap-anh', label: 'Cách chọn váy đi bàn' },
@@ -84,12 +84,17 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
     ]
   },
   'vest': {
-    h1: 'Thuê vest cưới chú rể theo size',
+    h1: 'Thuê vest cưới chú rể Hà Nội, Bắc Ninh',
     intro: 'Ảnh thật các bộ vest chú rể tại Merci, xếp sẵn theo size S, M, L, XL, XXL. Chọn đúng size để xem những mẫu mặc vừa trước, rồi hẹn thử tại Hà Nội hoặc Bắc Ninh.',
     sections: [
       { h2: 'Chọn size vest chú rể', p: ['Vest vừa khi đường vai áo trùng với vai người, cài một cúc mà ngực không căng, tay áo dài tới xương cổ tay để lộ khoảng 1 cm tay sơ mi. Vai là chỗ khó sửa nhất, nên ưu tiên size vừa vai rồi mới chỉnh eo và ống quần.'] },
       { h2: 'Phối màu vest với váy cô dâu', ul: ['Váy trắng tinh hợp vest đen, xanh than, xám đậm.', 'Váy trắng ngà, champagne hợp vest be, nâu, xanh than.', 'Nên thử vest cùng buổi cô dâu thử váy để nhìn hai người đứng cạnh nhau.'] },
-      { h2: 'Thuê lẻ hay lấy theo gói chụp', p: ['Các gói chụp ảnh cưới của Merci đã gồm vest chú rể khi chụp. Từ gói MERCI 2B (5.950.000đ) còn kèm một bộ vest hoặc áo dài chú rể cho ngày cưới. Nếu chỉ cần thuê vest, bạn gửi mẫu, size và ngày dùng để tiệm báo giá.'] }
+      { h2: 'Thuê lẻ hay lấy theo gói chụp', p: ['Các gói chụp ảnh cưới của Merci đã gồm vest chú rể khi chụp. Từ gói MERCI 2B (5.950.000đ) còn kèm một bộ vest hoặc áo dài chú rể cho ngày cưới. Nếu chỉ cần thuê vest, bạn gửi mẫu, size và ngày dùng để tiệm báo giá.'] },
+      { h2: 'Thử vest ở Đội Cấn hay Việt Yên?', ul: [
+        'Hà Nội: 244 Đội Cấn, Ba Đình, mở 08:00 đến 21:00 hằng ngày.',
+        'Bắc Ninh, Bắc Giang: 650 Thân Nhân Trung, Việt Yên, mở 24/24.',
+        'Gửi trước mẫu, chiều cao và cân nặng qua 0888.999.545 để tiệm xem size đó đang ở cơ sở nào và để sẵn cho bạn thử.'
+      ] }
     ],
     faqs: [
       { q: 'Chú rể cao hoặc to người có vest vừa không?', a: 'Merci có vest từ size S đến XXL. Bạn gửi chiều cao, cân nặng và số đo vai, tiệm chọn sẵn vài bộ trước khi bạn tới thử.' },
@@ -99,6 +104,8 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
       { href: '/chon-vest-chu-re-theo-dang-nguoi', label: 'Chọn vest chú rể theo dáng người' },
       { href: '/mau-vest-chu-re-hop-voi-vay-co-dau', label: 'Màu vest hợp với váy cô dâu' },
       { href: '/thue-vest-hay-may-vest-chu-re-chon-sao-cho-dung-y', label: 'Nên thuê hay may vest?' },
+      { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thuê váy cưới Hà Nội, 244 Đội Cấn' },
+      { href: '/thue-vay-cuoi-bac-ninh', label: 'Thuê váy cưới Bắc Ninh, Bắc Giang' },
       { href: '/vay-cuoi', label: 'Xem váy cưới' }
     ]
   },
@@ -112,7 +119,7 @@ export const ROUTE_CONTENT: Record<string, ServiceContent> = {
         'Ảnh cưới ngoại cảnh: Ninh Bình, sân golf, đường phố, quán cafe.',
         'Phóng sự cưới: ảnh tự nhiên trong lễ dạm ngõ, ăn hỏi, ngày cưới.'
       ] },
-      { h2: 'Giá chụp một bộ ảnh tương tự', p: ['Chụp ảnh cưới studio từ 3.500.000đ, studio kèm ngoại cảnh từ 7.900.000đ. Tại Hà Nội, gói phim trường 7.500.000đ. Phóng sự cưới từ 2.900.000đ. Gửi link album bạn thích qua Zalo 0888.999.545 để ekip báo đúng gói.'] }
+      { h2: 'Giá chụp một bộ ảnh tương tự', p: ['Tại Việt Yên, chụp ảnh cưới studio từ 3.500.000đ, studio kèm ngoại cảnh từ 7.900.000đ. Tại Hà Nội, studio 5.500.000đ, phim trường 7.500.000đ. Phóng sự cưới từ 2.900.000đ. Gửi link album bạn thích qua Zalo 0888.999.545 để ekip báo đúng gói.'] }
     ],
     faqs: [],
     links: [
@@ -208,6 +215,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       { href: '/chup-anh-cuoi-studio-hay-ngoai-canh', label: 'Studio hay ngoại cảnh?' },
       { href: '/phim-truong-santorini', label: 'Album phim trường Santorini' },
       { href: '/studio-han-quoc-tron', label: 'Album studio Hàn Quốc' },
+      { href: '/kinh-nghiem/chup-anh-cuoi-ngoai-canh-ha-noi', label: 'Chụp ngoại cảnh Hà Nội: Hồ Gươm, Ngô Quyền, Hồ Tây' },
+      { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Phòng thử váy 244 Đội Cấn' },
       { href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Chụp ảnh cưới Bắc Ninh, Bắc Giang' }
     ],
     albumCategories: ['wedding'],
@@ -222,7 +231,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     intro: 'Phóng sự cưới là kiểu chụp đi theo diễn biến thật của ngày cưới: ekip không dàn dựng nhiều mà bắt lại lúc mẹ chỉnh khăn cho con, lúc hai nhà trao lễ, lúc cô dâu bật cười. Merci nhận chụp lễ dạm ngõ, ăn hỏi, lễ gia tiên và tiệc cưới.',
     sections: [
       { h2: 'Giá chụp phóng sự cưới 2026', price: priceTable('phong-su', 'Gói chụp phóng sự', undefined, `Mỗi buổi tối đa 5 giờ liên tục. Thêm 1 thợ chụp 2.000.000đ. ${FOOT}`) },
-      { h2: 'Giá quay phim phóng sự cưới', price: priceTable('film', 'Gói quay phim cưới', undefined, 'Clip phóng sự Full HD 4–6 phút. Thêm flycam 1.500.000đ, thêm 1 giờ quay 500.000đ.') },
+      { h2: 'Giá quay phim phóng sự cưới', price: priceTable('film', 'Gói quay phim cưới', undefined, 'Clip phóng sự Full HD 4–6 phút. Thêm một thợ quay 3.000.000đ, thêm flycam 1.500.000đ, thêm 1 giờ quay 500.000đ.') },
       { h2: 'Phóng sự khác chụp truyền thống ở đâu?', p: ['Chụp truyền thống tập trung ảnh xếp hàng, chụp chung từng gia đình, từng bàn. Phóng sự kể lại cả ngày theo trình tự thời gian và ưu tiên cảm xúc. Bạn vẫn có thể nhờ ekip chụp đủ ảnh gia đình, chỉ cần gửi trước danh sách nhóm cần chụp.'] },
       { h2: 'Chọn gói theo lịch hai nhà', ul: [
         'Chỉ có một buổi, một địa điểm: gói C1.',
@@ -241,7 +250,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       { href: '/video', label: 'Xem phim cưới Merci đã quay' },
       { href: '/phong-su-cuoi-le-gia-tien-chup-sao-cho-tu-nhien', label: 'Chụp lễ gia tiên sao cho tự nhiên' },
       { href: '/lich-trinh-ngay-cuoi-chup-phong-su-khong-bo-lo', label: 'Lịch trình ngày cưới mẫu cho ekip' },
-      { href: '/nen-chon-quay-hay-chup-phong-su-cuoi', label: 'Nên quay hay chụp phóng sự?' }
+      { href: '/nen-chon-quay-hay-chup-phong-su-cuoi', label: 'Nên quay hay chụp phóng sự?' },
+      { href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Chụp ảnh cưới Bắc Ninh, Bắc Giang' },
+      { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thuê váy cưới Hà Nội' }
     ],
     albumCategories: ['phong su cuoi'],
     albumFirst: ['psc-van-anh', 'psc-chi-le-an-hoi', 'psc-khanh-linh', 'phong-su-cuoi-thinh-uyen', 'psc-hien-phuong-xuan-truong'],
@@ -272,7 +283,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       { href: '/makeup-me-sui', label: 'Ảnh makeup mẹ cô dâu, chú rể' },
       { href: '/makeup-co-dau-ha-noi-kinh-nghiem-thu-makeup', label: 'Kinh nghiệm thử makeup cô dâu Hà Nội' },
       { href: '/makeup-co-dau-trong-veo-hay-sac-net', label: 'Chọn layout trong veo hay sắc nét?' },
-      { href: '/chuan-bi-da-truoc-ngay-cuoi-cho-makeup-co-dau', label: 'Chuẩn bị da trước ngày cưới' }
+      { href: '/chuan-bi-da-truoc-ngay-cuoi-cho-makeup-co-dau', label: 'Chuẩn bị da trước ngày cưới' },
+      { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Thuê váy cưới Hà Nội' },
+      { href: '/thue-vay-cuoi-bac-ninh', label: 'Thuê váy cưới Bắc Ninh, Bắc Giang' }
     ],
     albumCategories: ['make up'],
     albumFirst: ['makeup-co-dau', 'makeup-me-sui'],
@@ -280,7 +293,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'thue-ao-dai-cuoi', name: 'Thuê áo dài cưới, bê tráp', serviceType: 'Cho thuê áo dài cưới',
-    title: 'Thuê áo dài cưới, áo dài ăn hỏi, bê tráp Hà Nội',
+    title: 'Thuê áo dài cưới, ăn hỏi, bê tráp Hà Nội, Bắc Ninh, Bắc Giang',
     description: 'Thuê áo dài cô dâu ăn hỏi, áo dài chú rể và áo dài bê tráp tại Merci Bridal, 244 Đội Cấn, Hà Nội và Việt Yên, Bắc Ninh. Xem mẫu thật, thử tại tiệm.',
     h1: 'Thuê áo dài cưới, áo dài ăn hỏi và bê tráp',
     intro: 'Merci Bridal cho thuê áo dài cô dâu, áo dài chú rể và áo dài cho đội bê tráp. Nếu hai bạn chụp ảnh cưới tại Merci, nhiều gói đã kèm sẵn các món này cho ngày ăn hỏi.',
@@ -293,6 +306,11 @@ export const SERVICE_PAGES: ServicePage[] = [
         'PHIM TRƯỜNG (7.500.000đ) và PHIM TRƯỜNG + NGOẠI CẢNH (9.500.000đ) tại Hà Nội: áo dài cô dâu dòng Luxury cho ngày cưới, không kèm áo bê tráp.'
       ] },
       { h2: 'Thuê lẻ thì tính thế nào?', p: ['Giá thuê lẻ tùy mẫu áo, số lượng và số ngày giữ áo. Bạn gửi ngày ăn hỏi, số người trong đội bê tráp kèm chiều cao, cân nặng từng người qua Zalo 0888.999.545, tiệm báo giá theo đúng bộ. Khách có voucher từ gói chụp được giảm 50% khi thuê váy cưới, áo dài.'] },
+      { h2: 'Thử áo dài ở Hà Nội và Bắc Ninh, Bắc Giang', ul: [
+        'Hà Nội: 244 Đội Cấn, Ba Đình, mở 08:00 đến 21:00 hằng ngày.',
+        'Bắc Ninh, Bắc Giang: 650 Thân Nhân Trung, Việt Yên, mở 24/24.',
+        'Báo trước màu áo và số bộ muốn thử. Đồ có thể đang ở cơ sở kia nên tiệm cần thời gian chuẩn bị.'
+      ] },
       { h2: 'Chọn áo dài ăn hỏi cho hợp', ul: [
         'Chọn màu áo cô dâu trước, rồi mới chọn màu đội bê tráp để cô dâu vẫn nổi trong ảnh chung.',
         'Áo đỏ, hồng, vàng ánh kim hợp phông ăn hỏi truyền thống; áo trắng, pastel hợp phông tối giản.',
@@ -308,7 +326,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       { href: '/ao-trap-merci', label: 'Ảnh thật áo dài bê tráp Merci' },
       { href: '/thu-tu-le-an-hoi-va-le-cuoi-mien-bac', label: 'Thứ tự lễ ăn hỏi miền Bắc' },
       { href: '/vay-cuoi', label: 'Xem váy cưới cho thuê' },
-      { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Phòng thử 244 Đội Cấn' }
+      { href: '/kinh-nghiem/an-hoi-mac-ao-dai-mau-gi', label: 'Ăn hỏi mặc áo dài màu gì?' },
+      { href: '/co-so/thue-vay-cuoi-ba-dinh', label: 'Phòng thử 244 Đội Cấn, Hà Nội' },
+      { href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Cơ sở 650 Thân Nhân Trung, Việt Yên' }
     ],
     albumCategories: ['ao trap'],
     albumFirst: ['ao-trap-merci', 'psc-chi-le-an-hoi', 'phongsuanhoinamoanh', 'aodai', 'coupleaodai']
@@ -341,7 +361,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'chup-anh-gia-dinh', name: 'Chụp ảnh gia đình', serviceType: 'Chụp ảnh gia đình',
-    title: 'Chụp ảnh gia đình Bắc Ninh, Hà Nội từ 2,5 triệu',
+    title: 'Chụp ảnh gia đình Bắc Ninh, Bắc Giang, Hà Nội từ 2,5 triệu',
     description: 'Chụp ảnh gia đình tại studio 2.500.000đ, ngoại cảnh 3.500.000đ, chụp bé 500.000đ tại Merci Studio Hà Nội, Bắc Ninh. Đã gồm trang phục và 1 lần makeup.',
     h1: 'Chụp ảnh gia đình, em bé tại Bắc Ninh và Hà Nội',
     intro: 'Merci chụp ảnh gia đình trong studio hoặc ngoại cảnh. Giá đã gồm trang phục cho bố, mẹ và bé, một lần makeup làm tóc cho một người, cùng ảnh in.',
@@ -358,6 +378,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     links: [
       { href: '/dich-vu/chup-anh-concept', label: 'Chụp ảnh concept, em bé' },
       { href: '/kinh-nghiem/chup-anh-cuoi-bac-ninh-lich-chup-gia-dinh', label: 'Xếp lượt chụp cùng ông bà, bố mẹ' },
+      { href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Studio Việt Yên, 650 Thân Nhân Trung' },
       { href: '/bang-gia', label: 'Bảng giá 2026' }
     ],
     albumCategories: ['baby / family'],
@@ -371,11 +392,11 @@ export const findServicePage = (slug: string) => SERVICE_PAGES.find((p) => p.slu
 
 export const PRICE_PAGE = {
   title: 'Bảng giá chụp ảnh cưới, makeup, phóng sự cưới 2026',
-  description: 'Bảng giá Merci Studio 2026: chụp ảnh cưới từ 3.500.000đ, phóng sự cưới từ 2.900.000đ, quay phim từ 4.500.000đ, makeup cô dâu 1.500.000đ, thuê váy từ 2 triệu.',
+  description: 'Bảng giá Merci Studio 2026: chụp ảnh cưới Việt Yên từ 3,5 triệu, Hà Nội từ 5,5 triệu, phóng sự cưới từ 2,9 triệu, makeup 1,5 triệu, thuê váy từ 2 triệu.',
   h1: 'Bảng giá dịch vụ cưới Merci 2026',
   intro: 'Toàn bộ giá chụp ảnh cưới, phóng sự, quay phim, makeup, concept, gia đình và kỷ yếu tại Merci Studio, lấy theo báo giá 2026 của tiệm.',
   tables: [
-    { h2: 'Giá chụp ảnh cưới tại Merci House', href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Chụp ảnh cưới Bắc Ninh', price: priceTable('prewedding', 'Đã gồm váy, vest, makeup, ảnh gốc') },
+    { h2: 'Giá chụp ảnh cưới Bắc Ninh, Bắc Giang (Merci House Việt Yên)', href: '/co-so/chup-anh-cuoi-viet-yen', label: 'Chụp ảnh cưới Bắc Ninh', price: priceTable('prewedding', 'Đã gồm váy, vest, makeup, ảnh gốc') },
     { h2: 'Giá chụp ảnh cưới Hà Nội', href: '/dich-vu/chup-anh-cuoi-ha-noi', label: 'Chụp ảnh cưới Hà Nội', price: priceTable('prewedding-hanoi', 'Gói tại Merci Hanoi, 244 Đội Cấn') },
     { h2: 'Giá chụp phóng sự cưới', href: '/dich-vu/chup-phong-su-cuoi', label: 'Chi tiết gói phóng sự', price: priceTable('phong-su', 'Mỗi buổi tối đa 5 giờ, giao toàn bộ ảnh gốc') },
     { h2: 'Giá quay phim cưới', href: '/video', label: 'Xem phim đã quay', price: priceTable('film', 'Đã gồm hậu kỳ') },
@@ -392,7 +413,7 @@ export const PRICE_PAGE = {
     ]
   },
   faqs: [
-    { q: 'Chụp ảnh cưới hết bao nhiêu tiền?', a: 'Tại Merci, gói chụp ảnh cưới studio từ 3.500.000đ, studio kèm ngoại cảnh từ 7.900.000đ, đi tỉnh như Ninh Bình, Quảng Ninh 12.000.000đ. Giá đã gồm váy, vest, makeup và toàn bộ ảnh gốc.' },
+    { q: 'Chụp ảnh cưới hết bao nhiêu tiền?', a: 'Tại Việt Yên, gói chụp ảnh cưới studio từ 3.500.000đ, studio kèm ngoại cảnh từ 7.900.000đ, đi tỉnh như Ninh Bình, Quảng Ninh 12.000.000đ. Tại Hà Nội, studio 5.500.000đ, phim trường 7.500.000đ, phim trường kèm ngoại cảnh 9.500.000đ. Giá đã gồm váy, vest, makeup và toàn bộ ảnh gốc.' },
     { q: 'Giá trên đã gồm những gì, chưa gồm gì?', a: 'Đã gồm hậu kỳ và các hạng mục ghi trong gói. Chưa gồm chi phí đi lại của ekip và vé vào cửa điểm chụp.' },
     { q: 'Đặt cọc bao nhiêu để giữ lịch?', a: 'Cọc tối thiểu 1.000.000đ. Báo giá có hiệu lực 30 ngày kể từ ngày gửi.' },
     { q: 'Gói nào kèm váy và makeup cho ngày cưới?', a: 'Từ gói MERCI 2A (5.250.000đ) tại Merci House và gói PHIM TRƯỜNG (7.500.000đ) tại Merci Hanoi có kèm trang phục ngày cưới. Riêng makeup ăn hỏi và ngày cưới tại studio có trong các gói từ MERCI 2A đến MERCI 6.' }

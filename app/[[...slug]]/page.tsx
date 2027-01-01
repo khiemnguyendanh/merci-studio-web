@@ -9,6 +9,7 @@ import { faqs } from '@/lib/faq';
 import { ROUTE_ALIAS, ROUTE_SEO } from '@/lib/seo';
 import { relatedPosts, serviceLinksFor } from '@/lib/internal-links';
 import { ROUTE_CONTENT } from '@/lib/service-content';
+import { STUDIO_LOCATIONS } from '@/lib/locations';
 import BlogBody from '@/components/BlogBody';
 import SeoContent, { LinkList } from '@/components/SeoContent';
 import SiteShell, { Breadcrumb } from '@/components/SiteShell';
@@ -235,8 +236,7 @@ async function buildSsrContent(slugParts?: string[]) {
         <li><a href="/dich-vu/chup-phong-su-cuoi" className="underline underline-offset-4">Chụp phóng sự cưới</a></li>
         <li><a href="/dich-vu/makeup-co-dau" className="underline underline-offset-4">Makeup cô dâu</a></li>
         <li><a href="/bang-gia" className="underline underline-offset-4">Bảng giá 2026</a></li>
-        <li>244 Đội Cấn, Ba Đình, Hà Nội</li>
-        <li>650 Thân Nhân Trung, Bắc Ninh</li>
+        {STUDIO_LOCATIONS.map((l) => <li key={l.id}><a href={`/co-so/${l.slug}`} className="underline underline-offset-4">{l.fullAddress}</a></li>)}
       </ul>
       {wedding.length > 0 && (
         <section className="mt-12">

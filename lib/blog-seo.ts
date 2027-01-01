@@ -83,12 +83,49 @@ export const BLOG_OVERRIDES: Record<string, Override> = {
     lead: 'Váy cưới Douyin là váy cưới theo phong cách thịnh hành trên Douyin (TikTok Trung Quốc). Điểm chung là thân trên dựng gọng, đính kết bắt sáng; dáng váy có cả đuôi cá, chữ A và xòe. Tại Merci Bridal, váy cưới Douyin cho thuê từ khoảng 2.000.000đ.'
   },
   'thue-vay-cuoi-ha-noi-nhung-dieu-can-hoi': {
-    title: 'Thuê váy cưới ở Hà Nội: 5 điều cần hỏi trước khi cọc'
+    title: '5 câu cần hỏi tiệm trước khi cọc thuê váy cưới',
+    metaDesc: 'Trước khi cọc thuê váy cưới, hỏi tiệm 5 câu: phụ kiện đi kèm, lịch chỉnh sửa, ngày nhận váy, phí trả muộn hoặc làm bẩn, và cách đổi mẫu, dời ngày cưới.',
+    lead: 'Hỏi rõ năm điều trước khi cọc: phụ kiện đi kèm, lịch chỉnh sửa, ngày nhận và trả, phí phát sinh, cách đổi mẫu hoặc dời ngày. Nếu đang tìm tiệm, xem mẫu, giá và địa chỉ ở trang [thuê váy cưới Hà Nội](/co-so/thue-vay-cuoi-ba-dinh).',
+    fixes: [
+      ['trước ngày cưới khoảng 3 đến 5 ngày', 'trước ngày cưới khoảng 2 đến 3 ngày'],
+      ['Bài viết này từ ekip MERCI sẽ giúp bạn làm rõ những điều khoản ngầm để ngày vui diễn ra trọn vẹn và an tâm nhất.', 'Dưới đây là 5 câu nên hỏi trước khi ký để không bị bất ngờ về phụ kiện và phí.'],
+      ['![Thuê váy cưới Hà Nội: 5 điều cần hỏi kỹ trước khi chốt tiệm - MERCI Thuê váy cưới Hà Nội và những chi tiết dễ bị bỏ qua]', '![Váy cưới Douyin trễ vai đính đá, phối găng satin và voan ren]'],
+      ['![Thuê váy cưới Hà Nội: 5 điều cần hỏi kỹ trước khi chốt tiệm - MERCI 5 câu hỏi quan trọng bạn nhất định phải hỏi chủ tiệm]', '![Thân váy cưới đính kết kín, phối voan ren và găng hở ngón]'],
+      ['![Thuê váy cưới Hà Nội: 5 điều cần hỏi kỹ trước khi chốt tiệm - MERCI Những sai lầm phổ biến khi ký hợp đồng thuê váy cưới]', '![Váy cưới satin xòe lớn, voan dài viền ren]'],
+      ['Tại phần lớn các studio uy tín, việc bóp eo hay chỉnh chiều dài tùng váy cơ bản theo số đo của cô dâu đã được tính trọn gói trong giá thuê váy, không phát sinh thêm chi phí.', 'Tùy tiệm và tùy mức chỉnh sửa. Hãy hỏi trước khi cọc xem giá thuê đã gồm bóp eo, chỉnh độ dài chưa và nhờ ghi vào phiếu.'],
+      ['Các gói thuê váy thường đã bao gồm voan đội đầu và tùng váy. Đối với', 'Hãy hỏi tiệm xem giá thuê đã gồm voan và tùng váy chưa. Đối với']
+    ]
   },
   'thue-vay-cuoi-bac-ninh': {
-    title: 'Kinh nghiệm thuê váy cưới Bắc Ninh: thử, giữ lịch, nhận váy',
-    metaDesc: 'Kinh nghiệm thuê váy cưới Bắc Ninh, Bắc Giang: thử váy trước bao lâu, giữ lịch thế nào, kiểm tra gì khi nhận váy và cách tránh phát sinh chi phí.',
+    title: 'Thuê váy cưới Bắc Ninh, Bắc Giang: thử váy tại Việt Yên',
+    metaDesc: 'Thuê váy cưới Bắc Ninh, Bắc Giang tại Merci, 650 Thân Nhân Trung, Việt Yên: váy Douyin từ khoảng 2 triệu, Luxury, áo dài, vest. Hẹn thử 0888.999.545.',
+    lead: [
+      'Merci cho thuê váy cưới tại 650 Thân Nhân Trung, Việt Yên, Bắc Ninh, tiện cho cô dâu ở Bắc Giang cũ muốn thử váy gần nhà. Váy cưới Douyin thuê từ khoảng 2.000.000đ, dòng Luxury cao hơn theo từng mẫu.',
+      'Cơ sở mở 24/24. Bạn gửi mẫu thích và ngày cưới qua [0888.999.545](tel:+84888999545), tiệm kiểm tra lịch và chuẩn bị váy tại Việt Yên trước khi bạn tới. [Xem bản đồ và ảnh cưới của cơ sở Việt Yên](/co-so/chup-anh-cuoi-viet-yen).',
+      '## Xem mẫu váy, áo cưới trước khi đến',
+      '- [Váy cưới 1tr999](/vay-1tr999): cho ngân sách gọn.',
+      '- [Váy cưới Douyin nhập khẩu](/vay-cuoi-douyin-nhap-khau-tq): đính kết bắt sáng, hợp sảnh tiệc.',
+      '- [Váy cưới Luxury](/vay-lux): nhiều lớp ren và đính đá, hợp sảnh lớn.',
+      '- [Váy đi bàn](/merci-vay-di-ban): gọn, dễ bước giữa các bàn khi đãi tiệc tại nhà.',
+      '- [Áo dài cưới, áo dài bê tráp](/dich-vu/thue-ao-dai-cuoi) và [vest chú rể size S đến XXL](/vest).',
+      '',
+      '## Thuê lẻ hay lấy theo gói chụp ảnh cưới?',
+      '| Bạn cần | Nên chọn |',
+      '| --- | --- |',
+      '| Chỉ cần váy cho ngày cưới | Thuê lẻ, váy Douyin từ khoảng 2.000.000đ |',
+      '| Chụp studio, tự lo đồ ngày cưới | MERCI 1 giá 3.500.000đ, kèm voucher giảm 50% thuê váy cưới, áo dài |',
+      '| Chụp ảnh và cần đồ cho cả ăn hỏi, ngày cưới | Từ MERCI 2A giá 5.250.000đ, có váy cưới, áo dài cô dâu, makeup hai buổi, 7 áo dài bê tráp nữ |',
+      '',
+      'Xem thêm [thuê váy cưới Bắc Ninh giá bao nhiêu](/kinh-nghiem/thue-vay-cuoi-bac-ninh-gia-bao-nhieu).',
+      '',
+      '## Trước khi đi thử váy'
+    ].join('\n'),
     fixes: [
+      [' Merci Studio sẽ giải đáp chi tiết từng bước để bạn an tâm chuẩn bị cho ngày trọng đại.', ''],
+      ['![Thuê váy cưới Bắc Ninh: Thử váy, giữ lịch và nhận váy chuẩn - MERCI Thuê váy cưới Bắc Ninh: Lịch trình thử váy và đặt mọc chuẩn ]', '![Hai dáng chụp của cô dâu mặc váy satin trắng và chú rể mặc vest xám trong studio]'],
+      ['![Thuê váy cưới Bắc Ninh: Thử váy, giữ lịch và nhận váy chuẩn - MERCI Cách giữ lịch váy cưới an toàn, không lo bị trùng mẫu]', '![Cô dâu chú rể nắm tay giữa những bình hoa rum trắng]'],
+      ['![Thuê váy cưới Bắc Ninh: Thử váy, giữ lịch và nhận váy chuẩn - MERCI Quy trình nhận váy cưới và những chi tiết cần kiểm tra kỹ]', '![Váy cưới satin trước ngắn sau dài, tay lỡ, dáng gọn]'],
+      ['Buổi chỉnh sửa váy lần cuối (fit váy) nên diễn ra trước ngày cưới khoảng 2-4 ngày', 'Buổi chỉnh sửa váy lần cuối (fit váy) nên diễn ra trước ngày cưới khoảng 2 đến 3 ngày'],
       ['nộiวม màu nude', 'nội y màu da'],
       ['đặt mọc chuẩn', 'đặt cọc chuẩn'],
       ['can váy', 'tùng váy'],
@@ -101,7 +138,7 @@ export const BLOG_OVERRIDES: Record<string, Override> = {
   },
   // --- Chụp ảnh cưới
   'chup-anh-cuoi-bac-ninh-cach-chon-studio-va-len-lich': {
-    title: 'Chụp ảnh cưới Bắc Ninh: cách chọn studio, lên lịch chụp',
+    title: 'Cách chọn studio ảnh cưới ở Bắc Ninh và lên lịch chụp',
     metaDesc: 'Kinh nghiệm chọn studio chụp ảnh cưới Bắc Ninh, Bắc Giang: xem album thật, so gói, lên lịch chụp và chuẩn bị trang phục. Gói studio từ 3.500.000đ.'
   },
   'chup-anh-cuoi-bao-lau-truoc-ngay-cuoi': {

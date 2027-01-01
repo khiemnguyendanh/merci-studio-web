@@ -1,6 +1,6 @@
 # Hồ sơ và backlink cho mercistudio.net
 
-Cập nhật 29/12/2026. Chưa đăng ký ở đâu. Các nơi dưới đây đã được mở kiểm tra, trừ chỗ ghi "chưa kiểm được".
+Cập nhật 01/01/2027. Chưa đăng ký ở đâu. Các nơi dưới đây đã được mở kiểm tra, trừ chỗ ghi "chưa kiểm được".
 
 ## Hiện trạng (Search Console, mục Liên kết)
 
@@ -9,16 +9,15 @@ Cập nhật 29/12/2026. Chưa đăng ký ở đâu. Các nơi dưới đây đ�
 
 ## Sửa trước, vì chỗ nào cũng lấy theo Google Maps
 
-1. Tên hồ sơ Việt Yên đang là "Merci Studio - Chụp ảnh top 1 Việt Yên". Google không cho chèn lời quảng cáo vào tên, hồ sơ có thể bị sửa hoặc tạm ngưng. Nên đổi thành "Merci Studio". Đổi tên có thể phải xác minh lại.
-2. Ô website của từng hồ sơ nên trỏ về đúng trang cơ sở (link ở khối thông tin bên dưới), thay vì trang chủ.
-3. Trang rentechdigital còn ghi Merci Bridal ở 6 P. Vũ Thạnh, Đống Đa, cùng hotline. Tìm trên Google Maps xem có hồ sơ cũ trùng không, có thì báo "đã chuyển địa điểm".
-4. Hồ sơ Hà Nội có 5.0 điểm với 10 đánh giá, hồ sơ Việt Yên chưa thấy đánh giá. Xin khách thật ở Việt Yên đánh giá là việc có lợi nhất cho tìm kiếm quanh đây. Không tặng quà để đổi đánh giá.
+1. Đã xong (kiểm tra 01/01/2027): hồ sơ Việt Yên nay tên "Merci Studio - Chụp ảnh cưới Việt Yên, Bắc Ninh", ô website của cả hai hồ sơ trỏ đúng trang cơ sở.
+2. Trang rentechdigital còn ghi Merci Bridal ở 6 P. Vũ Thạnh, Đống Đa, cùng hotline. Tìm trên Google Maps xem có hồ sơ cũ trùng không, có thì báo "đã chuyển địa điểm".
+3. Hồ sơ Hà Nội có 5.0 điểm với 10 đánh giá, hồ sơ Việt Yên chưa thấy đánh giá. Xin khách thật ở Việt Yên đánh giá là việc có lợi nhất cho tìm kiếm quanh đây. Không tặng quà để đổi đánh giá.
 
 ## Thứ tự nên làm
 
 | # | Nơi | Link | Phí | Ghi chú |
 | --- | --- | --- | --- | --- |
-| 1 | Google Business Profile | https://business.google.com | Miễn phí | Đã có 2 hồ sơ, làm 4 việc ở trên |
+| 1 | Google Business Profile | https://business.google.com | Miễn phí | Đã có 2 hồ sơ, làm việc 2 và 3 ở trên |
 | 2 | Facebook, Instagram, TikTok | trang đang có | Miễn phí | Sửa ô website, địa chỉ, giờ cho khớp |
 | 3 | Bing Places | https://www.bing.com/forbusiness | Miễn phí | Nhập thẳng từ Google |
 | 4 | Apple Business | https://business.apple.com | Miễn phí | Hiện trên Bản đồ của iPhone; có thể cần giấy tờ |

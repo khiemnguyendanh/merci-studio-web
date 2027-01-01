@@ -1,6 +1,6 @@
-# Bàn giao SEO mercistudio.net — 29/12/2026
+# Bàn giao SEO mercistudio.net — cập nhật 01/01/2027
 
-Trạng thái: **đã deploy và kiểm tra trên web thật** (đợt 2; phiên bản đang chạy xem bằng `npx wrangler deployments list`).
+Trạng thái: **đã deploy và kiểm tra trên web thật** (đợt 3; phiên bản đang chạy xem bằng `npx wrangler deployments list`).
 Quay lui về đợt 1: `npx wrangler rollback 67ab28f6-69c0-41a8-99d9-b37d820039c6`. Về trước cả hai đợt: `npx wrangler rollback 675b8d4c-e554-453f-b0b4-678784602db5`.
 Sao lưu file gốc: `K:\Code\_backup\merci-studio-cloudflare-20261229-seo\` và `...-20261229-seo2\`.
 Backlink và khối thông tin để dán: xem `SEO_BACKLINK.md`.
@@ -24,10 +24,10 @@ Google và Search Console. Chưa có số lượt tìm hàng tháng.
 
 | Từ khoá | Trang |
 | --- | --- |
-| thuê váy cưới hà nội, tiệm váy cưới | /co-so/thue-vay-cuoi-ba-dinh |
+| thuê váy cưới hà nội, ba đình, cầu giấy, tiệm váy cưới, thuê áo cưới | /co-so/thue-vay-cuoi-ba-dinh |
 | thuê váy cưới giá bao nhiêu | /kinh-nghiem/thue-vay-cuoi-ba-dinh-gia-bao-nhieu |
 | váy cưới douyin, váy cưới luxury | /vay-cuoi (hỏi đáp: /vay-cuoi-douyin-la-gi, /vay-lux) |
-| thuê váy cưới bắc ninh, bắc giang | /thue-vay-cuoi-bac-ninh |
+| thuê váy cưới, áo cưới bắc ninh, bắc giang | /thue-vay-cuoi-bac-ninh |
 | thuê váy đi bàn | /merci-vay-di-ban (album) |
 | cách chọn váy đi bàn | /vay-di-ban-co-dau-gon-nhe-dap-anh |
 | váy cưới che bắp tay, tay dài | /kinh-nghiem/vay-cuoi-che-bap-tay-tay-dai |
@@ -36,15 +36,18 @@ Google và Search Console. Chưa có số lượt tìm hàng tháng.
 | chụp ảnh cưới làm nail, tóc, đeo kính | /kinh-nghiem/chup-anh-cuoi-chuan-bi-toc-nail-kinh |
 | kích thước ảnh cổng cưới | /kinh-nghiem/kich-thuoc-anh-cong-cuoi |
 | thử makeup cô dâu | /makeup-co-dau-ha-noi-kinh-nghiem-thu-makeup |
-| thuê áo dài ăn hỏi, áo dài bê tráp | /dich-vu/thue-ao-dai-cuoi |
-| thuê vest cưới, vest chú rể | /vest |
+| thuê áo dài ăn hỏi, bê tráp (hà nội, ba đình, đội cấn, bắc ninh, bắc giang) | /dich-vu/thue-ao-dai-cuoi |
+| thuê vest cưới, vest chú rể (hà nội, đội cấn, bắc ninh, bắc giang) | /vest |
+| địa điểm chụp ảnh đẹp việt yên, bắc giang | /kinh-nghiem/dia-diem-chup-anh-dep-viet-yen |
+| chụp ảnh cưới bao lâu có ảnh | /kinh-nghiem/chup-anh-cuoi-bao-lau-co-anh |
+| chụp ảnh cưới hồ tây, ngoại cảnh hà nội | /kinh-nghiem/chup-anh-cuoi-ngoai-canh-ha-noi |
 | chụp ảnh cưới hà nội, trọn gói, phim trường | /dich-vu/chup-anh-cuoi-ha-noi |
-| chụp ảnh cưới bắc ninh, bắc giang | /co-so/chup-anh-cuoi-viet-yen |
+| chụp ảnh cưới bắc ninh, bắc giang, việt yên; studio, ảnh viện áo cưới | /co-so/chup-anh-cuoi-viet-yen |
 | chụp ảnh cưới bao nhiêu tiền | /kinh-nghiem/chup-anh-cuoi-ha-noi-gia-bao-nhieu, /kinh-nghiem/chup-anh-cuoi-viet-yen-gia-bao-nhieu |
 | chụp phóng sự cưới, giá | /dich-vu/chup-phong-su-cuoi (quay phim: /video) |
 | makeup cô dâu hà nội, giá | /dich-vu/makeup-co-dau |
 | chụp ảnh concept, beauty | /dich-vu/chup-anh-concept |
-| chụp ảnh gia đình | /dich-vu/chup-anh-gia-dinh |
+| chụp ảnh gia đình (bắc ninh, bắc giang, hà nội) | /dich-vu/chup-anh-gia-dinh |
 | bảng giá | /bang-gia |
 
 ## 3. Bài đã gộp (301)
@@ -112,3 +115,24 @@ Xem lại sau 4 đến 6 tuần; số có thể dao động trong lúc Google đ
 | Chụp ảnh cưới mùa nào đẹp ở miền Bắc? | Không cần |
 
 Các từ khoá trên có trong gợi ý của Google, chưa có số lượt tìm hàng tháng.
+
+## 7. Đợt 3: SEO local hai cơ sở (01/01/2027)
+
+Không tạo trang theo quận, huyện: Google coi đó là trang cửa ngõ. Mỗi địa danh gắn vào trang dịch vụ sẵn có.
+
+- Hai trang cơ sở: thêm ảnh album thật (trước đó không có ảnh nào), tên đúng như Google Maps, quy trình thuê váy (Hà Nội); cọc, đổi lịch, thời gian trả ảnh, mục thuê váy cưới (Việt Yên).
+- /thue-vay-cuoi-bac-ninh: từ bài kinh nghiệm thành trang thuê váy cho Bắc Ninh, Bắc Giang; có giá, mẫu, cách chọn thuê lẻ hay theo gói. Nội dung thêm nằm ở `lead` trong `lib/blog-seo.ts`.
+- 3 bài mới: địa điểm chụp ảnh Việt Yên, bao lâu có ảnh, ngoại cảnh Hà Nội.
+- /vest, áo dài, gia đình: thêm Bắc Giang và địa chỉ thử ở hai cơ sở.
+- Link: bài có địa danh trong tiêu đề tự dẫn về đúng cơ sở (`BRANCH_LINKS` trong `lib/internal-links.ts`). Trước đó 121 trang dẫn về trang chụp ảnh Hà Nội, kể cả bài Bắc Ninh.
+- Link bản đồ dùng mã địa điểm (cid), đổi tên hồ sơ Google Maps không ảnh hưởng.
+- Schema: mỗi cơ sở khai mạng xã hội, khu vực và dịch vụ của riêng mình.
+- Cọc, đổi lịch, trả ảnh lấy từ ảnh `16b-prewedding-dieu-khoan` trong báo giá 2026, chỉ áp cho MERCI 1 đến 6. Đổi điều khoản thì sửa ở trang cơ sở Việt Yên, bài "bao lâu có ảnh", bài "7 gói" và bài địa điểm Việt Yên.
+
+Sao lưu: `K:\Code\_backup\merci-studio-cloudflare-20270101-local\`.
+Quay lui về trước đợt 3: `npx wrangler rollback d8216f9b-fe07-4435-931e-b46c03cb7c54`.
+
+Mốc so sánh (Search Console, 28 ngày tới 01/01/2027): 29 lượt bấm, 1.380 lượt hiển thị, CTR 2,1%, vị trí 8,1.
+"chụp ảnh cưới bắc ninh" vị trí 25,6. Trên Google, Merci chưa có ở trang đầu cho: thuê váy cưới hà nội, thuê váy cưới bắc giang, thuê áo dài bắc giang, studio chụp ảnh đội cấn.
+
+Chờ chủ tiệm: 3 đến 5 ảnh thật mỗi cơ sở (mặt tiền, phòng thử); giá thuê lẻ áo dài, vest, Luxury; phí thử váy, phí chỉnh sửa, cọc và phí trả muộn khi thuê váy; gói Hà Nội có cùng điều khoản trả ảnh không; có chụp ảnh thẻ không (Google gợi ý nhiều "chụp ảnh thẻ đội cấn").

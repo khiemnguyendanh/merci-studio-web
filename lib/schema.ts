@@ -26,6 +26,8 @@ const BRANCH_TYPE: Record<string, string[]> = {
   'branch-bacninh': ['LocalBusiness', 'ProfessionalService']
 };
 
+const areas = (list: string) => list.split(',').map((name) => ({ '@type': 'AdministrativeArea', name: name.trim() }));
+
 export function siteSchema(description: string) {
   return {
     '@context': 'https://schema.org',
@@ -45,8 +47,8 @@ export function siteSchema(description: string) {
         '@id': `${SITE_URL}/#${l.id}`,
         name: l.name, url: canonicalUrl(`co-so/${l.slug}`), image: IMAGE, logo: LOGO,
         telephone: l.telephone, email: EMAIL, priceRange: '500.000đ - 20.000.000đ', currenciesAccepted: 'VND',
-        hasMap: l.mapsUrl, areaServed: l.areaServed.split(',').map((name) => ({ '@type': 'AdministrativeArea', name: name.trim() })),
-        openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: l.hours.opens, closes: l.hours.closes }], sameAs: SAME_AS, parentOrganization: { '@id': BUSINESS_ID },
+        hasMap: l.mapsUrl, areaServed: areas(l.areaServed),
+        openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: l.hours.opens, closes: l.hours.closes }], sameAs: l.sameAs, parentOrganization: { '@id': BUSINESS_ID },
         address: {
           '@type': 'PostalAddress', streetAddress: l.streetAddress, addressLocality: l.addressLocality,
           addressRegion: l.addressRegion, postalCode: l.postalCode, addressCountry: 'VN'
@@ -73,15 +75,15 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
   };
 }
 
-export function serviceSchema(s: { name: string; serviceType: string; description: string; path: string; offers?: { name: string; price: number }[] }) {
+export function serviceSchema(s: { name: string; serviceType: string; description: string; path: string; offers?: { name: string; price: number }[]; branch?: { id: string; areaServed: string } }) {
   const url = canonicalUrl(s.path);
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
     name: s.name, serviceType: s.serviceType, description: s.description, url,
-    provider: { '@id': BUSINESS_ID },
-    areaServed: ['Hà Nội', 'Bắc Ninh', 'Bắc Giang'].map((name) => ({ '@type': 'AdministrativeArea', name })),
+    provider: { '@id': s.branch ? `${SITE_URL}/#${s.branch.id}` : BUSINESS_ID },
+    areaServed: areas(s.branch?.areaServed || 'Hà Nội, Bắc Ninh, Bắc Giang'),
     ...(s.offers?.length ? {
       hasOfferCatalog: {
         '@type': 'OfferCatalog', name: `Bảng giá ${s.name.toLowerCase()} 2026`,

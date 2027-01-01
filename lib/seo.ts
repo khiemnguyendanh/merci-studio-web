@@ -40,7 +40,7 @@ export const ROUTE_SEO: Record<string, RouteSeo> = {
   },
   'vest': {
     name: 'Vest cưới',
-    title: 'Thuê vest cưới chú rể size S–XXL Hà Nội, Bắc Ninh',
+    title: 'Thuê vest cưới chú rể S–XXL: Hà Nội, Bắc Ninh, Bắc Giang',
     description: 'Thuê vest cưới chú rể tại Merci: xem ảnh thật từng mẫu theo size S, M, L, XL, XXL, thử trực tiếp ở Ba Đình, Hà Nội hoặc Việt Yên, Bắc Ninh.'
   },
   'bo-su-tap': {
